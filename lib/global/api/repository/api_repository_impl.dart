@@ -22,4 +22,15 @@ class ApiRepositoryImpl
       user: user,
     );
   }
+  
+  @override
+  Future<void> unRegisterAsArtist() async {
+    final user = authRepository.user;
+    if(user == null) {
+      throw APIError(messages: ['Something is wrong']);
+    }
+    await fireStore.unRegisterAsArtist(
+      user: user,
+    );
+  }
 }

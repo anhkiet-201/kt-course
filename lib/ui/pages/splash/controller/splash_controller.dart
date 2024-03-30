@@ -14,13 +14,13 @@ abstract class _SplashControllerBase extends BaseController
   @observable
   bool isInitialized = false;
 
-  late String? _previousUid = FirebaseAuth.instance.currentUser?.uid;
+  String? _previousUid;
 
   @action
   initialize() async {
     FirebaseAuth.instance.userChanges().listen((event) {
       authController.syncUser(
-          syncWithUpdateState: _previousUid == null
+          syncWithUpdateState: FirebaseAuth.instance.currentUser?.uid == null
               ? true
               : _previousUid != FirebaseAuth.instance.currentUser?.uid);
       _previousUid = FirebaseAuth.instance.currentUser?.uid;

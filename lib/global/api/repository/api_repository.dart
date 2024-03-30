@@ -3,4 +3,6 @@ import 'package:kt_course/core/services/model/artist/artist.dart';
 
 abstract interface class ApiRepository extends BaseRepository {
   Future<void> registerAsArtist({required Artist artist});
+
+  Future<void> unRegisterAsArtist();
 }

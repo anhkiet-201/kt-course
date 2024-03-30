@@ -11,7 +11,7 @@ class AccountController = _AccountControllerBase with _$AccountController;
 abstract class _AccountControllerBase extends BaseController with Store, AuthControllerProvider {
 
   void openArtistManager() {
-    if(authController.user?.artist == null) {
+    if(authController.user?.artistId == null) {
       nav.toArtistRegister();
       return;
     }

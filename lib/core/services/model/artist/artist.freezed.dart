@@ -20,6 +20,8 @@ Artist _$ArtistFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$Artist {
+  String get id => throw _privateConstructorUsedError;
+  String? get uid => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String get thumbnail => throw _privateConstructorUsedError;
   String? get description => throw _privateConstructorUsedError;
@@ -34,7 +36,12 @@ abstract class $ArtistCopyWith<$Res> {
   factory $ArtistCopyWith(Artist value, $Res Function(Artist) then) =
       _$ArtistCopyWithImpl<$Res, Artist>;
   @useResult
-  $Res call({String name, String thumbnail, String? description});
+  $Res call(
+      {String id,
+      String? uid,
+      String name,
+      String thumbnail,
+      String? description});
 }
 
 /// @nodoc
@@ -50,11 +57,21 @@ class _$ArtistCopyWithImpl<$Res, $Val extends Artist>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? id = null,
+    Object? uid = freezed,
     Object? name = null,
     Object? thumbnail = null,
     Object? description = freezed,
   }) {
     return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      uid: freezed == uid
+          ? _value.uid
+          : uid // ignore: cast_nullable_to_non_nullable
+              as String?,
       name: null == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -78,7 +95,12 @@ abstract class _$$ArtistImplCopyWith<$Res> implements $ArtistCopyWith<$Res> {
       __$$ArtistImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String name, String thumbnail, String? description});
+  $Res call(
+      {String id,
+      String? uid,
+      String name,
+      String thumbnail,
+      String? description});
 }
 
 /// @nodoc
@@ -92,11 +114,21 @@ class __$$ArtistImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? id = null,
+    Object? uid = freezed,
     Object? name = null,
     Object? thumbnail = null,
     Object? description = freezed,
   }) {
     return _then(_$ArtistImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      uid: freezed == uid
+          ? _value.uid
+          : uid // ignore: cast_nullable_to_non_nullable
+              as String?,
       name: null == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
@@ -118,11 +150,19 @@ class __$$ArtistImplCopyWithImpl<$Res>
 @JsonSerializable(explicitToJson: true)
 class _$ArtistImpl with DiagnosticableTreeMixin implements _Artist {
   const _$ArtistImpl(
-      {required this.name, required this.thumbnail, this.description});
+      {required this.id,
+      this.uid,
+      required this.name,
+      required this.thumbnail,
+      this.description});
 
   factory _$ArtistImpl.fromJson(Map<String, dynamic> json) =>
       _$$ArtistImplFromJson(json);
 
+  @override
+  final String id;
+  @override
+  final String? uid;
   @override
   final String name;
   @override
@@ -132,7 +172,7 @@ class _$ArtistImpl with DiagnosticableTreeMixin implements _Artist {
 
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'Artist(name: $name, thumbnail: $thumbnail, description: $description)';
+    return 'Artist(id: $id, uid: $uid, name: $name, thumbnail: $thumbnail, description: $description)';
   }
 
   @override
@@ -140,6 +180,8 @@ class _$ArtistImpl with DiagnosticableTreeMixin implements _Artist {
     super.debugFillProperties(properties);
     properties
       ..add(DiagnosticsProperty('type', 'Artist'))
+      ..add(DiagnosticsProperty('id', id))
+      ..add(DiagnosticsProperty('uid', uid))
       ..add(DiagnosticsProperty('name', name))
       ..add(DiagnosticsProperty('thumbnail', thumbnail))
       ..add(DiagnosticsProperty('description', description));
@@ -150,6 +192,8 @@ class _$ArtistImpl with DiagnosticableTreeMixin implements _Artist {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$ArtistImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.uid, uid) || other.uid == uid) &&
             (identical(other.name, name) || other.name == name) &&
             (identical(other.thumbnail, thumbnail) ||
                 other.thumbnail == thumbnail) &&
@@ -159,7 +203,8 @@ class _$ArtistImpl with DiagnosticableTreeMixin implements _Artist {
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, name, thumbnail, description);
+  int get hashCode =>
+      Object.hash(runtimeType, id, uid, name, thumbnail, description);
 
   @JsonKey(ignore: true)
   @override
@@ -177,12 +222,18 @@ class _$ArtistImpl with DiagnosticableTreeMixin implements _Artist {
 
 abstract class _Artist implements Artist {
   const factory _Artist(
-      {required final String name,
+      {required final String id,
+      final String? uid,
+      required final String name,
       required final String thumbnail,
       final String? description}) = _$ArtistImpl;
 
   factory _Artist.fromJson(Map<String, dynamic> json) = _$ArtistImpl.fromJson;
 
+  @override
+  String get id;
+  @override
+  String? get uid;
   @override
   String get name;
   @override

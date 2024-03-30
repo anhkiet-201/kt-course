@@ -53,6 +53,8 @@ abstract class _ArtistRegisterControllerBase extends BaseController
   @readonly
   bool _isLoading = false;
 
+  bool _isSuccess = false;
+
   @action
   _listen() {
     if (nameController.text.trim().isEmpty) {
@@ -105,18 +107,22 @@ abstract class _ArtistRegisterControllerBase extends BaseController
     _isLoading = true;
     try {
       await apiRepository.registerAsArtist(
-        artist: Artist(
+        artist: Artist.create(
           name: nameController.text.trim(),
           description: descriptionController.text.trim(),
           thumbnail: _url,
         ),
       );
+      _isSuccess = true;
+      nav.pop();
+      nav.showSnackBar(message: 'You are an artist now!');
     } catch (error) {
+      if(_url.isEmpty) {
+        uploadController.delete();
+      }
       nav.showSnackBar(error: error);
     }
-    nav.pop();
     _isLoading = false;
-    nav.showSnackBar(message: 'You are an artist now!');
   }
 
   Future<bool> _permissionRequest() async {
@@ -132,5 +138,8 @@ abstract class _ArtistRegisterControllerBase extends BaseController
   FutureOr onDispose() {
     nameController.dispose();
     descriptionController.dispose();
+    if(!_isSuccess) {
+      uploadController.delete();
+    }
   }
 }
