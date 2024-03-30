@@ -13,7 +13,6 @@ class FirebaseFireAuth {
   }
 
   Future<void> signWithGoogle() async {
-    _auth.userChanges();
     final account = await _googleSignIn.signIn();
     final authentication = await account?.authentication;
     if (authentication == null) {

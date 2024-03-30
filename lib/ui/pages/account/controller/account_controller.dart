@@ -20,6 +20,12 @@ abstract class _AccountControllerBase extends BaseController with Store, AuthCon
 
   void openProfile() => nav.toProfile();
 
+  Future<void> changePassword() async {
+    nav.showSnackBar(message: 'We will send a email to re-new password!');
+    await authController.sendEmailReset(email: authController.user?.email);
+    nav.showSnackBar(message: 'Re-new password was sent!');
+  }
+
   @override
   FutureOr onDispose() {
 
