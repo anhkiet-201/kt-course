@@ -91,6 +91,11 @@ class AccountPage extends StatelessWidget
                 icon: const Icon(Icons.settings),
                 onPress: controller(context).openProfile,
               ),
+              SettingOptionsButton(
+                title: 'Change password',
+                icon: const Icon(Icons.settings),
+                onPress: controller(context).changePassword,
+              ),
             ],
           );
         }),
