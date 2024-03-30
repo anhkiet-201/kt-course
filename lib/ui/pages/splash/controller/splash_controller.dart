@@ -14,12 +14,13 @@ abstract class _SplashControllerBase extends BaseController
   @observable
   bool isInitialized = false;
 
+  User? _previousUser;
+
   @action
   initialize() async {
     FirebaseAuth.instance.userChanges().listen((event) {
-      if(event != FirebaseAuth.instance.currentUser) {
-        authController.syncUser();
-      }
+      authController.syncUser(syncWithUpdateState: _previousUser != FirebaseAuth.instance.currentUser);
+      _previousUser != FirebaseAuth.instance.currentUser;
     });
     appLinksController.execute();
   }
