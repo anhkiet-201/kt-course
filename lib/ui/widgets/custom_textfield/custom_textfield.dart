@@ -18,7 +18,8 @@ class CustomTextField extends StatelessWidget {
       this.autofocus = false,
       this.focusNode,
       this.textInputAction,
-      this.validator});
+      this.validator,
+      this.initValue});
 
   final String? hintText;
   final int? maxLines;
@@ -34,6 +35,7 @@ class CustomTextField extends StatelessWidget {
   final FocusNode? focusNode;
   final TextInputAction? textInputAction;
   final String? Function(String? value)? validator;
+  final String? initValue;
 
   @override
   Widget build(BuildContext context) {
@@ -44,6 +46,7 @@ class CustomTextField extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10),
         child: TextFormField(
+          initialValue: initValue,
           focusNode: focusNode,
           autofocus: autofocus,
           controller: controller,

@@ -11,8 +11,8 @@ extension HeroTag on Widget {
       final Hero fromHero = fromcontext.widget as Hero;
       // Change push and pop animation.
       final target = direction ==  HeroFlightDirection.push
-            ? toHero.child
-            : fromHero.child;
+            ? fromHero.child
+            : toHero.child;
       final widget = transactionBuilder?.call(animation, target) ?? target;
       return Material(
         color: Colors.transparent,

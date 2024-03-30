@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/constants.dart';
+import 'package:kt_course/core/services/model/gender/gender.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
@@ -31,7 +32,7 @@ abstract class _SignUpControllerBase extends BaseController
   bool _shoudShowPassword = false;
 
   @readonly
-  SGender? _selectedGender;
+  Gender? _selectedGender;
 
   @readonly
   int _step = 0;
@@ -142,7 +143,7 @@ abstract class _SignUpControllerBase extends BaseController
   void showOrHidePassword() => _shoudShowPassword = !_shoudShowPassword;
 
   @action
-  void selectGender(SGender gender) {
+  void selectGender(Gender gender) {
     _selectedGender = gender;
     _validation();
   }
@@ -169,20 +170,4 @@ abstract class _SignUpControllerBase extends BaseController
     nameController.dispose();
     pageController.dispose();
   }
-}
-
-enum SGender {
-  male,
-  feMale,
-  nonBinary,
-  other,
-  preferNotToSay;
-
-  String get title => switch (this) {
-        male => 'Male',
-        feMale => 'Female',
-        nonBinary => 'Non-binary',
-        other => 'Other',
-        preferNotToSay => 'Prefer Not To Say'
-      };
 }

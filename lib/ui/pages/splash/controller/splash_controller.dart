@@ -17,7 +17,9 @@ abstract class _SplashControllerBase extends BaseController
   @action
   initialize() async {
     FirebaseAuth.instance.userChanges().listen((event) {
-      authController.syncUser();
+      if(event != FirebaseAuth.instance.currentUser) {
+        authController.syncUser();
+      }
     });
     appLinksController.execute();
   }

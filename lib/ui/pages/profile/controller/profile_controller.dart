@@ -8,7 +8,6 @@ import 'package:kt_course/core/services/model/user/user.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
-import 'package:kt_course/core/navigation/navigator.dart' as nav;
 part 'profile_controller.g.dart';
 
 class ProfileController = _ProfileControllerBase with _$ProfileController;
@@ -44,6 +43,10 @@ abstract class _ProfileControllerBase extends BaseController with Store, AuthCon
         _appBarBackgroundProgress = progress;
       }
     });
+  }
+
+  void openEdit() {
+    nav.toEditProfile(); 
   }
 
   @override

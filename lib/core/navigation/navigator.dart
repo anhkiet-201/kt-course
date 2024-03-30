@@ -15,7 +15,6 @@ enum NavigatorAnimationType {
 
   Widget builder(BuildContext context, Animation<double> animation,
       Animation<double> secondaryAnimation, Widget child) {
-        
     switch (this) {
       case fade:
         return FadeTransition(
@@ -54,8 +53,12 @@ abstract interface class Navigator {
   static final navigationKey = GlobalKey<NavigatorState>();
   static BuildContext? get globalContext => navigationKey.currentContext;
 
-  Future<T?>? push<T>(Widget page,
-      {PushType type, NavigatorAnimationType animationType});
+  Future<T?>? push<T>(
+    Widget page, {
+    PushType type,
+    NavigatorAnimationType animationType,
+    Duration? duration,
+  });
 
   void pop({Object? result});
 

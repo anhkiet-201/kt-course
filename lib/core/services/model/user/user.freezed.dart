@@ -27,7 +27,7 @@ mixin _$User {
   String? get phone => throw _privateConstructorUsedError;
   int? get age => throw _privateConstructorUsedError;
   Artist? get artist => throw _privateConstructorUsedError;
-  bool? get ff => throw _privateConstructorUsedError;
+  Gender? get gender => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -47,7 +47,7 @@ abstract class $UserCopyWith<$Res> {
       String? phone,
       int? age,
       Artist? artist,
-      bool? ff});
+      Gender? gender});
 
   $ArtistCopyWith<$Res>? get artist;
 }
@@ -72,7 +72,7 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
     Object? phone = freezed,
     Object? age = freezed,
     Object? artist = freezed,
-    Object? ff = freezed,
+    Object? gender = freezed,
   }) {
     return _then(_value.copyWith(
       email: null == email
@@ -103,10 +103,10 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
           ? _value.artist
           : artist // ignore: cast_nullable_to_non_nullable
               as Artist?,
-      ff: freezed == ff
-          ? _value.ff
-          : ff // ignore: cast_nullable_to_non_nullable
-              as bool?,
+      gender: freezed == gender
+          ? _value.gender
+          : gender // ignore: cast_nullable_to_non_nullable
+              as Gender?,
     ) as $Val);
   }
 
@@ -138,7 +138,7 @@ abstract class _$$UserImplCopyWith<$Res> implements $UserCopyWith<$Res> {
       String? phone,
       int? age,
       Artist? artist,
-      bool? ff});
+      Gender? gender});
 
   @override
   $ArtistCopyWith<$Res>? get artist;
@@ -161,7 +161,7 @@ class __$$UserImplCopyWithImpl<$Res>
     Object? phone = freezed,
     Object? age = freezed,
     Object? artist = freezed,
-    Object? ff = freezed,
+    Object? gender = freezed,
   }) {
     return _then(_$UserImpl(
       email: null == email
@@ -192,10 +192,10 @@ class __$$UserImplCopyWithImpl<$Res>
           ? _value.artist
           : artist // ignore: cast_nullable_to_non_nullable
               as Artist?,
-      ff: freezed == ff
-          ? _value.ff
-          : ff // ignore: cast_nullable_to_non_nullable
-              as bool?,
+      gender: freezed == gender
+          ? _value.gender
+          : gender // ignore: cast_nullable_to_non_nullable
+              as Gender?,
     ));
   }
 }
@@ -212,7 +212,7 @@ class _$UserImpl with DiagnosticableTreeMixin implements _User {
       this.phone,
       this.age,
       this.artist,
-      this.ff});
+      this.gender});
 
   factory _$UserImpl.fromJson(Map<String, dynamic> json) =>
       _$$UserImplFromJson(json);
@@ -232,11 +232,11 @@ class _$UserImpl with DiagnosticableTreeMixin implements _User {
   @override
   final Artist? artist;
   @override
-  final bool? ff;
+  final Gender? gender;
 
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'User(email: $email, name: $name, uuid: $uuid, avatar: $avatar, phone: $phone, age: $age, artist: $artist, ff: $ff)';
+    return 'User(email: $email, name: $name, uuid: $uuid, avatar: $avatar, phone: $phone, age: $age, artist: $artist, gender: $gender)';
   }
 
   @override
@@ -251,7 +251,7 @@ class _$UserImpl with DiagnosticableTreeMixin implements _User {
       ..add(DiagnosticsProperty('phone', phone))
       ..add(DiagnosticsProperty('age', age))
       ..add(DiagnosticsProperty('artist', artist))
-      ..add(DiagnosticsProperty('ff', ff));
+      ..add(DiagnosticsProperty('gender', gender));
   }
 
   @override
@@ -266,13 +266,13 @@ class _$UserImpl with DiagnosticableTreeMixin implements _User {
             (identical(other.phone, phone) || other.phone == phone) &&
             (identical(other.age, age) || other.age == age) &&
             (identical(other.artist, artist) || other.artist == artist) &&
-            (identical(other.ff, ff) || other.ff == ff));
+            (identical(other.gender, gender) || other.gender == gender));
   }
 
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(
-      runtimeType, email, name, uuid, avatar, phone, age, artist, ff);
+      runtimeType, email, name, uuid, avatar, phone, age, artist, gender);
 
   @JsonKey(ignore: true)
   @override
@@ -297,7 +297,7 @@ abstract class _User implements User {
       final String? phone,
       final int? age,
       final Artist? artist,
-      final bool? ff}) = _$UserImpl;
+      final Gender? gender}) = _$UserImpl;
 
   factory _User.fromJson(Map<String, dynamic> json) = _$UserImpl.fromJson;
 
@@ -316,7 +316,7 @@ abstract class _User implements User {
   @override
   Artist? get artist;
   @override
-  bool? get ff;
+  Gender? get gender;
   @override
   @JsonKey(ignore: true)
   _$$UserImplCopyWith<_$UserImpl> get copyWith =>
