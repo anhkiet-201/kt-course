@@ -27,6 +27,16 @@ class FirebaseFireStoreQuery
 
   Future<void> registerAsArtist(
       {required Artist artist, required User user}) async {
-    await call(() => addUser(user.copyWith(artist: artist)));
+        final art = artist.copyWith(uid: user.uuid);
+        await call(() => _fireStore.runTransaction((transaction) async {
+          transaction.update(_userCollection.doc(user.uuid),
+              user.copyWith(artistId: art.id).toJson());
+          transaction.set(_artistCollection.doc(art.id), art.toJson());
+        }));
+  }
+
+  Future<void> unRegisterAsArtist({required User user}) async {
+    await call(() => addUser(user.copyWith(artistId: null)));
+    await call(() => _artistCollection.doc(user.artistId).delete());
   }
 }

@@ -7,6 +7,8 @@ part of 'artist.dart';
 // **************************************************************************
 
 _$ArtistImpl _$$ArtistImplFromJson(Map<String, dynamic> json) => _$ArtistImpl(
+      id: json['id'] as String,
+      uid: json['uid'] as String?,
       name: json['name'] as String,
       thumbnail: json['thumbnail'] as String,
       description: json['description'] as String?,
@@ -14,6 +16,8 @@ _$ArtistImpl _$$ArtistImplFromJson(Map<String, dynamic> json) => _$ArtistImpl(
 
 Map<String, dynamic> _$$ArtistImplToJson(_$ArtistImpl instance) =>
     <String, dynamic>{
+      'id': instance.id,
+      'uid': instance.uid,
       'name': instance.name,
       'thumbnail': instance.thumbnail,
       'description': instance.description,
