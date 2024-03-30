@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
+import 'package:kt_course/common/extensions/hero_animation_extensions.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/ui/pages/account/controller/account_controller.dart';
@@ -33,8 +34,11 @@ class AccountPage extends StatelessWidget
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const Avatar(
-                    radius: 50,
+                  SizedBox.square(
+                    dimension: 300,
+                    child: const Avatar(
+                      radius: 50,
+                    ).heroTag('avatar'),
                   ),
                   const SizedBox(
                     height: 15,
@@ -43,7 +47,7 @@ class AccountPage extends StatelessWidget
                     'Anh Kiet',
                     style: context.textTheme.headlineMedium
                         ?.copyWith(color: context.color.onBackground),
-                  ),
+                  ).heroTag('name'),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -81,6 +85,11 @@ class AccountPage extends StatelessWidget
                 title: 'Artist',
                 icon: const Icon(Icons.settings),
                 onPress: controller(context).openArtistManager,
+              ),
+              SettingOptionsButton(
+                title: 'Profile',
+                icon: const Icon(Icons.settings),
+                onPress: controller(context).openProfile,
               ),
             ],
           );

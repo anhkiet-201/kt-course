@@ -76,7 +76,7 @@ abstract class _ArtistRegisterControllerBase extends BaseController
     }
     uploadController.executeUploadTask(
       uploadItem: UploadItem(
-        reference: storage.userAvatarPath,
+        reference: storage.userArtistPath,
         file: File(filePickerResult.files.single.path!),
         fileType: UploadFileType.image,
       ),

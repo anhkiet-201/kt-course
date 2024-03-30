@@ -23,31 +23,34 @@ class TabBar extends StatelessWidget
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 3.0, vertical: 3),
-          child: Observer(
-            builder: (context) {
-              return GNav(
-                tabs: [
-                  ...tabbarController.listTab.map((e) {
-                    return GButton(
-                      gap: gap,
-                      iconActiveColor: context.color.primary,
-                      iconColor: context.color.primary.withOpacity(.3),
-                      textColor: context.color.primary,
-                      backgroundColor:
-                          context.color.onPrimaryContainer.withOpacity(.2),
-                      iconSize: 24,
-                      padding: padding,
-                      icon: e.icon,
-                      leading: e == TabBarPredefine.account ? const Avatar(radius: 24) : null,
-                      text: e.title,
-                    );
-                  })
-                ],
-                selectedIndex: tabbarController.currentTab.intValue,
-                onTabChange: tabbarController.changeTab,
-              );
-            }
-          ),
+          child: Observer(builder: (context) {
+            return GNav(
+              tabs: [
+                ...tabbarController.listTab.map((e) {
+                  return GButton(
+                    gap: gap,
+                    iconActiveColor: context.color.primary,
+                    iconColor: context.color.primary.withOpacity(.3),
+                    textColor: context.color.primary,
+                    backgroundColor:
+                        context.color.onPrimaryContainer.withOpacity(.2),
+                    iconSize: 24,
+                    padding: padding,
+                    icon: e.icon,
+                    leading: e == TabBarPredefine.account
+                        ? const SizedBox.square(
+                            dimension: 24,
+                            child: Avatar(radius: 24),
+                          )
+                        : null,
+                    text: e.title,
+                  );
+                })
+              ],
+              selectedIndex: tabbarController.currentTab.intValue,
+              onTabChange: tabbarController.changeTab,
+            );
+          }),
         ),
       ),
     );

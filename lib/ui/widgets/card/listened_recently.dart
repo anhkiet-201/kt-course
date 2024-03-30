@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/ui/widgets/bouncing_tap_wrapper/bouncing_tap_wrapper.dart';
-import 'package:kt_course/ui/widgets/button/s_button.dart';
 import 'package:kt_course/ui/widgets/image/s_image.dart';
 
 class ListenedRecentlyCard extends StatelessWidget {

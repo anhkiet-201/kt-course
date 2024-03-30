@@ -10,11 +10,15 @@ import 'package:kt_course/ui/pages/music_player/controller/music_player_controll
 import 'package:kt_course/ui/pages/music_player/music_player_page.dart';
 import 'package:kt_course/ui/pages/onboarding/controller/onboarding_controller.dart';
 import 'package:kt_course/ui/pages/onboarding/onboarding_page.dart';
+import 'package:kt_course/ui/pages/profile/controller/profile_controller.dart';
+import 'package:kt_course/ui/pages/profile/profile_page.dart';
 import 'package:kt_course/ui/pages/settings/settings_page.dart';
 import 'package:kt_course/ui/widgets/artist_register/artist_register.dart';
 import 'package:kt_course/ui/widgets/artist_register/controller/artist_register_controller.dart';
 import 'package:kt_course/ui/widgets/custom_video_player/controller/custom_video_player_controller.dart';
 import 'package:kt_course/ui/widgets/custom_video_player/custom_video_player_full_screen.dart';
+import 'package:kt_course/ui/widgets/edit_profile/controller/edit_profile_controller.dart';
+import 'package:kt_course/ui/widgets/edit_profile/edit_profile.dart';
 import 'package:kt_course/ui/widgets/input_email_reset/controller/input_email_reset_controller.dart';
 import 'package:kt_course/ui/widgets/input_email_reset/input_email_reset.dart';
 import 'package:kt_course/ui/widgets/reset_password/controller/reset_password_controller.dart';
@@ -158,5 +162,24 @@ class NavigationDefine with AuthControllerProvider {
       create: (_) => MusicPlayerController(),
       child: const MusicPlayerPage(),
     ));
+  }
+
+  toProfile() {
+    _navigator.push(
+      Provider(
+        create: (_) => ProfileController(),
+        child: const ProfilePage(),
+      )
+    );
+  }
+
+  toEditProfile() {
+    _navigator.showBottomSheet(
+      Provider(
+        create: (_) => EditProfileController(),
+        child: const EditProfile(),
+      ),
+      title: 'Edit profile',
+    );
   }
 }

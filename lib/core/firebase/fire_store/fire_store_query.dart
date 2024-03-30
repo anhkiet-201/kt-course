@@ -11,6 +11,7 @@ class FirebaseFireStoreQuery
     with FirebaseFireStorageProvider, FirebaseAuthProvider {
   FirebaseFirestore get _fireStore => FirebaseFirestore.instance;
 
+  /// Use for add new or update user data
   Future<void> addUser(User user) async {
     await call(() => _userCollection.doc(user.uuid).add(user.toJson()));
   }

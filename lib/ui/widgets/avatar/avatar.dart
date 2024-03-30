@@ -9,12 +9,9 @@ class Avatar extends StatelessWidget with AuthControllerProvider {
   @override
   Widget build(BuildContext context) {
     return Observer(builder: (_) {
-      return SizedBox.square(
-        dimension: radius,
-        child: SImage(
-          url: authController.user?.avatar,
-          borderRadius: BorderRadius.circular(radius),
-        ),
+      return SImage(
+        url: authController.user?.avatar,
+        borderRadius: BorderRadius.circular(radius),
       );
     });
   }

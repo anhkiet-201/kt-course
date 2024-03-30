@@ -8,6 +8,8 @@ import 'package:kt_course/core/navigation/navigator.dart' as nav;
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:top_snackbar_flutter/top_snack_bar.dart';
 
+var globalContext = nav.Navigator.globalContext;
+
 class NavigatorImpl implements nav.Navigator {
   @override
   void pop({Object? result}) {
@@ -17,21 +19,21 @@ class NavigatorImpl implements nav.Navigator {
   @override
   Future<T?>? push<T>(Widget page,
       {nav.PushType type = nav.PushType.nomal,
-      Duration duration = const Duration(milliseconds: 300),
+      Duration? duration,
       nav.NavigatorAnimationType animationType =
           nav.NavigatorAnimationType.fade}) {
-           final pageRoute = MaterialWithModalsPageRoute<T>(builder: (_) {
-              return page;
-            });
-    // final pageRoute = PageRouteBuilder<T>(
+    final pageRoute =MaterialWithModalsPageRoute<T>(builder: (_) {
+            return page;
+          });
+        //  PageRouteBuilder<T>(
 
-    //     /// [opaque] set false, then the detail page can see the home page screen.
-    //     opaque: false,
-    //     transitionDuration: duration,
-    //     reverseTransitionDuration: duration,
-    //     fullscreenDialog: true,
-    //     pageBuilder: (context, _, __) => page,
-    //     transitionsBuilder: animationType.builder);
+        //     /// [opaque] set false, then the detail page can see the home page screen.
+        //     opaque: false,
+        //     transitionDuration: duration,
+        //     reverseTransitionDuration: duration,
+        //     fullscreenDialog: true,
+        //     pageBuilder: (context, _, __) => page,
+        //     transitionsBuilder: animationType.builder);
     return switch (type) {
       nav.PushType.nomal =>
         nav.Navigator.navigationKey.currentState?.push(pageRoute),

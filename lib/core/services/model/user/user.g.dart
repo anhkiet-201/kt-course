@@ -16,7 +16,7 @@ _$UserImpl _$$UserImplFromJson(Map<String, dynamic> json) => _$UserImpl(
       artist: json['artist'] == null
           ? null
           : Artist.fromJson(json['artist'] as Map<String, dynamic>),
-      ff: json['ff'] as bool?,
+      gender: $enumDecodeNullable(_$GenderEnumMap, json['gender']),
     );
 
 Map<String, dynamic> _$$UserImplToJson(_$UserImpl instance) =>
@@ -28,5 +28,13 @@ Map<String, dynamic> _$$UserImplToJson(_$UserImpl instance) =>
       'phone': instance.phone,
       'age': instance.age,
       'artist': instance.artist?.toJson(),
-      'ff': instance.ff,
+      'gender': _$GenderEnumMap[instance.gender],
     };
+
+const _$GenderEnumMap = {
+  Gender.male: 'male',
+  Gender.feMale: 'feMale',
+  Gender.nonBinary: 'nonBinary',
+  Gender.other: 'other',
+  Gender.preferNotToSay: 'preferNotToSay',
+};
