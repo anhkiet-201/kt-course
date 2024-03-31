@@ -45,6 +45,24 @@ mixin _$UploadController on _UploadControllerBase, Store {
     });
   }
 
+  late final _$_isUploadingAtom =
+      Atom(name: '_UploadControllerBase._isUploading', context: context);
+
+  bool get isUploading {
+    _$_isUploadingAtom.reportRead();
+    return super._isUploading;
+  }
+
+  @override
+  bool get _isUploading => isUploading;
+
+  @override
+  set _isUploading(bool value) {
+    _$_isUploadingAtom.reportWrite(value, super._isUploading, () {
+      super._isUploading = value;
+    });
+  }
+
   late final _$_urlAtom =
       Atom(name: '_UploadControllerBase._url', context: context);
 
@@ -60,6 +78,24 @@ mixin _$UploadController on _UploadControllerBase, Store {
   set _url(String value) {
     _$_urlAtom.reportWrite(value, super._url, () {
       super._url = value;
+    });
+  }
+
+  late final _$_fileNameAtom =
+      Atom(name: '_UploadControllerBase._fileName', context: context);
+
+  String get fileName {
+    _$_fileNameAtom.reportRead();
+    return super._fileName;
+  }
+
+  @override
+  String get _fileName => fileName;
+
+  @override
+  set _fileName(String value) {
+    _$_fileNameAtom.reportWrite(value, super._fileName, () {
+      super._fileName = value;
     });
   }
 

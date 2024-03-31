@@ -87,7 +87,7 @@ abstract class _ArtistRegisterControllerBase extends BaseController
   }
 
   @action
-  void onUploadComplete(String url) {
+  void onUploadComplete(String url, String token) {
     _url = url;
   }
 

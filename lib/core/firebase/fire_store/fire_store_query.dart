@@ -3,6 +3,7 @@ import 'package:kt_course/core/firebase/extensions/fire_store_extensions.dart';
 import 'package:kt_course/core/firebase/extensions/firebase_call.dart';
 import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/services/model/artist/artist.dart';
+import 'package:kt_course/core/services/model/song/song.dart';
 import 'package:kt_course/core/services/model/user/user.dart';
 
 part 'fire_store_path.dart';
@@ -38,5 +39,17 @@ class FirebaseFireStoreQuery
   Future<void> unRegisterAsArtist({required User user}) async {
     await call(() => addUser(user.copyWith(artistId: null)));
     await call(() => _artistCollection.doc(user.artistId).delete());
+  }
+
+  Future<Artist?> getArtistProfileById({required String id}) async {
+    return call(() async {
+      final data = await _artistCollection.doc(id).getOne;
+      if(data == null) return null;
+      return Artist.fromJson(data);
+    });
+  }
+
+  Future<void> uploadSong({required Song song}) async {
+    await call(() => _songCollection.doc(song.id).set(song.toJson()));
   }
 }

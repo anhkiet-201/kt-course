@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/common/extensions/hero_animation_extensions.dart';
@@ -17,6 +18,7 @@ class ProfilePage extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
+    final ctrl = controller(context);
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: _appBar,
@@ -25,12 +27,22 @@ class ProfilePage extends StatelessWidget
         child: Column(
           children: [
             _profile,
-            const SizedBox(
-              height: 1000,
-            ),
+            _fotter,
           ],
         ),
-      )
+      ),
+      floatingActionButton:
+          ctrl.isCurrent && ctrl.viewType == ProfileViewType.artist
+              ? SizedBox.square(
+                  dimension: 60,
+                  child: SButton(
+                    onPressed: nav.toUploadMusic,
+                    child: Icon(
+                      Icons.upload_rounded,
+                      color: context.color.onBackground,
+                    ),
+                  ))
+              : null,
     );
   }
 
@@ -43,12 +55,13 @@ class ProfilePage extends StatelessWidget
                 .withOpacity(ctrl.appBarBackgroundProgress),
             surfaceTintColor: Colors.transparent,
             actions: [
-              SButton(
-                expand: false,
-                style: SButtonStyle.wrapItem,
-                onPressed: controller(context).openEdit,
-                child: const Icon(Icons.edit_rounded),
-              ),
+              if (ctrl.isCurrent)
+                SButton(
+                  expand: false,
+                  style: SButtonStyle.wrapItem,
+                  onPressed: controller(context).openEdit,
+                  child: const Icon(Icons.edit_rounded),
+                ),
               const SizedBox(
                 width: 16,
               ),
@@ -65,9 +78,19 @@ class ProfilePage extends StatelessWidget
           child: Stack(
             fit: StackFit.expand,
             children: [
-              const Avatar(
-                radius: 0,
-              ).heroTag('avatar'),
+              switch (ctrl.viewType) {
+                ProfileViewType.user => const Avatar(
+                    radius: 0,
+                  ).heroTag('avatar'),
+                ProfileViewType.artist => ctrl.artist == null
+                    ? const Avatar(
+                        radius: 0,
+                      )
+                    : Avatar.artist(
+                        artist: ctrl.artist!,
+                        radius: 0,
+                      )
+              },
               _profileInfo
             ],
           ),
@@ -90,7 +113,10 @@ class ProfilePage extends StatelessWidget
               // Name
               Observer(builder: (context) {
                 return Text(
-                  '${ctrl.user?.name}',
+                  '${switch (ctrl.viewType) {
+                    ProfileViewType.user => ctrl.user?.name,
+                    ProfileViewType.artist => ctrl.artist?.name
+                  }}',
                   style: context.textTheme.titleLarge
                       ?.copyWith(fontWeight: FontWeight.bold),
                 );
@@ -100,12 +126,20 @@ class ProfilePage extends StatelessWidget
               ),
 
               /// Email
-              Observer(builder: (context) {
-                return Text(
-                  '${ctrl.user?.email}',
-                  style: context.textTheme.labelLarge,
-                );
-              }),
+              switch (ctrl.viewType) {
+                ProfileViewType.user => Observer(builder: (context) {
+                    return Text(
+                      '${ctrl.user?.email}',
+                      style: context.textTheme.labelLarge,
+                    );
+                  }),
+                ProfileViewType.artist => Observer(builder: (context) {
+                    return Text(
+                      '(${ctrl.user?.name})',
+                      style: context.textTheme.labelLarge,
+                    );
+                  })
+              },
               const SizedBox(
                 height: 10,
               ),
@@ -149,4 +183,8 @@ class ProfilePage extends StatelessWidget
           onPressed: () {},
         );
       });
+
+  Widget get _fotter => Column(
+        children: [],
+      );
 }

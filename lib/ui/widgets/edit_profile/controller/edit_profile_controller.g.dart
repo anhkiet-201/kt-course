@@ -148,11 +148,11 @@ mixin _$EditProfileController on _EditProfileControllerBase, Store {
   }
 
   @override
-  void _onUploadComplete(String url) {
+  void _onUploadComplete(String url, String token) {
     final _$actionInfo = _$_EditProfileControllerBaseActionController
         .startAction(name: '_EditProfileControllerBase._onUploadComplete');
     try {
-      return super._onUploadComplete(url);
+      return super._onUploadComplete(url, token);
     } finally {
       _$_EditProfileControllerBaseActionController.endAction(_$actionInfo);
     }

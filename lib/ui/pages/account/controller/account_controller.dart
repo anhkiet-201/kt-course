@@ -15,7 +15,7 @@ abstract class _AccountControllerBase extends BaseController with Store, AuthCon
       nav.toArtistRegister();
       return;
     }
-    nav.toArtistAccess();
+    nav.toArtistProfile();
   }
 
   void openProfile() => nav.toProfile();

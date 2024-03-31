@@ -47,6 +47,8 @@ abstract class _EditProfileControllerBase extends BaseController
   @readonly
   late Gender? _changeGender = authController.user?.gender;
 
+  bool _isSuccess = false;
+
   @computed
   bool get isValid =>
       (_filedHasChange ||
@@ -142,7 +144,7 @@ abstract class _EditProfileControllerBase extends BaseController
   }
 
   @action
-  void _onUploadComplete(String url) => _url = url;
+  void _onUploadComplete(String url, String token) => _url = url;
 
   @action
   void selectGender(Gender gender) {
@@ -153,5 +155,9 @@ abstract class _EditProfileControllerBase extends BaseController
   }
 
   @override
-  FutureOr onDispose() {}
+  FutureOr onDispose() {
+    if (!_isSuccess) {
+      uploadController.delete();
+    }
+  }
 }

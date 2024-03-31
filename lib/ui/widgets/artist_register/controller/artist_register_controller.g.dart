@@ -127,11 +127,11 @@ mixin _$ArtistRegisterController on _ArtistRegisterControllerBase, Store {
   }
 
   @override
-  void onUploadComplete(String url) {
+  void onUploadComplete(String url, String token) {
     final _$actionInfo = _$_ArtistRegisterControllerBaseActionController
         .startAction(name: '_ArtistRegisterControllerBase.onUploadComplete');
     try {
-      return super.onUploadComplete(url);
+      return super.onUploadComplete(url, token);
     } finally {
       _$_ArtistRegisterControllerBaseActionController.endAction(_$actionInfo);
     }

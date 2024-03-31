@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/core/data/local/hive_storage/local_storage_provider.dart';
 import 'package:kt_course/core/logger/logger.dart';
+import 'package:kt_course/core/services/model/artist/artist.dart';
 import 'package:kt_course/core/services/model/user/user.dart';
+import 'package:kt_course/global/api/api_repository_provider.dart';
 import 'package:kt_course/global/auth/auth_repository_provider.dart';
 import 'package:kt_course/global/auth/repository/auth_repository.dart';
 import 'package:kt_course/global/tabbar/tab_bar_controller_provider.dart';
@@ -19,6 +21,7 @@ abstract class _AuthControllerBase extends BaseController
         Store,
         AuthRepositoryProvider,
         TabBarControllerProvider,
+        ApiRepositoryProvider,
         LocalStorageProvider {
   final StreamController<User?> onUserChange = StreamController.broadcast();
 
@@ -46,8 +49,14 @@ abstract class _AuthControllerBase extends BaseController
   @computed
   bool get isLogined => _user != null;
 
+  @computed
+  bool get isArtist => _artist != null;
+
   @readonly
   late User? _user = authRepository.user;
+
+  @readonly
+  Artist? _artist;
 
   @readonly
   bool _isSyncing = false;
@@ -124,10 +133,17 @@ abstract class _AuthControllerBase extends BaseController
     _isSyncing = true;
     await authRepository.sync();
     _user = authRepository.user;
+    _syncArtistData();
     _isSyncing = false;
     if(syncWithUpdateState) {
       onUserChange.sink.add(_user);
     }
+  }
+
+  @action
+  Future<void> _syncArtistData() async {
+    if(_user?.artistId == null) return;
+    _artist = await apiRepository.getArtistProfileById(id: _user?.artistId ?? '');
   }
 
   @action

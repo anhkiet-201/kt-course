@@ -16,6 +16,13 @@ mixin _$AuthController on _AuthControllerBase, Store {
       (_$isLoginedComputed ??= Computed<bool>(() => super.isLogined,
               name: '_AuthControllerBase.isLogined'))
           .value;
+  Computed<bool>? _$isArtistComputed;
+
+  @override
+  bool get isArtist =>
+      (_$isArtistComputed ??= Computed<bool>(() => super.isArtist,
+              name: '_AuthControllerBase.isArtist'))
+          .value;
 
   late final _$_userAtom =
       Atom(name: '_AuthControllerBase._user', context: context);
@@ -32,6 +39,24 @@ mixin _$AuthController on _AuthControllerBase, Store {
   set _user(User? value) {
     _$_userAtom.reportWrite(value, super._user, () {
       super._user = value;
+    });
+  }
+
+  late final _$_artistAtom =
+      Atom(name: '_AuthControllerBase._artist', context: context);
+
+  Artist? get artist {
+    _$_artistAtom.reportRead();
+    return super._artist;
+  }
+
+  @override
+  Artist? get _artist => artist;
+
+  @override
+  set _artist(Artist? value) {
+    _$_artistAtom.reportWrite(value, super._artist, () {
+      super._artist = value;
     });
   }
 
@@ -107,6 +132,14 @@ mixin _$AuthController on _AuthControllerBase, Store {
         .run(() => super.syncUser(syncWithUpdateState: syncWithUpdateState));
   }
 
+  late final _$_syncArtistDataAsyncAction =
+      AsyncAction('_AuthControllerBase._syncArtistData', context: context);
+
+  @override
+  Future<void> _syncArtistData() {
+    return _$_syncArtistDataAsyncAction.run(() => super._syncArtistData());
+  }
+
   late final _$logoutAsyncAction =
       AsyncAction('_AuthControllerBase.logout', context: context);
 
@@ -132,7 +165,8 @@ mixin _$AuthController on _AuthControllerBase, Store {
   @override
   String toString() {
     return '''
-isLogined: ${isLogined}
+isLogined: ${isLogined},
+isArtist: ${isArtist}
     ''';
   }
 }
