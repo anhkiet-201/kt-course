@@ -1,6 +1,7 @@
 import 'package:kt_course/core/di/Injector.dart';
 import 'package:kt_course/core/navigation/navigator.dart';
 import 'package:kt_course/core/reactive/setting_value/controller/setting_value.dart';
+import 'package:kt_course/core/services/model/user/user.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/ui/pages/artist_access/artist_access_page.dart';
 import 'package:kt_course/ui/pages/artist_access/controller/artist_access_controller.dart';
@@ -30,6 +31,8 @@ import 'package:kt_course/ui/widgets/sign_in/controller/sign_in_controller.dart'
 import 'package:kt_course/ui/widgets/sign_in/sign_in.dart';
 import 'package:kt_course/ui/widgets/sign_up/controller/sign_up_controller.dart';
 import 'package:kt_course/ui/widgets/sign_up/sign_up.dart';
+import 'package:kt_course/ui/widgets/upload_song/controller/upload_song_controller.dart';
+import 'package:kt_course/ui/widgets/upload_song/upload_song.dart';
 import 'package:provider/provider.dart';
 
 // Creating an instance of the NavigationDefine class and assigning it to the variable nav
@@ -135,6 +138,16 @@ class NavigationDefine with AuthControllerProvider {
         animationType: NavigatorAnimationType.fade);
   }
 
+  toUploadMusic() {
+    _navigator.showBottomSheet(
+      Provider(
+        create: (_) => UploadSongController(),
+        child: const UploadSong(),
+      ),
+      title: 'Upload music'
+    );
+  }
+
   toSettingOptionsSelectSheet<T>(
       {required SettingValue<T> settingValue,
       required List<SettingOptionsSelectSheetItem> items,
@@ -164,13 +177,18 @@ class NavigationDefine with AuthControllerProvider {
     ));
   }
 
-  toProfile() {
-    _navigator.push(
-      Provider(
-        create: (_) => ProfileController(),
-        child: const ProfilePage(),
-      )
-    );
+  toProfile({User? user}) {
+    _navigator.push(Provider(
+      create: (_) => ProfileController(user: user),
+      child: const ProfilePage(),
+    ));
+  }
+
+  toArtistProfile({User? user}) {
+    _navigator.push(Provider(
+      create: (_) => ProfileController(viewType: ProfileViewType.artist),
+      child: const ProfilePage(),
+    ));
   }
 
   toEditProfile() {

@@ -36,6 +36,24 @@ mixin _$ProfileController on _ProfileControllerBase, Store {
     });
   }
 
+  late final _$_isLoadingAtom =
+      Atom(name: '_ProfileControllerBase._isLoading', context: context);
+
+  bool get isLoading {
+    _$_isLoadingAtom.reportRead();
+    return super._isLoading;
+  }
+
+  @override
+  bool get _isLoading => isLoading;
+
+  @override
+  set _isLoading(bool value) {
+    _$_isLoadingAtom.reportWrite(value, super._isLoading, () {
+      super._isLoading = value;
+    });
+  }
+
   late final _$_ProfileControllerBaseActionController =
       ActionController(name: '_ProfileControllerBase', context: context);
 

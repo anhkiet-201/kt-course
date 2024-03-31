@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:kt_course/core/logger/logger.dart';
 
-extension FirestoreExtension<T> on DocumentReference<T> {
+extension FirestoreExtension<T extends Object?> on DocumentReference<T> {
   Future<T?> get getOne async {
     try {
       final snapshot = await get();
@@ -12,17 +12,24 @@ extension FirestoreExtension<T> on DocumentReference<T> {
     }
   }
 
-  Future<List<Map<String, dynamic>>> getList(String path) async {
-    final snapshot = await collection(path).get();
-    return snapshot.docs.map((e) => e.data()).toList();
-  }
-
   Future<void> add(dynamic data) async {
     try {
       await update(data);
     } catch (_) {
-      log.d('user not exists!');
+      log.d('Data not exists!');
       await set(data);
+    }
+  }
+}
+
+extension FirestoreExtensionList<T extends Object?> on CollectionReference<T> {
+  Future<List<E>> getList<E>(E Function(T data) converter, {int limit = 20}) async {
+    try {
+      final snapshot = await get();
+      return snapshot.docs.map((e) => converter(e.data())).toList();
+    } catch (e) {
+      log.e(e);
+      rethrow;
     }
   }
 }

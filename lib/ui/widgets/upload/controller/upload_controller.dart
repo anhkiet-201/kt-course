@@ -19,32 +19,41 @@ abstract class _UploadControllerBase extends BaseController
   @readonly
   bool _isCompleted = false;
 
+  @readonly 
+  bool _isUploading = false;
+
   @readonly
   String _url = '';
 
   UploadTask? _task;
 
-  Function(String url)? _completeCallBack;
+  Function(String url, String token)? _completeCallBack;
+
+  @readonly
+  String _fileName = '...';
 
   @action
   Future<void> executeUploadTask({required UploadItem uploadItem}) async {
-    log.i('Upload file ${uploadItem.fileName}.${uploadItem.fileExtension}');
+    log.i('Upload file ${uploadItem.fileName}${uploadItem.fileExtension}');
+    _fileName = '${uploadItem.fileName}.${uploadItem.fileExtension}';
+    _isUploading = true;
     _task = storage.upload(uploadItem: uploadItem, reference: uploadItem.reference);
     _task?.snapshotEvents.listen((event) {
       if (event.totalBytes == 0) return;
       _process = (event.bytesTransferred / event.totalBytes);
     }).onDone(() async {
-      final url = await _task?.snapshot.ref.getDownloadURL() ?? '';
-      _url = url;
+      final parseUrl = (await _task?.snapshot.ref.getDownloadURL() ?? '').split('&token=');
+      _url = '${parseUrl.first}&token=${parseUrl.last}';
+      _isUploading = false;
       if(_completeCallBack != null) {
-        _completeCallBack!(url);
+        _completeCallBack!(parseUrl.first, parseUrl.last);
       }
       _isCompleted = true;
       log.i('Upload file complete');
     });
   }
 
-  void onComplete(Function(String url) completeCallBack) {
+  void onComplete(Function(String url, String token) completeCallBack) {
     _completeCallBack = completeCallBack;
   }
 

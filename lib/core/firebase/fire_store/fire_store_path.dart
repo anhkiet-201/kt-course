@@ -6,4 +6,7 @@ extension on FirebaseFireStoreQuery {
 
   CollectionReference<Map<String, dynamic>> get _artistCollection =>
       _fireStore.collection('Artist');
+
+  CollectionReference<Map<String, dynamic>> get _songCollection =>
+      _fireStore.collection('Song');
 }
