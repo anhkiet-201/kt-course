@@ -24,6 +24,7 @@ abstract class _AuthControllerBase extends BaseController
         ApiRepositoryProvider,
         LocalStorageProvider {
   final StreamController<User?> onUserChange = StreamController.broadcast();
+  StreamSubscription? _cancelable;
 
   _AuthControllerBase() {
     /// Navigate the screen based on authentication status
@@ -31,7 +32,7 @@ abstract class _AuthControllerBase extends BaseController
       if (event != null) {
         nav.toHome();
         /// Re-sync user data if it has change on Firestore
-        authRepository.onUserDataChange.listen((user) {
+        _cancelable = authRepository.onUserDataChange.listen((user) {
           if (user != null && user != _user) {
             log.i('User data has change!');
             syncUser(syncWithUpdateState: false);
@@ -39,6 +40,8 @@ abstract class _AuthControllerBase extends BaseController
         });
         log.d('Login with: ${event.toJson()}');
       } else {
+        /// Cancel listen stream if user is logout
+        _cancelable?.cancel();
         nav.toOnBoading();
         log.d('Not login!');
       }
@@ -133,7 +136,9 @@ abstract class _AuthControllerBase extends BaseController
     _isSyncing = true;
     await authRepository.sync();
     _user = authRepository.user;
-    _syncArtistData();
+    if (_user != null) {
+      _syncArtistData();
+    }
     _isSyncing = false;
     if(syncWithUpdateState) {
       onUserChange.sink.add(_user);
