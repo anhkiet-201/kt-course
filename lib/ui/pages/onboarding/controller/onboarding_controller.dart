@@ -23,12 +23,12 @@ abstract class _OnboardingControllerBase extends BaseController with Store, Auth
     _isLoading = false;
   }
 
-  void signIn() {
-    nav.toSignIn();
+  Future<void> signIn() async {
+    await nav.toSignIn();
   }
 
-  void signUp() {
-    nav.toSignUp();
+  Future<void> signUp() async {
+    await nav.toSignUp();
   }
 
   @override

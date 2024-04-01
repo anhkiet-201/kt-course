@@ -71,8 +71,8 @@ class NavigationDefine with AuthControllerProvider {
     );
   }
 
-  toSignUp() {
-    _navigator.push(
+  Future<T?>? toSignUp<T>() async {
+    return _navigator.push(
       Provider(
         create: (_) => SignUpController(),
         child: const SignUp(),
@@ -80,8 +80,8 @@ class NavigationDefine with AuthControllerProvider {
     );
   }
 
-  toSignIn() {
-    _navigator.showBottomSheet(
+  Future<T?>? toSignIn<T>() async {
+    return _navigator.showBottomSheet(
         Provider(
           create: (_) => SignInController(),
           child: const SignIn(),
