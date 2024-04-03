@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/core/base/exception/api_error.dart';
+import 'package:kt_course/core/navigation/material_page_route_custom.dart';
 import 'package:kt_course/core/navigation/navigator.dart' as nav;
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:top_snackbar_flutter/top_snack_bar.dart';
@@ -22,18 +23,9 @@ class NavigatorImpl implements nav.Navigator {
       Duration? duration,
       nav.NavigatorAnimationType animationType =
           nav.NavigatorAnimationType.fade}) {
-    final pageRoute =MaterialWithModalsPageRoute<T>(builder: (_) {
-            return page;
-          });
-        //  PageRouteBuilder<T>(
-
-        //     /// [opaque] set false, then the detail page can see the home page screen.
-        //     opaque: false,
-        //     transitionDuration: duration,
-        //     reverseTransitionDuration: duration,
-        //     fullscreenDialog: true,
-        //     pageBuilder: (context, _, __) => page,
-        //     transitionsBuilder: animationType.builder);
+           final pageRoute = PageRouteCustom<T>(builder: (_) {
+              return page;
+            });
     return switch (type) {
       nav.PushType.nomal =>
         nav.Navigator.navigationKey.currentState?.push(pageRoute),

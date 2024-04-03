@@ -9,6 +9,7 @@ class SButton extends StatelessWidget {
       required this.child,
       this.padding = const EdgeInsets.all(2),
       this.expand = true});
+
   final SButtonStyle style;
   final Function()? onPressed;
   final Widget child;
@@ -24,6 +25,7 @@ class SButton extends StatelessWidget {
           SButtonStyle.filled => _buildFilledStyle,
           SButtonStyle.outlined => _buildOutlinedStyle,
           SButtonStyle.text => _buildTextStyle,
+          SButtonStyle.normal => _buildNormalStyle,
           SButtonStyle.wrapItem => _buildWrapItemStyle
         },
       ),
@@ -33,18 +35,29 @@ class SButton extends StatelessWidget {
   Widget get _buildFilledStyle => IconButton.filled(
         onPressed: onPressed,
         icon: child,
+        style: IconButton.styleFrom(
+            minimumSize: Size(expand ? double.infinity : 50, 50)),
       );
 
   Widget get _buildOutlinedStyle => IconButton.outlined(
         onPressed: onPressed,
         icon: child,
+        style: IconButton.styleFrom(
+            minimumSize: Size(expand ? double.infinity : 50, 50)),
       );
 
   Widget get _buildTextStyle => TextButton(
         onPressed: onPressed,
+        style: TextButton.styleFrom(
+            minimumSize: Size(expand ? double.infinity : 50, 50)),
         child: child,
       );
 
+  Widget get _buildNormalStyle => IconButton(
+        onPressed: onPressed,
+        style: IconButton.styleFrom(
+            minimumSize: Size(expand ? double.infinity : 50, 50)),
+        icon: child,);
   Widget get _buildWrapItemStyle => GestureDetector(
         onTap: onPressed,
         child: child,
@@ -55,5 +68,6 @@ enum SButtonStyle {
   outlined,
   filled,
   text,
+  normal,
   wrapItem;
 }

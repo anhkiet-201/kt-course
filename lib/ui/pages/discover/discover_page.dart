@@ -5,6 +5,7 @@ import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
+import 'package:kt_course/global/player/player_controller_provider.dart';
 import 'package:kt_course/ui/pages/discover/controller/discover_controller.dart';
 import 'package:kt_course/ui/widgets/bouncing_tap_wrapper/bouncing_tap_wrapper.dart';
 import 'package:kt_course/ui/widgets/card/listened_recently.dart';
@@ -12,7 +13,7 @@ import 'package:kt_course/ui/widgets/card/play_list_card.dart';
 import 'package:kt_course/ui/widgets/staggered_list/staggered_list.dart';
 
 class DiscoverPage extends StatelessWidget
-    with ControllerProvider<DiscoverController> {
+    with ControllerProvider<DiscoverController>, PlayerControllerProvider {
   const DiscoverPage({super.key});
 
   static final maxPageHeight =
