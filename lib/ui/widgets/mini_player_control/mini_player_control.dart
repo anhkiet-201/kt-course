@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
@@ -30,29 +32,59 @@ class MiniPlayerControl extends StatelessWidget with PlayerControllerProvider {
                   onPressed: () {
                     nav.toMusicPlayer();
                   },
-                  child: Container(
-                    padding: const EdgeInsets.only(left: 8, right: 8),
-                    height: 62,
+                  child: SizedBox(
                     width: context.width,
-                    decoration: BoxDecoration(
-                      color: context.color.inversePrimary,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    height: 62,
+                    child: Stack(
                       children: [
-                        Expanded(
-                          child: Row(
+                        SizedBox(
+                          height: 62,
+                          width: context.width,
+                          child: Stack(
                             children: [
-                              _buildAudioCover(),
-                              _buildSongInfo(context),
-                              _buildAddButton(context),
-                              _buildPlayButton(),
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(8),
+                                child: Image.network(
+                                  'https://www.forbes.com/advisor/wp-content/uploads/2023/09/how-much-does-a-cat-cost.jpeg-900x510.jpg',
+                                  fit: BoxFit.cover,
+                                  height: (context.height * 0.95) - 1,
+                                  width: context.width,
+                                ),
+                              ),
+                              ClipRRect(
+                                // Clip it cleanly.
+                                borderRadius: BorderRadius.circular(8),
+                                child: BackdropFilter(
+                                  filter:
+                                      ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+                                  child: Container(
+                                    color: Colors.black54,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ).heroTag('background'),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 8, right: 8),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Row(
+                                  children: [
+                                    _buildAudioCover(),
+                                    _buildSongInfo(context),
+                                    _buildAddButton(context),
+                                    _buildPlayButton(),
+                                  ],
+                                ),
+                              ),
+                              _buildSliderBar()
                             ],
                           ),
                         ),
-                        _buildSliderBar()
                       ],
                     ),
                   ),
@@ -80,7 +112,7 @@ class MiniPlayerControl extends StatelessWidget with PlayerControllerProvider {
               textAlign: TextAlign.right,
               fadedBorder: true,
               fadedBorderWidth: 0.05,
-            ).heroTag('title'),
+            ),
             TextScroll(
               'To use this package, add text_scroll asd.     ',
               mode: TextScrollMode.endless,

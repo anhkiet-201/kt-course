@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -10,6 +12,7 @@ import 'package:kt_course/ui/pages/music_player/controller/music_player_controll
 import 'package:kt_course/ui/widgets/bouncing_tap_wrapper/bouncing_tap_wrapper.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:kt_course/ui/widgets/button/close_button.dart' as button;
 
 class MusicPlayerPage extends StatelessWidget
     with ControllerProvider<MusicPlayerController> {
@@ -18,42 +21,81 @@ class MusicPlayerPage extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: context.color.primaryContainer,
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.only(bottom: 20),
-        child: Column(
-          children: [_player],
-        ),
+      backgroundColor: Colors.transparent,
+      extendBodyBehindAppBar: true,
+      body: Stack(
+        children: [
+          SizedBox(
+            height: context.height,
+            width: context.width,
+            child: Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.network(
+                    'https://www.forbes.com/advisor/wp-content/uploads/2023/09/how-much-does-a-cat-cost.jpeg-900x510.jpg',
+                    fit: BoxFit.cover,
+                    height: context.height,
+                    width: context.width,
+                  ),
+                ),
+                ClipRRect(
+                  // Clip it cleanly.
+                  borderRadius: BorderRadius.circular(8),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+                    child: Container(
+                      color: Colors.black54,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ).heroTag('background'),
+          SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _player,
+                _body,
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
 
   Widget get _player => Builder(builder: (context) {
         return SizedBox(
-          height: context.height * 0.95,
+          height: context.height,
           width: context.width,
           child: Stack(
             children: [
-              Image.network(
-                'https://www.forbes.com/advisor/wp-content/uploads/2023/09/how-much-does-a-cat-cost.jpeg-900x510.jpg',
-                fit: BoxFit.cover,
-                height: (context.height * 0.95) - 1,
-                width: context.width,
-              ),
               Container(
-                height: context.height * 0.95,
+                height: context.height,
                 width: context.width,
                 decoration: BoxDecoration(
                     gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                      Colors.black45,
-                      Colors.black54,
-                      context.color.primaryContainer
+                      Colors.transparent,
+                      Colors.transparent,
+                      context.color.background
                     ])),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    const SafeArea(
+                      child: Padding(
+                        padding: EdgeInsets.all(8.0),
+                        child: SizedBox.square(
+                          dimension: 30,
+                          child: button.CloseButton(),
+                        ),
+                      ),
+                    ),
                     Expanded(
                       child: Center(
                         child: ClipRRect(
@@ -98,7 +140,7 @@ class MusicPlayerPage extends StatelessWidget
                     'Song name',
                     style: context.textTheme.titleMedium
                         ?.copyWith(fontWeight: FontWeight.bold),
-                  ).heroTag('title'),
+                  ),
                   Text(
                     'Artist',
                     style: context.textTheme.titleSmall?.copyWith(
@@ -140,7 +182,7 @@ class MusicPlayerPage extends StatelessWidget
                             onChanged: ctrl.onSeeking,
                             onChangeEnd: ctrl.onEndSeek,
                             max: duration,
-                            inactiveColor: context.color.onPrimaryContainer,
+                            inactiveColor: context.color.onBackground,
                           ),
                         ],
                       );
@@ -150,20 +192,21 @@ class MusicPlayerPage extends StatelessWidget
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   StreamBuilder<bool>(
-                    stream: ctrl.playerController.shuffle,
-                    builder: (context, snapshot) {
-                      final isShuffle = snapshot.data ?? false;
-                      return BouncingTapWaraper(
-                        child: GestureDetector(
-                          onTap: () => ctrl.playerController.setShuffle(!isShuffle),
-                          child: Icon(
-                            CupertinoIcons.shuffle,
-                            color: context.color.onPrimaryContainer.withOpacity(isShuffle ? 1.0 : 0.5),
+                      stream: ctrl.playerController.shuffle,
+                      builder: (context, snapshot) {
+                        final isShuffle = snapshot.data ?? false;
+                        return BouncingTapWaraper(
+                          child: GestureDetector(
+                            onTap: () =>
+                                ctrl.playerController.setShuffle(!isShuffle),
+                            child: Icon(
+                              CupertinoIcons.shuffle,
+                              color: context.color.onBackground
+                                  .withOpacity(isShuffle ? 1.0 : 0.5),
+                            ),
                           ),
-                        ),
-                      );
-                    }
-                  ),
+                        );
+                      }),
                   Expanded(
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -173,7 +216,7 @@ class MusicPlayerPage extends StatelessWidget
                           style: SButtonStyle.text,
                           child: Icon(
                             Icons.skip_previous_rounded,
-                            color: context.color.onPrimaryContainer,
+                            color: context.color.onBackground,
                             size: 40,
                           ),
                         ),
@@ -202,8 +245,8 @@ class MusicPlayerPage extends StatelessWidget
                                       case PlayState.loading:
                                         return LoadingAnimationWidget
                                             .prograssiveDots(
-                                                color: context
-                                                    .color.onPrimaryContainer,
+                                                color:
+                                                    context.color.onBackground,
                                                 size: 50);
                                       case PlayState.playing:
                                       case PlayState.pause:
@@ -212,8 +255,7 @@ class MusicPlayerPage extends StatelessWidget
                                               ? Icons
                                                   .pause_circle_filled_rounded
                                               : Icons.play_circle_fill_rounded,
-                                          color:
-                                              context.color.onPrimaryContainer,
+                                          color: context.color.onBackground,
                                           size: 50,
                                         );
                                       case PlayState.finish:
@@ -221,13 +263,12 @@ class MusicPlayerPage extends StatelessWidget
                                           return LoadingAnimationWidget
                                               .prograssiveDots(
                                                   color: context
-                                                      .color.onPrimaryContainer,
+                                                      .color.onBackground,
                                                   size: 50);
                                         }
                                         return Icon(
                                           Icons.replay_circle_filled_rounded,
-                                          color:
-                                              context.color.onPrimaryContainer,
+                                          color: context.color.onBackground,
                                           size: 50,
                                         );
                                     }
@@ -242,7 +283,7 @@ class MusicPlayerPage extends StatelessWidget
                           style: SButtonStyle.text,
                           child: Icon(
                             Icons.skip_next_rounded,
-                            color: context.color.onPrimaryContainer,
+                            color: context.color.onBackground,
                             size: 40,
                           ),
                         ),
@@ -254,8 +295,7 @@ class MusicPlayerPage extends StatelessWidget
                     style: SButtonStyle.text,
                     child: Icon(
                       Icons.loop_rounded,
-                      color: context.color.onPrimaryContainer,
-
+                      color: context.color.onBackground,
                     ),
                   ),
                 ],
@@ -316,6 +356,20 @@ class MusicPlayerPage extends StatelessWidget
                     )
                   ]),
             ),
+          ),
+        );
+      });
+
+  Widget get _body => Builder(builder: (context) {
+        return DecoratedBox(
+          decoration: BoxDecoration(color: context.color.background),
+          child: const Column(
+            children: [
+              SizedBox(
+                height: 500,
+                width: double.infinity,
+              )
+            ],
           ),
         );
       });

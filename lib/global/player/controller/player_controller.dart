@@ -41,7 +41,7 @@ abstract class _PlayerControllerBase extends BaseController with Store {
 
   @computed
   PlayState get playState => switch(_playingState) {
-    ProcessingState.idle => PlayState.loading,
+    ProcessingState.idle => PlayState.pause,
     ProcessingState.loading => PlayState.loading,
     ProcessingState.buffering => PlayState.loading,
     ProcessingState.ready => _playing ? PlayState.playing : PlayState.pause,
