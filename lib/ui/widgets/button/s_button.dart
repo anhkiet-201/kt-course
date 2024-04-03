@@ -25,7 +25,8 @@ class SButton extends StatelessWidget {
           SButtonStyle.filled => _buildFilledStyle,
           SButtonStyle.outlined => _buildOutlinedStyle,
           SButtonStyle.text => _buildTextStyle,
-          SButtonStyle.normal => _buildNormalStyle
+          SButtonStyle.normal => _buildNormalStyle,
+          SButtonStyle.wrapItem => _buildWrapItemStyle
         },
       ),
     );
@@ -56,7 +57,10 @@ class SButton extends StatelessWidget {
         onPressed: onPressed,
         style: IconButton.styleFrom(
             minimumSize: Size(expand ? double.infinity : 50, 50)),
-        icon: child,
+        icon: child,);
+  Widget get _buildWrapItemStyle => GestureDetector(
+        onTap: onPressed,
+        child: child,
       );
 }
 
@@ -64,5 +68,6 @@ enum SButtonStyle {
   outlined,
   filled,
   text,
-  normal;
+  normal,
+  wrapItem;
 }

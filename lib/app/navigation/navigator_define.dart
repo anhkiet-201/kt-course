@@ -1,17 +1,25 @@
 import 'package:kt_course/core/di/Injector.dart';
 import 'package:kt_course/core/navigation/navigator.dart';
 import 'package:kt_course/core/reactive/setting_value/controller/setting_value.dart';
-import 'package:kt_course/ui/pages/course_details/controller/course_details_controller.dart';
-import 'package:kt_course/ui/pages/course_details/course_details_page.dart';
+import 'package:kt_course/core/services/model/user/user.dart';
+import 'package:kt_course/global/auth/auth_controller_provider.dart';
+import 'package:kt_course/ui/pages/artist_access/artist_access_page.dart';
+import 'package:kt_course/ui/pages/artist_access/controller/artist_access_controller.dart';
 import 'package:kt_course/ui/pages/home/controller/home_controller.dart';
 import 'package:kt_course/ui/pages/home/home_page.dart';
 import 'package:kt_course/ui/pages/music_player/controller/music_player_controller.dart';
 import 'package:kt_course/ui/pages/music_player/music_player_page.dart';
 import 'package:kt_course/ui/pages/onboarding/controller/onboarding_controller.dart';
 import 'package:kt_course/ui/pages/onboarding/onboarding_page.dart';
+import 'package:kt_course/ui/pages/profile/controller/profile_controller.dart';
+import 'package:kt_course/ui/pages/profile/profile_page.dart';
 import 'package:kt_course/ui/pages/settings/settings_page.dart';
+import 'package:kt_course/ui/widgets/artist_register/artist_register.dart';
+import 'package:kt_course/ui/widgets/artist_register/controller/artist_register_controller.dart';
 import 'package:kt_course/ui/widgets/custom_video_player/controller/custom_video_player_controller.dart';
 import 'package:kt_course/ui/widgets/custom_video_player/custom_video_player_full_screen.dart';
+import 'package:kt_course/ui/widgets/edit_profile/controller/edit_profile_controller.dart';
+import 'package:kt_course/ui/widgets/edit_profile/edit_profile.dart';
 import 'package:kt_course/ui/widgets/input_email_reset/controller/input_email_reset_controller.dart';
 import 'package:kt_course/ui/widgets/input_email_reset/input_email_reset.dart';
 import 'package:kt_course/ui/widgets/reset_password/controller/reset_password_controller.dart';
@@ -23,13 +31,15 @@ import 'package:kt_course/ui/widgets/sign_in/controller/sign_in_controller.dart'
 import 'package:kt_course/ui/widgets/sign_in/sign_in.dart';
 import 'package:kt_course/ui/widgets/sign_up/controller/sign_up_controller.dart';
 import 'package:kt_course/ui/widgets/sign_up/sign_up.dart';
+import 'package:kt_course/ui/widgets/upload_song/controller/upload_song_controller.dart';
+import 'package:kt_course/ui/widgets/upload_song/upload_song.dart';
 import 'package:provider/provider.dart';
 
 // Creating an instance of the NavigationDefine class and assigning it to the variable nav
 final nav = NavigationDefine();
 
 // Defining the NavigationDefine class
-class NavigationDefine {
+class NavigationDefine with AuthControllerProvider {
   // Creating a final variable to hold the Navigator instance obtained from the dependency injector
   final _navigator = injector.get<Navigator>();
 
@@ -61,8 +71,8 @@ class NavigationDefine {
     );
   }
 
-  toSignUp() {
-    _navigator.push(
+  Future<T?>? toSignUp<T>() async {
+    return _navigator.push(
       Provider(
         create: (_) => SignUpController(),
         child: const SignUp(),
@@ -70,14 +80,13 @@ class NavigationDefine {
     );
   }
 
-  toSignIn() {
-    _navigator.showBottomSheet(
-      Provider(
-        create: (_) => SignInController(),
-        child: const SignIn(),
-      ),
-      title: 'Đăng nhập'
-    );
+  Future<T?>? toSignIn<T>() async {
+    return _navigator.showBottomSheet(
+        Provider(
+          create: (_) => SignInController(),
+          child: const SignIn(),
+        ),
+        title: 'Đăng nhập');
   }
 
   toResetPassword({
@@ -98,17 +107,45 @@ class NavigationDefine {
 
   toSendEmailReset() {
     _navigator.showBottomSheet(
+        Provider(
+          create: (_) => InputEmailResetController(),
+          child: const InputEmailReset(),
+        ),
+        title: 'Quên mật khẩu');
+  }
+
+  toArtistRegister() {
+    _navigator.showBottomSheet(
       Provider(
-        create: (_) => InputEmailResetController(),
-        child: const InputEmailReset(),
+        create: (_) => ArtistRegisterController(),
+        child: ArtistRegister(),
       ),
-      title: 'Quên mật khẩu'
+      title: 'Artist Register',
+    );
+  }
+
+  toArtistAccess() {
+    _navigator.push(
+      Provider(
+        create: (_) => ArtistAccessController(),
+        child: const ArtistAccessPage(),
+      ),
     );
   }
 
   toSettings() {
     _navigator.push(const SettingsPage(),
         animationType: NavigatorAnimationType.fade);
+  }
+
+  toUploadMusic() {
+    _navigator.showBottomSheet(
+      Provider(
+        create: (_) => UploadSongController(),
+        child: const UploadSong(),
+      ),
+      title: 'Upload music'
+    );
   }
 
   toSettingOptionsSelectSheet<T>(
@@ -129,15 +166,6 @@ class NavigationDefine {
         maxChildSize: 0.5);
   }
 
-  toCourseDetails() {
-    final controller = CourseDetailsController();
-    _navigator.push(Provider(
-      create: (_) => controller,
-      child: const CourseDetailsPage(),
-      dispose: (_, __) => controller.onDispose(),
-    ));
-  }
-
   enterVideoPlayerFullScreenMode(CustomVideoPlayerController controller) {
     _navigator.push(CustomVideoPlayerFullScreen(controller));
   }
@@ -147,5 +175,29 @@ class NavigationDefine {
       create: (_) => MusicPlayerController(),
       child: const MusicPlayerPage(),
     ));
+  }
+
+  toProfile({User? user}) {
+    _navigator.push(Provider(
+      create: (_) => ProfileController(user: user),
+      child: const ProfilePage(),
+    ));
+  }
+
+  toArtistProfile({User? user}) {
+    _navigator.push(Provider(
+      create: (_) => ProfileController(viewType: ProfileViewType.artist),
+      child: const ProfilePage(),
+    ));
+  }
+
+  toEditProfile() {
+    _navigator.showBottomSheet(
+      Provider(
+        create: (_) => EditProfileController(),
+        child: const EditProfile(),
+      ),
+      title: 'Edit profile',
+    );
   }
 }

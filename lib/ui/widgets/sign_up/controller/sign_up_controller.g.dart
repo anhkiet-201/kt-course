@@ -30,16 +30,16 @@ mixin _$SignUpController on _SignUpControllerBase, Store {
   late final _$_selectedGenderAtom =
       Atom(name: '_SignUpControllerBase._selectedGender', context: context);
 
-  SGender? get selectedGender {
+  Gender? get selectedGender {
     _$_selectedGenderAtom.reportRead();
     return super._selectedGender;
   }
 
   @override
-  SGender? get _selectedGender => selectedGender;
+  Gender? get _selectedGender => selectedGender;
 
   @override
-  set _selectedGender(SGender? value) {
+  set _selectedGender(Gender? value) {
     _$_selectedGenderAtom.reportWrite(value, super._selectedGender, () {
       super._selectedGender = value;
     });
@@ -148,7 +148,7 @@ mixin _$SignUpController on _SignUpControllerBase, Store {
   }
 
   @override
-  void selectGender(SGender gender) {
+  void selectGender(Gender gender) {
     final _$actionInfo = _$_SignUpControllerBaseActionController.startAction(
         name: '_SignUpControllerBase.selectGender');
     try {

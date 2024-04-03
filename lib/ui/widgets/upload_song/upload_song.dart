@@ -1,0 +1,212 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:kt_course/common/color/color.dart';
+import 'package:kt_course/common/extensions/context_extensions.dart';
+import 'package:kt_course/core/base/controller/controller_provider.dart';
+import 'package:kt_course/ui/widgets/bouncing_tap_wrapper/bouncing_tap_wrapper.dart';
+import 'package:kt_course/ui/widgets/button/s_button.dart';
+import 'package:kt_course/ui/widgets/custom_textfield/custom_textfield.dart';
+import 'package:kt_course/ui/widgets/upload/image_upload.dart';
+import 'package:kt_course/ui/widgets/upload/song_upload.dart';
+import 'package:kt_course/ui/widgets/upload_song/controller/upload_song_controller.dart';
+
+class UploadSong extends StatelessWidget
+    with ControllerProvider<UploadSongController> {
+  const UploadSong({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            _coverPicker,
+            _inputSongName,
+            _audioPicker,
+            _inputSongDescription,
+            _button,
+          ],
+        ),
+      ),
+    );
+  }
+
+  SizedBox get _coverPicker => SizedBox.square(
+        dimension: 200,
+        child: Observer(builder: (context) {
+          final ctrl = controller(context);
+          if (!ctrl.isPickedImage) {
+            return SButton(
+              onPressed: ctrl.pickImage,
+              style: SButtonStyle.wrapItem,
+              child: Container(
+                decoration: BoxDecoration(
+                    border: Border.all(
+                      color: context.color.onBackground.withOpacity(0.3),
+                    ),
+                    borderRadius: BorderRadius.circular(5)),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.add_a_photo_rounded,
+                      color: context.color.onBackground.withOpacity(0.3),
+                    ),
+                    Text(
+                      'Add a photo',
+                      style: context.textTheme.labelMedium?.copyWith(
+                        color: context.color.onBackground.withOpacity(0.3),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            );
+          }
+          return Stack(
+            alignment: Alignment.bottomRight,
+            children: [
+              ImageUpload(
+                controller: ctrl.imageUploadController,
+              ),
+              Positioned(
+                bottom: 10,
+                right: 10,
+                child: SizedBox.square(
+                  dimension: 50,
+                  child: SButton(
+                      onPressed: ctrl.clearPickedImage,
+                      style: SButtonStyle.filled,
+                      expand: false,
+                      child: Icon(
+                        Icons.close_rounded,
+                        color: context.color.onBackground,
+                      )),
+                ),
+              )
+            ],
+          );
+        }),
+      );
+
+  Widget get _inputSongName => Builder(builder: (context) {
+        return Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Song name',
+                style: context.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              CustomTextField(
+                controller: controller(context).nameController,
+                maxLines: 1,
+              ),
+            ],
+          ),
+        );
+      });
+
+  Widget get _audioPicker => SizedBox(
+        width: double.infinity,
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Observer(builder: (context) {
+            final ctrl = controller(context);
+            return ctrl.isPickedAudio
+                ? Row(
+                    children: [
+                      Expanded(
+                        child: SongUpload(controller: ctrl.uploadController),
+                      ),
+                      BouncingTapWaraper(
+                        child: GestureDetector(
+                          onTap: ctrl.clearPickedAudio,
+                          child: Icon(
+                            Icons.clear_rounded,
+                            color: context.color.onBackground,
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                : BouncingTapWaraper(
+                    child: GestureDetector(
+                      onTap: () => ctrl.pickAudio(),
+                      child: Container(
+                        margin: const EdgeInsets.all(16),
+                        width: double.infinity,
+                        height: 50,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: context.color.onBackground.withOpacity(0.5),
+                          ),
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.add,
+                              color:
+                                  context.color.onBackground.withOpacity(0.5),
+                            ),
+                            const SizedBox(
+                              width: 5,
+                            ),
+                            Text(
+                              'Add a audio file!',
+                              style: TextStyle(
+                                color:
+                                    context.color.onBackground.withOpacity(0.5),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+          }),
+        ),
+      );
+
+  Widget get _button => Observer(builder: (context) {
+        final ctrl = controller(context);
+        return SButton(
+          padding: const EdgeInsets.all(16),
+          onPressed: ctrl.isValid ? ctrl.submit : null,
+          child: const Text('Summit'),
+        );
+      });
+
+  Widget get _inputSongDescription=> Builder(builder: (context) {
+        return Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Song description',
+                style: context.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              CustomTextField(
+                controller: controller(context).descriptionController,
+              ),
+            ],
+          ),
+        );
+      });
+}

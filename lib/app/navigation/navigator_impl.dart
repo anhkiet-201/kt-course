@@ -9,6 +9,8 @@ import 'package:kt_course/core/navigation/navigator.dart' as nav;
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:top_snackbar_flutter/top_snack_bar.dart';
 
+var globalContext = nav.Navigator.globalContext;
+
 class NavigatorImpl implements nav.Navigator {
   @override
   void pop({Object? result}) {
@@ -18,7 +20,7 @@ class NavigatorImpl implements nav.Navigator {
   @override
   Future<T?>? push<T>(Widget page,
       {nav.PushType type = nav.PushType.nomal,
-      Duration duration = const Duration(milliseconds: 300),
+      Duration? duration,
       nav.NavigatorAnimationType animationType =
           nav.NavigatorAnimationType.fade}) {
            final pageRoute = PageRouteCustom<T>(builder: (_) {
@@ -122,7 +124,7 @@ class NavigatorImpl implements nav.Navigator {
                   title: Builder(builder: (titleContext) {
                     return Text(
                       title?.tr(context: titleContext) ?? '',
-                      style: context.textTheme.titleLarge
+                      style: context.textTheme.titleMedium
                           ?.copyWith(fontWeight: FontWeight.bold),
                     );
                   }),

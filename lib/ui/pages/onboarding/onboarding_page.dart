@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
+import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/ui/pages/onboarding/controller/onboarding_controller.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:neumorphic_ui/neumorphic_ui.dart';
 
 class OnboardingPage extends StatelessWidget
-    with ControllerProvider<OnboardingController> {
+    with ControllerProvider<OnboardingController>, AuthControllerProvider {
   const OnboardingPage({super.key});
 
   @override
@@ -34,9 +38,31 @@ class OnboardingPage extends StatelessWidget
     );
   }
 
-  Widget get _content => Builder(builder: (context) {
-        return Column(
-          children: [_appLogo, _introText, _optionsButton,],
+  Widget get _content => Column(
+    children: [
+      _appLogo,
+      _introText,
+      Observer(builder: (context) {
+        return controller(context).isLoading || authController.isSyncing
+            ? _loading
+            : _optionsButton;
+      })
+    ],
+  );
+
+  Widget get _loading => Observer(builder: (context) {
+        return SizedBox(
+          height: 400,
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                LoadingAnimationWidget.prograssiveDots(
+                    color: context.color.onBackground, size: 50),
+                Text(authController.isSyncing ? 'Syncing data...' : '')
+              ],
+            ),
+          ),
         );
       });
 

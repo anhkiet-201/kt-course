@@ -1,0 +1,13 @@
+import 'package:kt_course/core/base/repository/base_repository.dart';
+import 'package:kt_course/core/services/model/artist/artist.dart';
+import 'package:kt_course/core/services/model/song/song.dart';
+
+abstract interface class ApiRepository extends BaseRepository {
+  Future<void> registerAsArtist({required Artist artist});
+
+  Future<void> unRegisterAsArtist();
+
+  Future<Artist?> getArtistProfileById({required String id});
+
+  Future<void> uploadSong({required Song song});
+}

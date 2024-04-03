@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
@@ -51,7 +52,7 @@ class MusicPlayerPage extends StatelessWidget
                 ),
               ],
             ),
-          ).heroTag('background'),
+          ).heroTag('background', reverse: true),
           SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,7 +96,10 @@ class MusicPlayerPage extends StatelessWidget
                           child: button.CloseButton(),
                         ),
                       ),
-                    ),
+                    ).animate().fade(
+                          duration: 300.ms,
+                          delay: 300.ms,
+                        ),
                     Expanded(
                       child: Center(
                         child: ClipRRect(
@@ -118,7 +122,10 @@ class MusicPlayerPage extends StatelessWidget
                           height: 20,
                         )
                       ],
-                    )
+                    ).animate().fade(
+                          duration: 300.ms,
+                          delay: 300.ms,
+                        ),
                   ],
                 ),
               )
