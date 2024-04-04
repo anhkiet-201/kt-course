@@ -10,8 +10,9 @@ Future<T> call<T>(Future<T> Function() function) async =>
       throw APIError(messages: [error.message ?? 'Something is wrong!']);
     });
 
-Future<FirePagination<T>> paginationCall<T>({
+Future<FirePagination<T, E>> paginationCall<T, E>({
   required CollectionReference<T> ref,
+  required E Function(T element) converter,
   int limit = 20,
   QueryDocumentSnapshot<T>? cursor,
 }) async {
@@ -24,8 +25,8 @@ Future<FirePagination<T>> paginationCall<T>({
     log.i('No more data');
     newCursor = null;
   }
-  return FirePagination<T>(
+  return FirePagination<T, E>(
     cursor: newCursor,
-    data: snapshot.docs,
+    data: snapshot.docs.map((e) => converter(e.data())).toList(),
   );
 }
