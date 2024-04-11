@@ -24,9 +24,9 @@ extension FirestoreExtension<T extends Object?> on DocumentReference<T> {
   }
 }
 
-extension FirestoreExtensionList<T extends Object?> on CollectionReference<T> {
+extension FirestoreExtensionList on Query<Map<String, dynamic>> {
   Future<List<E>> getList<E>(
-    E Function(T data) converter, {
+    E Function(Map<String, dynamic> data) converter, {
     int limit = 20,
   }) async {
     try {
@@ -38,13 +38,13 @@ extension FirestoreExtensionList<T extends Object?> on CollectionReference<T> {
     }
   }
 
-  Future<FirePagination<T, E>> getPagination<E>({
+  Future<FirePagination<E>> getPagination<E>({
     int limit = 20,
-    QueryDocumentSnapshot<T>? cursor,
-    required E Function(T element) converter,
+    CursorType? cursor,
+    required E Function(Map<String, dynamic> element) converter,
   }) async {
     try {
-      final snapshot = await paginationCall<T, E>(
+      final snapshot = await paginationCall<E>(
         ref: this,
         converter: converter,
         cursor: cursor,
