@@ -1,0 +1,4 @@
+enum ProfileMenuOptionsType {
+  userProfile,
+  artistProfile,
+}

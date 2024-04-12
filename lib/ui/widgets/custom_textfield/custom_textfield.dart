@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:kt_course/common/color/color.dart';
+import 'package:kt_course/common/extensions/context_extensions.dart';
 
 class CustomTextField extends StatelessWidget {
   const CustomTextField(
@@ -29,7 +30,7 @@ class CustomTextField extends StatelessWidget {
   final Widget? prefixIcon;
   final Widget? suffixIcon;
   final Function(String)? onChanged;
-  final TextInputType?keyboardType;
+  final TextInputType? keyboardType;
   final List<TextInputFormatter>? inputFormatters;
   final bool autofocus;
   final FocusNode? focusNode;
@@ -59,6 +60,10 @@ class CustomTextField extends StatelessWidget {
             border: InputBorder.none,
             suffixIcon: suffixIcon,
             prefixIcon: prefixIcon,
+            hintText: hintText,
+            hintStyle: TextStyle(
+              color: context.color.onBackground.withOpacity(0.5),
+            ),
           ),
           inputFormatters: inputFormatters,
           keyboardType: keyboardType,

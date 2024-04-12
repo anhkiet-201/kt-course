@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:kt_course/common/extensions/date_time_extensions.dart';
 
 /// Extension providing convenient methods for formatting numbers.
 extension NumberExtension on num {
@@ -27,5 +28,16 @@ extension NumberExtension on num {
   /// final percent = 0.75;
   /// final formattedPercent = percent.decimalPercentFormat; // Output: 75.00%
   /// ```
-  String get decimalPercentFormat => NumberFormat.decimalPercentPattern().format(this);
+  String get decimalPercentFormat =>
+      NumberFormat.decimalPercentPattern().format(this);
+
+  /// Formats the number as a date time string with current locate.
+  ///
+  /// Example:
+  /// ```dart
+  /// final dateSinceEpoch = 1711872425064;
+  /// final formattedDateTime = dateSinceEpoch.toDateTimeFormat; // Output: 75.00%
+  ///
+  String get toDateTimeFormat =>
+      DateTime.fromMillisecondsSinceEpoch(toInt()).dateFormat;
 }

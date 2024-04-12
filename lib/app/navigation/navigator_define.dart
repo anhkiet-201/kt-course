@@ -1,12 +1,16 @@
+import 'package:flutter/widgets.dart' as material;
 import 'package:kt_course/core/di/Injector.dart';
 import 'package:kt_course/core/navigation/navigator.dart';
 import 'package:kt_course/core/reactive/setting_value/controller/setting_value.dart';
+import 'package:kt_course/core/services/model/song/song.dart';
 import 'package:kt_course/core/services/model/user/user.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/ui/pages/artist_access/artist_access_page.dart';
 import 'package:kt_course/ui/pages/artist_access/controller/artist_access_controller.dart';
 import 'package:kt_course/ui/pages/home/controller/home_controller.dart';
 import 'package:kt_course/ui/pages/home/home_page.dart';
+import 'package:kt_course/ui/pages/manage_uploaded_songs/controller/manage_uploaded_songs_controller.dart';
+import 'package:kt_course/ui/pages/manage_uploaded_songs/manage_uploaded_songs_page.dart';
 import 'package:kt_course/ui/pages/music_player/controller/music_player_controller.dart';
 import 'package:kt_course/ui/pages/music_player/music_player_page.dart';
 import 'package:kt_course/ui/pages/onboarding/controller/onboarding_controller.dart';
@@ -16,6 +20,8 @@ import 'package:kt_course/ui/pages/profile/profile_page.dart';
 import 'package:kt_course/ui/pages/settings/settings_page.dart';
 import 'package:kt_course/ui/widgets/artist_register/artist_register.dart';
 import 'package:kt_course/ui/widgets/artist_register/controller/artist_register_controller.dart';
+import 'package:kt_course/ui/widgets/confirm_delete_song/confirm_delete_song.dart';
+import 'package:kt_course/ui/widgets/confirm_delete_song/controller/confirm_delete_song_controller.dart';
 import 'package:kt_course/ui/widgets/custom_video_player/controller/custom_video_player_controller.dart';
 import 'package:kt_course/ui/widgets/custom_video_player/custom_video_player_full_screen.dart';
 import 'package:kt_course/ui/widgets/edit_profile/controller/edit_profile_controller.dart';
@@ -46,6 +52,8 @@ class NavigationDefine with AuthControllerProvider {
   // Method to show a snack bar, with optional message and error parameters
   showSnackBar({String? message, dynamic error}) =>
       _navigator.showSnackBar(message: message, error: error);
+
+  showConfirm(material.Widget page) => _navigator.showConfirmSheet(page);
 
   pop({Object? result}) {
     return _navigator.pop(result: result);
@@ -140,12 +148,11 @@ class NavigationDefine with AuthControllerProvider {
 
   toUploadMusic() {
     _navigator.showBottomSheet(
-      Provider(
-        create: (_) => UploadSongController(),
-        child: const UploadSong(),
-      ),
-      title: 'Upload music'
-    );
+        Provider(
+          create: (_) => UploadSongController(),
+          child: const UploadSong(),
+        ),
+        title: 'Upload music');
   }
 
   toSettingOptionsSelectSheet<T>(
@@ -198,6 +205,25 @@ class NavigationDefine with AuthControllerProvider {
         child: const EditProfile(),
       ),
       title: 'Edit profile',
+    );
+  }
+
+  toManageUploadedSongs() {
+    _navigator.push(Provider(
+      create: (_) => ManageUploadedSongsController(),
+      child: const ManageUploadedSongsPage(),
+    ));
+  }
+
+  Future<T?>? toConfirmDeleteSongSheet<T>({
+    required Song song,
+  }) {
+    return _navigator.showBottomSheet<T>(
+      Provider(
+        create: (_) => ConfirmDeleteSongController(song: song),
+        child: const ConfirmDeleteSong(),
+      ),
+      title: 'Confirm to delete ${song.name}'
     );
   }
 }

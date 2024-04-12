@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:kt_course/core/firebase/extensions/fire_store_extensions.dart';
 import 'package:kt_course/core/firebase/extensions/firebase_call.dart';
+import 'package:kt_course/core/firebase/fire_store/fire_pagination.dart';
 import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/services/model/artist/artist.dart';
 import 'package:kt_course/core/services/model/song/song.dart';
@@ -28,8 +29,8 @@ class FirebaseFireStoreQuery
 
   Future<void> registerAsArtist(
       {required Artist artist, required User user}) async {
-        final art = artist.copyWith(uid: user.uuid);
-        await call(() => _fireStore.runTransaction((transaction) async {
+    final art = artist.copyWith(uid: user.uuid);
+    await call(() => _fireStore.runTransaction((transaction) async {
           transaction.update(_userCollection.doc(user.uuid),
               user.copyWith(artistId: art.id).toJson());
           transaction.set(_artistCollection.doc(art.id), art.toJson());
@@ -44,12 +45,32 @@ class FirebaseFireStoreQuery
   Future<Artist?> getArtistProfileById({required String id}) async {
     return call(() async {
       final data = await _artistCollection.doc(id).getOne;
-      if(data == null) return null;
+      if (data == null) return null;
       return Artist.fromJson(data);
     });
   }
 
   Future<void> uploadSong({required Song song}) async {
     await call(() => _songCollection.doc(song.id).set(song.toJson()));
+  }
+
+  Future<void> deleteSong({required Song song}) async {
+    await call(() async {
+      await storage.deleteByUrl(url: song.url);
+      await _songCollection.doc(song.id).delete();
+    });
+  }
+
+  Future<FirePagination<Song>> getAllUploadedSongsByUser(
+      {CursorType? cursor, int limit = 20, required User user}) async {
+    return await _songCollection
+        .where('artistId', isEqualTo: user.artistId)
+        .getPagination(
+          cursor: cursor,
+          limit: limit,
+          converter: (element) {
+            return Song.fromJson(element);
+          },
+        );
   }
 }

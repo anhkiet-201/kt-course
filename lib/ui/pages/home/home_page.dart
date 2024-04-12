@@ -15,7 +15,7 @@ class HomePage extends StatelessWidget
     return Scaffold(
       body: _pageView,
       bottomNavigationBar: const tab.TabBar(),
-      floatingActionButton: const MiniPlayerControl(),
+      // floatingActionButton: const MiniPlayerControl(),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }

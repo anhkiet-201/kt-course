@@ -46,7 +46,6 @@ abstract class _AuthControllerBase extends BaseController
         log.d('Not login!');
       }
     });
-
   }
 
   @computed

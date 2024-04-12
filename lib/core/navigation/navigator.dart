@@ -72,6 +72,10 @@ abstract interface class Navigator {
       bool snap,
       String? title,
       List<double>? snapSizes});
+
+  Future<T?>? showConfirmSheet<T>(
+    Widget page,
+  );
 }
 
 
