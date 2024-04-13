@@ -13,6 +13,27 @@ class UploadController = _UploadControllerBase with _$UploadController;
 abstract class _UploadControllerBase extends BaseController
     with Store, FirebaseFireStorageProvider {
 
+  @action
+  void preview({
+    required String url,
+    String? fileName,
+  }) {
+    _process = 1.0;
+    _isCompleted = true;
+    _url = url;
+    if(fileName != null) {
+      _fileName = fileName;
+    }
+  }
+
+  @action
+  void clearPreview() {
+    _process = 0;
+    _isCompleted = false;
+    _url = '';
+    _fileName = '...';
+  }
+
   @readonly
   double _process = 0;
 

@@ -91,6 +91,7 @@ abstract class _PlayerControllerBase extends BaseController with Store, AuthCont
 
   play() async {
     await _player.play();
+    AudioSession.instance.then((value) => value.setActive(false));
   }
 
   pause() async {

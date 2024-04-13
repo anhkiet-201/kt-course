@@ -168,6 +168,17 @@ mixin _$UploadSongController on _UploadSongControllerBase, Store {
       ActionController(name: '_UploadSongControllerBase', context: context);
 
   @override
+  dynamic _initialize() {
+    final _$actionInfo = _$_UploadSongControllerBaseActionController
+        .startAction(name: '_UploadSongControllerBase._initialize');
+    try {
+      return super._initialize();
+    } finally {
+      _$_UploadSongControllerBaseActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
   void _listenNameField() {
     final _$actionInfo = _$_UploadSongControllerBaseActionController
         .startAction(name: '_UploadSongControllerBase._listenNameField');

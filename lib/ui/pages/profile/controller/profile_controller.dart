@@ -85,7 +85,7 @@ enum ProfileViewType {
         user => [
             ProfileMenuOptionsItem(
               lable: 'Edit profile',
-              action: () {},
+              action: nav.toEditProfile,
               icon: Icons.mode_edit_rounded,
             ),
           ],

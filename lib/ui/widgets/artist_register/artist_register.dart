@@ -6,7 +6,7 @@ import 'package:kt_course/core/base/controller/controller_provider.dart';
 import 'package:kt_course/ui/widgets/artist_register/controller/artist_register_controller.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
 import 'package:kt_course/ui/widgets/custom_textfield/custom_textfield.dart';
-import 'package:kt_course/ui/widgets/upload/image_upload.dart';
+import 'package:kt_course/ui/widgets/upload/image/image_upload.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 class ArtistRegister extends StatelessWidget

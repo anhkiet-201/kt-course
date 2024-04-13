@@ -146,13 +146,15 @@ class NavigationDefine with AuthControllerProvider {
         animationType: NavigatorAnimationType.fade);
   }
 
-  toUploadMusic() {
+  toUploadMusic({Song? song}) {
     _navigator.showBottomSheet(
-        Provider(
-          create: (_) => UploadSongController(),
-          child: const UploadSong(),
-        ),
-        title: 'Upload music');
+      Provider(
+        create: (_) => UploadSongController(song: song),
+        child: const UploadSong(),
+        dispose: (_, controller) => controller.onDispose(),
+      ),
+      title: '${song == null ? 'Upload' : 'Update'} music',
+    );
   }
 
   toSettingOptionsSelectSheet<T>(
@@ -219,11 +221,10 @@ class NavigationDefine with AuthControllerProvider {
     required Song song,
   }) {
     return _navigator.showBottomSheet<T>(
-      Provider(
-        create: (_) => ConfirmDeleteSongController(song: song),
-        child: const ConfirmDeleteSong(),
-      ),
-      title: 'Confirm to delete ${song.name}'
-    );
+        Provider(
+          create: (_) => ConfirmDeleteSongController(song: song),
+          child: const ConfirmDeleteSong(),
+        ),
+        title: 'Confirm to delete ${song.name}');
   }
 }

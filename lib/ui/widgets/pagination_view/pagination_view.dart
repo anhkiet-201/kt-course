@@ -14,21 +14,20 @@ class PaginationView<T> extends StatelessWidget {
     int index,
     T data,
   ) listItemBuilder;
-  final Widget Function(
-    Animation<double> animation,
-    Widget child,
-  )? animatedBuilder;
 
   final double? paddingTop;
   final double? paddingBottom;
+  final Widget? emptyWidget;
+  final Widget? loadingWidget;
 
   const PaginationView({
     super.key,
     required this.controller,
     required this.listItemBuilder,
-    this.animatedBuilder,
     this.paddingTop,
     this.paddingBottom,
+    this.emptyWidget,
+    this.loadingWidget,
   });
 
   static const _refreshIndicatorExtent = 85.0;
@@ -37,7 +36,7 @@ class PaginationView<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Observer(builder: (context) {
-      return controller.isLoading ? _loading : _pagination;
+      return controller.isLoading ? (loadingWidget ?? _loading) : _pagination;
     });
   }
 
@@ -117,7 +116,7 @@ class PaginationView<T> extends StatelessWidget {
         builder: ((context) {
           // print('Debug 112 Rerender ${controller.data.length}');
           return controller.data.isEmpty
-              ? _empty
+              ? (emptyWidget ?? _empty)
               : SliverList.builder(
                   itemCount: controller.data.length,
                   itemBuilder: (

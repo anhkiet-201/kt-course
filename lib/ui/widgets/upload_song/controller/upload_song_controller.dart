@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/widgets.dart';
-import 'package:just_audio/just_audio.dart';
-import 'package:just_audio_background/just_audio_background.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
+import 'package:kt_course/common/extensions/duration_extensions.dart';
 import 'package:kt_course/core/firebase/fire_storage/fire_storage_query.dart';
 import 'package:kt_course/core/firebase/fire_storage/upload_item.dart';
 import 'package:kt_course/core/firebase/firebase_provider.dart';
@@ -23,8 +23,11 @@ class UploadSongController = _UploadSongControllerBase
 
 abstract class _UploadSongControllerBase extends BaseController
     with Store, FirebaseFireStorageProvider, ApiRepositoryProvider {
-  _UploadSongControllerBase() {
+  final Song? song;
+
+  _UploadSongControllerBase({this.song}) {
     nameController = TextEditingController();
+    _initialize();
     uploadController.onComplete(_onUploadComplete);
     imageUploadController.onComplete(
       (url, token) {
@@ -32,6 +35,22 @@ abstract class _UploadSongControllerBase extends BaseController
       },
     );
     _listenNameField();
+  }
+
+  @action
+  _initialize() {
+    if (song != null) {
+      nameController.text = song!.name;
+      descriptionController.text = song?.description ?? '';
+      _isPickedAudio = true;
+      _url = song!.url;
+      if(song?.cover != null) {
+        _imageUrl = song?.cover;
+        imageUploadController.preview(url: _imageUrl ?? '');
+        _isPickedImage = true;
+      }
+      uploadController.preview(url: _url, fileName: song?.name);
+    }
   }
 
   @readonly
@@ -76,6 +95,7 @@ abstract class _UploadSongControllerBase extends BaseController
 
   final UploadController uploadController = UploadController();
   final UploadController imageUploadController = UploadController();
+  final AudioPlayer previewPlayer = AudioPlayer();
 
   @action
   void _listenNameField() {
@@ -103,16 +123,13 @@ abstract class _UploadSongControllerBase extends BaseController
         fileType: UploadFileType.audio,
       ),
     );
-    final player = AudioPlayer();
-    player
-        .setAudioSource(AudioSource.file(filePickerResult.files.single.path!,
-            tag: MediaItem(id: songId, title: songId)))
-        .then((value) {
-      duration = value ?? Duration.zero;
-      _isReady = true;
-      player.dispose();
-    });
     _isPickedAudio = true;
+    previewPlayer
+        .setSourceDeviceFile(filePickerResult.files.single.path!)
+        .then((value) async {
+      duration = await previewPlayer.getDuration() ?? Duration.zero;
+      _isReady = true;
+    });
   }
 
   @action
@@ -141,6 +158,13 @@ abstract class _UploadSongControllerBase extends BaseController
   void clearPickedAudio() {
     _isPickedAudio = false;
     _url = '';
+    if (song != null) {
+      uploadController.clearPreview();
+      return;
+    }
+    if (previewPlayer.state == PlayerState.playing) {
+      previewPlayer.stop();
+    }
     if (uploadController.isCompleted) {
       uploadController.delete();
     } else {
@@ -148,10 +172,22 @@ abstract class _UploadSongControllerBase extends BaseController
     }
   }
 
+  void previewOrPause() {
+    if (previewPlayer.state == PlayerState.playing) {
+      previewPlayer.pause();
+    } else {
+      previewPlayer.play(UrlSource(_url));
+    }
+  }
+
   @action
   void clearPickedImage() {
     _isPickedImage = false;
     _imageUrl = '';
+    if(song != null) {
+      imageUploadController.clearPreview();
+      return;
+    }
     if (imageUploadController.isCompleted) {
       imageUploadController.delete();
     } else {
@@ -166,18 +202,23 @@ abstract class _UploadSongControllerBase extends BaseController
     }
     _isLoading = true;
     try {
-      final song = Song.create(
+      final parseSong = song?.copyWith(
+        cover: _imageUrl,
+        name: nameController.text.trim(),
+        description: descriptionController.text.trim(),
+        url: _url,
+        token: _token,
+      ) ?? Song.create(
         name: nameController.text.trim(),
         duration: duration.inMilliseconds,
         description: descriptionController.text.trim(),
         url: _url,
       ).copyWith(
           id: songId,
-          duration: duration.inMilliseconds,
           url: _url,
           token: _token,
           cover: _imageUrl);
-      await apiRepository.uploadSong(song: song);
+      await apiRepository.uploadSong(song: parseSong);
       _isSuccess = true;
       nav.pop();
       _isLoading = false;
@@ -207,6 +248,7 @@ abstract class _UploadSongControllerBase extends BaseController
 
   @override
   FutureOr onDispose() {
+    previewPlayer.dispose();
     if (!_isSuccess) {
       uploadController.delete();
       imageUploadController.delete();

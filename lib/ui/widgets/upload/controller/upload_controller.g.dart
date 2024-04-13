@@ -124,6 +124,31 @@ mixin _$UploadController on _UploadControllerBase, Store {
     return _$deleteAsyncAction.run(() => super.delete());
   }
 
+  late final _$_UploadControllerBaseActionController =
+      ActionController(name: '_UploadControllerBase', context: context);
+
+  @override
+  void preview({required String url, String? fileName}) {
+    final _$actionInfo = _$_UploadControllerBaseActionController.startAction(
+        name: '_UploadControllerBase.preview');
+    try {
+      return super.preview(url: url, fileName: fileName);
+    } finally {
+      _$_UploadControllerBaseActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
+  void clearPreview() {
+    final _$actionInfo = _$_UploadControllerBaseActionController.startAction(
+        name: '_UploadControllerBase.clearPreview');
+    try {
+      return super.clearPreview();
+    } finally {
+      _$_UploadControllerBaseActionController.endAction(_$actionInfo);
+    }
+  }
+
   @override
   String toString() {
     return '''

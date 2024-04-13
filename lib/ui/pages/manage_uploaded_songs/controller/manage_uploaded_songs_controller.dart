@@ -48,7 +48,9 @@ abstract class _ManageUploadedSongsControllerBase extends BaseController
                 Icons.mode_edit_rounded,
                 color: context.color.onBackground,
               ),
-              onPressed: () {},
+              onPressed: () {
+                nav.toUploadMusic(song: song);
+              },
             ),
             ActionSheetItem.builder(
               item: Text(
@@ -66,7 +68,6 @@ abstract class _ManageUploadedSongsControllerBase extends BaseController
               onPressed: () async {
                 nav.pop();
                 final result = await nav.toConfirmDeleteSongSheet<bool>(song: song);
-                print('result ${result}');
                 if(result ?? false) {
                   paginationController.removeElement(song);
                   nav.showSnackBar(message: '${song.name} has been deleted!');
