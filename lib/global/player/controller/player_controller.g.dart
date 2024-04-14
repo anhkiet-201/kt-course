@@ -9,6 +9,13 @@ part of 'player_controller.dart';
 // ignore_for_file: non_constant_identifier_names, unnecessary_brace_in_string_interps, unnecessary_lambdas, prefer_expression_function_bodies, lines_longer_than_80_chars, avoid_as, avoid_annotating_with_dynamic, no_leading_underscores_for_local_identifiers
 
 mixin _$PlayerController on _PlayerControllerBase, Store {
+  Computed<bool>? _$hasPlayerComputed;
+
+  @override
+  bool get hasPlayer =>
+      (_$hasPlayerComputed ??= Computed<bool>(() => super.hasPlayer,
+              name: '_PlayerControllerBase.hasPlayer'))
+          .value;
   Computed<PlayState>? _$playStateComputed;
 
   @override
@@ -49,6 +56,78 @@ mixin _$PlayerController on _PlayerControllerBase, Store {
     });
   }
 
+  late final _$_hasNextAtom =
+      Atom(name: '_PlayerControllerBase._hasNext', context: context);
+
+  bool get hasNext {
+    _$_hasNextAtom.reportRead();
+    return super._hasNext;
+  }
+
+  @override
+  bool get _hasNext => hasNext;
+
+  @override
+  set _hasNext(bool value) {
+    _$_hasNextAtom.reportWrite(value, super._hasNext, () {
+      super._hasNext = value;
+    });
+  }
+
+  late final _$_hasPreviousAtom =
+      Atom(name: '_PlayerControllerBase._hasPrevious', context: context);
+
+  bool get hasPrevious {
+    _$_hasPreviousAtom.reportRead();
+    return super._hasPrevious;
+  }
+
+  @override
+  bool get _hasPrevious => hasPrevious;
+
+  @override
+  set _hasPrevious(bool value) {
+    _$_hasPreviousAtom.reportWrite(value, super._hasPrevious, () {
+      super._hasPrevious = value;
+    });
+  }
+
+  late final _$_sessionIdAtom =
+      Atom(name: '_PlayerControllerBase._sessionId', context: context);
+
+  int? get sessionId {
+    _$_sessionIdAtom.reportRead();
+    return super._sessionId;
+  }
+
+  @override
+  int? get _sessionId => sessionId;
+
+  @override
+  set _sessionId(int? value) {
+    _$_sessionIdAtom.reportWrite(value, super._sessionId, () {
+      super._sessionId = value;
+    });
+  }
+
+  late final _$_playlistIdAtom =
+      Atom(name: '_PlayerControllerBase._playlistId', context: context);
+
+  int? get playlistId {
+    _$_playlistIdAtom.reportRead();
+    return super._playlistId;
+  }
+
+  @override
+  int? get _playlistId => playlistId;
+
+  @override
+  set _playlistId(int? value) {
+    _$_playlistIdAtom.reportWrite(value, super._playlistId, () {
+      super._playlistId = value;
+    });
+  }
+
   late final _$_PlayerControllerBaseActionController =
       ActionController(name: '_PlayerControllerBase', context: context);
 
@@ -66,6 +145,7 @@ mixin _$PlayerController on _PlayerControllerBase, Store {
   @override
   String toString() {
     return '''
+hasPlayer: ${hasPlayer},
 playState: ${playState}
     ''';
   }

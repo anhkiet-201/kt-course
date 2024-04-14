@@ -1,9 +1,12 @@
+import 'dart:ffi';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:kt_course/core/firebase/extensions/fire_store_extensions.dart';
 import 'package:kt_course/core/firebase/extensions/firebase_call.dart';
 import 'package:kt_course/core/firebase/fire_store/fire_pagination.dart';
 import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/services/model/artist/artist.dart';
+import 'package:kt_course/core/services/model/native_song/native_song.dart';
 import 'package:kt_course/core/services/model/song/song.dart';
 import 'package:kt_course/core/services/model/user/user.dart';
 
@@ -73,4 +76,56 @@ class FirebaseFireStoreQuery
           },
         );
   }
+
+  Future<NativeSong?> _getNativeSong({required Song song}) async {
+    final artistData = await getArtistProfileById(id: song.artistId);
+    if (artistData == null) return null;
+    return NativeSong(
+      song: song,
+      artist: artistData,
+    );
+  }
+
+  Future<FirePagination<NativeSong>> getSongByCondition({
+    required SongCondition condition,
+    CursorType? cursor,
+  }) async {
+    const limit = 20;
+    final query = switch (condition) {
+      SongCondition.latest =>
+        _songCollection.orderBy('uploadTime', descending: true),
+      SongCondition.mostLike =>
+        _songCollection.orderBy('uploadTime', descending: true),
+      SongCondition.mostViews =>
+        _songCollection.orderBy('listenCount', descending: true),
+      _ => _songCollection
+    };
+    final songData = await query.getPagination(
+      cursor: cursor,
+      limit: limit,
+      converter: (element) {
+        return Song.fromJson(element);
+      },
+    );
+    final nativeSongs = <NativeSong>[];
+    for (var element in songData.data) {
+      final nvSong = await _getNativeSong(song: element);
+      if (nvSong != null) {
+        nativeSongs.add(nvSong);
+      }
+    }
+    return FirePagination(cursor: songData.cursor, data: nativeSongs);
+  }
+}
+
+enum SongCondition {
+  latest,
+  mostViews,
+  mostLike;
+
+  String get label => switch (this) {
+        latest => 'Latest',
+        mostViews => 'Most Views',
+        mostLike => 'Most Like'
+      };
 }

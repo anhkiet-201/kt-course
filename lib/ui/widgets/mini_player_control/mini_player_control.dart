@@ -9,6 +9,7 @@ import 'package:kt_course/common/extensions/hero_animation_extensions.dart';
 import 'package:kt_course/global/player/controller/player_controller.dart';
 import 'package:kt_course/global/player/player_controller_provider.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
+import 'package:kt_course/ui/widgets/image/s_image.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:text_scroll/text_scroll.dart';
 
@@ -45,9 +46,8 @@ class MiniPlayerControl extends StatelessWidget with PlayerControllerProvider {
                               ClipRRect(
                                 borderRadius: BorderRadius.circular(8),
                                 child: Image.network(
-                                  'https://www.forbes.com/advisor/wp-content/uploads/2023/09/how-much-does-a-cat-cost.jpeg-900x510.jpg',
+                                  playerController.currentPlay?.song.cover ?? '',
                                   fit: BoxFit.cover,
-                                  height: (context.height * 0.95) - 1,
                                   width: context.width,
                                 ),
                               ),
@@ -100,10 +100,11 @@ class MiniPlayerControl extends StatelessWidget with PlayerControllerProvider {
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 5),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             TextScroll(
-              'To use this package, add text_scroll asd.     ',
+              '${playerController.currentPlay?.song.name}.     ',
               mode: TextScrollMode.endless,
               pauseBetween: const Duration(seconds: 3),
               style: context.textTheme.labelLarge?.copyWith(
@@ -114,7 +115,7 @@ class MiniPlayerControl extends StatelessWidget with PlayerControllerProvider {
               fadedBorderWidth: 0.05,
             ),
             TextScroll(
-              'To use this package, add text_scroll asd.     ',
+              '${playerController.currentPlay?.artist.name}.     ',
               mode: TextScrollMode.endless,
               pauseBetween: const Duration(seconds: 3),
               style: context.textTheme.labelMedium?.copyWith(
@@ -195,9 +196,8 @@ class MiniPlayerControl extends StatelessWidget with PlayerControllerProvider {
       borderRadius: BorderRadius.circular(5),
       child: SizedBox.square(
         dimension: 44,
-        child: Image.network(
-          'https://www.forbes.com/advisor/wp-content/uploads/2023/09/how-much-does-a-cat-cost.jpeg-900x510.jpg',
-          fit: BoxFit.cover,
+        child: SImage(
+          url: playerController.currentPlay?.song.cover,
         ).heroTag('avt'),
       ),
     );

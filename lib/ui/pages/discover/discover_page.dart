@@ -1,3 +1,4 @@
+import 'package:kt_course/core/firebase/fire_store/fire_store_query.dart';
 import 'package:kt_course/core/navigation/navigator.dart' as navigator;
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -10,6 +11,7 @@ import 'package:kt_course/ui/pages/discover/controller/discover_controller.dart'
 import 'package:kt_course/ui/widgets/bouncing_tap_wrapper/bouncing_tap_wrapper.dart';
 import 'package:kt_course/ui/widgets/card/listened_recently.dart';
 import 'package:kt_course/ui/widgets/card/play_list_card.dart';
+import 'package:kt_course/ui/widgets/discover_recommended_section/discover_recommended_section.dart';
 import 'package:kt_course/ui/widgets/staggered_list/staggered_list.dart';
 
 class DiscoverPage extends StatelessWidget
@@ -36,9 +38,7 @@ class DiscoverPage extends StatelessWidget
                     child: Column(
                       children: [
                         _listenedRecentlyList,
-                        _recommendedSection(),
-                        _recommendedSection(),
-                        _recommendedSection(),
+                        DiscoverRecommendedSection(condition: SongCondition.latest),
                       ],
                     ),
                   );
@@ -152,42 +152,42 @@ class DiscoverPage extends StatelessWidget
         );
       });
 
-  Widget _recommendedSection() {
-    return Builder(builder: (context) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Text(
-                'Tuyển tập hàng đầu của bạn',
-                style: context.textTheme.titleLarge
-                    ?.copyWith(fontWeight: FontWeight.bold),
-              ),
-            ),
-            const SizedBox(
-              height: 16,
-            ),
-            SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  for (int i = 0; i < 10; i++)
-                    Padding(
-                      padding: EdgeInsets.only(right: i < 9 ? 8 : 0),
-                      child: PlayListCard(),
-                    )
-                ],
-              ),
-            ),
-          ],
-        ),
-      );
-    });
-  }
+  // Widget _recommendedSection() {
+  //   return Builder(builder: (context) {
+  //     return Padding(
+  //       padding: const EdgeInsets.symmetric(vertical: 16),
+  //       child: Column(
+  //         crossAxisAlignment: CrossAxisAlignment.start,
+  //         children: [
+  //           Padding(
+  //             padding: const EdgeInsets.symmetric(horizontal: 16),
+  //             child: Text(
+  //               'Tuyển tập hàng đầu của bạn',
+  //               style: context.textTheme.titleLarge
+  //                   ?.copyWith(fontWeight: FontWeight.bold),
+  //             ),
+  //           ),
+  //           const SizedBox(
+  //             height: 16,
+  //           ),
+  //           SingleChildScrollView(
+  //             padding: const EdgeInsets.symmetric(horizontal: 16),
+  //             scrollDirection: Axis.horizontal,
+  //             child: Row(
+  //               children: [
+  //                 for (int i = 0; i < 10; i++)
+  //                   Padding(
+  //                     padding: EdgeInsets.only(right: i < 9 ? 8 : 0),
+  //                     child: PlayListCard(),
+  //                   )
+  //               ],
+  //             ),
+  //           ),
+  //         ],
+  //       ),
+  //     );
+  //   });
+  // }
 
   Widget get _recommendedCard => Observer(builder: (context) {
         return SizedBox(

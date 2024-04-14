@@ -1,22 +1,34 @@
 import 'dart:async';
 
 import 'package:just_audio/just_audio.dart';
-import 'package:audio_session/audio_session.dart' show AudioSession, AudioSessionConfiguration;
+// ignore: depend_on_referenced_packages
+import 'package:audio_session/audio_session.dart'
+    show AudioSession, AudioSessionConfiguration;
+import 'package:just_audio_background/just_audio_background.dart';
+import 'package:kt_course/core/services/model/native_song/native_song.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
+import 'package:kt_course/global/player/base/player_source.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
 part 'player_controller.g.dart';
 
 class PlayerController = _PlayerControllerBase with _$PlayerController;
 
-abstract class _PlayerControllerBase extends BaseController with Store, AuthControllerProvider {
-
+abstract class _PlayerControllerBase extends BaseController
+    with Store, AuthControllerProvider {
   final AudioPlayer _player;
 
   Stream<Duration> get position => _player.positionStream;
 
   @observable
   bool _playing = false;
+
+  NativeSong? get currentPlay {
+    if (!hasPlayer) return null;
+    final data =
+        _player.audioSource?.sequence[_player.currentIndex!].tag as MediaItem;
+    return NativeSong.fromJson(data.extras ?? {});
+  }
 
   Stream<Duration?> get duration => _player.durationStream;
 
@@ -28,25 +40,36 @@ abstract class _PlayerControllerBase extends BaseController with Store, AuthCont
 
   List<AudioSource> get audioSources {
     final data = _player.audioSource;
-    if(data == null) return [];
+    if (data == null) return [];
     return (data as ConcatenatingAudioSource).children;
   }
 
   @observable
   ProcessingState _playingState = ProcessingState.idle;
 
-  bool get hasNext => _player.hasNext;
+  @readonly
+  late bool _hasNext = _player.hasNext;
 
-  bool get hasPrevious => _player.hasPrevious;
+  @readonly
+  late bool _hasPrevious = _player.hasPrevious;
+
+  @readonly
+  int? _sessionId;
 
   @computed
-  PlayState get playState => switch(_playingState) {
-    ProcessingState.idle => PlayState.pause,
-    ProcessingState.loading => PlayState.loading,
-    ProcessingState.buffering => PlayState.loading,
-    ProcessingState.ready => _playing ? PlayState.playing : PlayState.pause,
-    ProcessingState.completed => PlayState.finish,
-  };
+  bool get hasPlayer => _sessionId != null && audioSources.isNotEmpty;
+
+  @readonly
+  int? _playlistId;
+
+  @computed
+  PlayState get playState => switch (_playingState) {
+        ProcessingState.idle => PlayState.pause,
+        ProcessingState.loading => PlayState.loading,
+        ProcessingState.buffering => PlayState.loading,
+        ProcessingState.ready => _playing ? PlayState.playing : PlayState.pause,
+        ProcessingState.completed => PlayState.finish,
+      };
 
   final sources = ConcatenatingAudioSource(children: []);
 
@@ -67,31 +90,53 @@ abstract class _PlayerControllerBase extends BaseController with Store, AuthCont
       _playingState = event;
     });
     _player.playingStream.listen((event) => _playing = event);
+    _player.androidAudioSessionIdStream.listen((event) {
+      _sessionId = event;
+    });
+    currentIndexAudio.listen((event) {
+      _hasNext = _player.hasNext;
+      _hasPrevious = _player.hasPrevious;
+    });
   }
 
   Future<void> _setSource() async {
     await _player.setAudioSource(sources);
   }
 
-  Future<void> addSource({bool clear = true, required List<AudioSource> source}) async {
-    if(clear) {
+  Future<void> addSource(
+      {bool clear = true, required PlayerSource playerSource}) async {
+    if (clear) {
       await _player.stop();
       await sources.clear();
+      _playlistId = playerSource.id;
+      await replay();
     }
-    await sources.addAll(source);
-  }
-
-  void addMoreSource({required AudioSource source, int? index}) async {
-    if(index != null) {
-      await sources.insert(index, source);
-    } else {
-      await sources.add(source);
-    }
+    await sources.addAll(playerSource.source
+        .map(
+          (element) => AudioSource.uri(
+            Uri.parse('${element.song.url}&token=${element.song.token}'),
+            tag: MediaItem(
+              id: element.song.id,
+              title: element.song.name,
+              artUri: Uri.tryParse(element.song.cover ?? ''),
+              displayDescription: element.song.description,
+              duration: Duration(
+                milliseconds: element.song.duration,
+              ),
+              artist: element.artist.name,
+              extras: element.toJson(),
+            ),
+          ),
+        )
+        .toList());
   }
 
   play() async {
     await _player.play();
-    AudioSession.instance.then((value) => value.setActive(false));
+  }
+
+  replay() async {
+    await _player.seek(Duration.zero, index: 0);
   }
 
   pause() async {
@@ -102,8 +147,16 @@ abstract class _PlayerControllerBase extends BaseController with Store, AuthCont
     _player.seek(duration);
   }
 
-  playWithSource({required List<AudioSource> source}) async {
-    await addSource(source: source);
+  next() {
+    _player.seekToNext();
+  }
+
+  previous() {
+    _player.seekToPrevious();
+  }
+
+  playWithSource({required PlayerSource playerSource}) async {
+    await addSource(playerSource: playerSource);
     await play();
   }
 

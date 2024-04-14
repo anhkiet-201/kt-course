@@ -1,7 +1,9 @@
 import 'package:flutter/widgets.dart' as material;
 import 'package:kt_course/core/di/Injector.dart';
+import 'package:kt_course/core/firebase/fire_store/fire_pagination.dart';
 import 'package:kt_course/core/navigation/navigator.dart';
 import 'package:kt_course/core/reactive/setting_value/controller/setting_value.dart';
+import 'package:kt_course/core/services/model/native_song/native_song.dart';
 import 'package:kt_course/core/services/model/song/song.dart';
 import 'package:kt_course/core/services/model/user/user.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
@@ -28,6 +30,8 @@ import 'package:kt_course/ui/widgets/edit_profile/controller/edit_profile_contro
 import 'package:kt_course/ui/widgets/edit_profile/edit_profile.dart';
 import 'package:kt_course/ui/widgets/input_email_reset/controller/input_email_reset_controller.dart';
 import 'package:kt_course/ui/widgets/input_email_reset/input_email_reset.dart';
+import 'package:kt_course/ui/widgets/playlist_details/controller/playlist_details_controller.dart';
+import 'package:kt_course/ui/widgets/playlist_details/playlist_details.dart';
 import 'package:kt_course/ui/widgets/reset_password/controller/reset_password_controller.dart';
 import 'package:kt_course/ui/widgets/reset_password/reset_password.dart';
 import 'package:kt_course/ui/widgets/settings/bottom_sheet/controller/setting_options_sheet_controller.dart';
@@ -226,5 +230,14 @@ class NavigationDefine with AuthControllerProvider {
           child: const ConfirmDeleteSong(),
         ),
         title: 'Confirm to delete ${song.name}');
+  }
+
+  toPlaylistDetails({required FirePagination<NativeSong> pagination}) {
+    _navigator.push(
+      Provider(
+        create: (_) => PlaylistDetailsController(pagination: pagination),
+        child: const PlaylistDetails(),
+      ),
+    );
   }
 }
