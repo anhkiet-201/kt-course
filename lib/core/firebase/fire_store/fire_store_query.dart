@@ -1,20 +1,32 @@
-import 'dart:ffi';
+import 'dart:convert';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:get_it/get_it.dart';
+import 'package:http/http.dart';
+import 'package:kt_course/common/app_config.dart';
+import 'package:kt_course/core/base/exception/api_error.dart';
 import 'package:kt_course/core/firebase/extensions/fire_store_extensions.dart';
 import 'package:kt_course/core/firebase/extensions/firebase_call.dart';
 import 'package:kt_course/core/firebase/fire_store/fire_pagination.dart';
 import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/services/model/artist/artist.dart';
 import 'package:kt_course/core/services/model/native_song/native_song.dart';
+import 'package:kt_course/core/services/model/pay_intent/pay_intent.dart';
 import 'package:kt_course/core/services/model/song/song.dart';
+import 'package:kt_course/core/services/model/subscription_plans/subscription_plans.dart';
 import 'package:kt_course/core/services/model/user/user.dart';
+import 'package:kt_course/core/services/model/user_subscription/user_subscription.dart';
 
 part 'fire_store_path.dart';
 
 class FirebaseFireStoreQuery
     with FirebaseFireStorageProvider, FirebaseAuthProvider {
   FirebaseFirestore get _fireStore => FirebaseFirestore.instance;
+  final _paymentIntents = '${AppConfig.stripeHost}payment_intents';
+  final _headers = {
+    'Authorization': 'Bearer ${AppConfig.stripeSecretKey}',
+    'Content-Type': 'application/x-www-form-urlencoded'
+  };
 
   /// Use for add new or update user data
   Future<void> addUser(User user) async {
@@ -116,6 +128,69 @@ class FirebaseFireStoreQuery
     }
     return FirePagination(cursor: songData.cursor, data: nativeSongs);
   }
+
+  Future<List<SubscriptionPlans>> getSubscriptionPlans() async {
+    return _plansCollection.getList((data) => SubscriptionPlans.fromJson(data));
+  }
+
+  Future<void> addSubscription({
+    required UserSubscription subscription,
+    required User user,
+  }) async {
+   await addUser(user.copyWith(subscription: subscription));
+  }
+
+  Future<void> removeSubscription({
+    required User user,
+  }) async {
+    await addUser(user.copyWith(subscription: null));
+  }
+
+  Future<PayIntent> getPayIntentBySecrect({
+    required String secret,
+  }) async {
+    try {
+      final response = await get(
+        Uri.parse('_paymentIntents/$secret'),
+        headers: _headers,
+      );
+      throwIf((response.statusCode) >= 400,
+          APIError(messages: ['Some error from payment!']));
+      return PayIntent.fromJson(json.decode(response.body));
+    } catch (e) {
+      throw APIError(messages: ['Some error from payment!']);
+    }
+  }
+
+  Future<PayIntent> createPayIntent({
+    required SubscriptionPlans plans,
+    required User user,
+  }) async {
+    try {
+      final response = await post(
+        Uri.parse(_paymentIntents),
+        headers: _headers,
+        body: {
+          'amount': plans.price,
+          'currency': plans.currency,
+          'customer': user.stripeId,
+          'receipt_email': user.email,
+          'description': plans.id,
+        },
+      );
+      throwIf((response.statusCode) >= 400,
+          APIError(messages: ['Some error from payment!']));
+      return PayIntent.fromJson(json.decode(response.body));
+    } catch (e) {
+      throw APIError(messages: ['Some error from payment!']);
+    }
+  }
+
+  // Future<PayIntent> getPayIntentInfo({
+  //   required String
+  // }) async {
+
+  // }
 }
 
 enum SongCondition {

@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:kt_course/common/app_config.dart';
 import 'package:kt_course/common/firebase_options.dart';
 import 'package:kt_course/core/data/local/hive_storage/local_storage.dart';
 import 'package:kt_course/core/data/local/impl/local_starage_impl.dart';
@@ -35,6 +37,7 @@ class Injector {
 
   initialize() async {
     await _initializeEnv();
+    await _initializeStripePayment();
     await _initializeFirebase();
     _injectRepository();
     _injectNavigator();
@@ -45,6 +48,13 @@ class Injector {
 
   _initializeEnv() async {
     await dotenv.load(fileName: ".env");
+  }
+
+  _initializeStripePayment() async {
+    Stripe.publishableKey = AppConfig.stripePublicKey;
+    Stripe.merchantIdentifier = 'merchant.kt_music.stripe.test';
+    // Stripe.urlScheme = 'kt_music_payment';
+    await Stripe.instance.applySettings();
   }
 
   _initializeFirebase() async {

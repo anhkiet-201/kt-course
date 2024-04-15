@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:kt_course/common/extensions/duration_extensions.dart';
 import 'package:kt_course/core/firebase/fire_store/fire_pagination.dart';
 import 'package:kt_course/core/services/model/native_song/native_song.dart';
-import 'package:kt_course/core/services/model/song/song.dart';
 import 'package:kt_course/global/player/base/player_source.dart';
 import 'package:kt_course/global/player/player_controller_provider.dart';
 import 'package:mobx/mobx.dart';

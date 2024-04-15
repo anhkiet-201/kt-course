@@ -23,11 +23,14 @@ mixin _$User {
   String get email => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String get uuid => throw _privateConstructorUsedError;
+  String? get stripeId => throw _privateConstructorUsedError;
+  String? get stripeLink => throw _privateConstructorUsedError;
   String? get avatar => throw _privateConstructorUsedError;
   String? get phone => throw _privateConstructorUsedError;
   int? get age => throw _privateConstructorUsedError;
   String? get artistId => throw _privateConstructorUsedError;
   Gender? get gender => throw _privateConstructorUsedError;
+  UserSubscription? get subscription => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -43,11 +46,16 @@ abstract class $UserCopyWith<$Res> {
       {String email,
       String name,
       String uuid,
+      String? stripeId,
+      String? stripeLink,
       String? avatar,
       String? phone,
       int? age,
       String? artistId,
-      Gender? gender});
+      Gender? gender,
+      UserSubscription? subscription});
+
+  $UserSubscriptionCopyWith<$Res>? get subscription;
 }
 
 /// @nodoc
@@ -66,11 +74,14 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
     Object? email = null,
     Object? name = null,
     Object? uuid = null,
+    Object? stripeId = freezed,
+    Object? stripeLink = freezed,
     Object? avatar = freezed,
     Object? phone = freezed,
     Object? age = freezed,
     Object? artistId = freezed,
     Object? gender = freezed,
+    Object? subscription = freezed,
   }) {
     return _then(_value.copyWith(
       email: null == email
@@ -85,6 +96,14 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
           ? _value.uuid
           : uuid // ignore: cast_nullable_to_non_nullable
               as String,
+      stripeId: freezed == stripeId
+          ? _value.stripeId
+          : stripeId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      stripeLink: freezed == stripeLink
+          ? _value.stripeLink
+          : stripeLink // ignore: cast_nullable_to_non_nullable
+              as String?,
       avatar: freezed == avatar
           ? _value.avatar
           : avatar // ignore: cast_nullable_to_non_nullable
@@ -105,7 +124,23 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
           ? _value.gender
           : gender // ignore: cast_nullable_to_non_nullable
               as Gender?,
+      subscription: freezed == subscription
+          ? _value.subscription
+          : subscription // ignore: cast_nullable_to_non_nullable
+              as UserSubscription?,
     ) as $Val);
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $UserSubscriptionCopyWith<$Res>? get subscription {
+    if (_value.subscription == null) {
+      return null;
+    }
+
+    return $UserSubscriptionCopyWith<$Res>(_value.subscription!, (value) {
+      return _then(_value.copyWith(subscription: value) as $Val);
+    });
   }
 }
 
@@ -120,11 +155,17 @@ abstract class _$$UserImplCopyWith<$Res> implements $UserCopyWith<$Res> {
       {String email,
       String name,
       String uuid,
+      String? stripeId,
+      String? stripeLink,
       String? avatar,
       String? phone,
       int? age,
       String? artistId,
-      Gender? gender});
+      Gender? gender,
+      UserSubscription? subscription});
+
+  @override
+  $UserSubscriptionCopyWith<$Res>? get subscription;
 }
 
 /// @nodoc
@@ -140,11 +181,14 @@ class __$$UserImplCopyWithImpl<$Res>
     Object? email = null,
     Object? name = null,
     Object? uuid = null,
+    Object? stripeId = freezed,
+    Object? stripeLink = freezed,
     Object? avatar = freezed,
     Object? phone = freezed,
     Object? age = freezed,
     Object? artistId = freezed,
     Object? gender = freezed,
+    Object? subscription = freezed,
   }) {
     return _then(_$UserImpl(
       email: null == email
@@ -159,6 +203,14 @@ class __$$UserImplCopyWithImpl<$Res>
           ? _value.uuid
           : uuid // ignore: cast_nullable_to_non_nullable
               as String,
+      stripeId: freezed == stripeId
+          ? _value.stripeId
+          : stripeId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      stripeLink: freezed == stripeLink
+          ? _value.stripeLink
+          : stripeLink // ignore: cast_nullable_to_non_nullable
+              as String?,
       avatar: freezed == avatar
           ? _value.avatar
           : avatar // ignore: cast_nullable_to_non_nullable
@@ -179,6 +231,10 @@ class __$$UserImplCopyWithImpl<$Res>
           ? _value.gender
           : gender // ignore: cast_nullable_to_non_nullable
               as Gender?,
+      subscription: freezed == subscription
+          ? _value.subscription
+          : subscription // ignore: cast_nullable_to_non_nullable
+              as UserSubscription?,
     ));
   }
 }
@@ -191,11 +247,14 @@ class _$UserImpl with DiagnosticableTreeMixin implements _User {
       {required this.email,
       required this.name,
       required this.uuid,
+      this.stripeId,
+      this.stripeLink,
       this.avatar,
       this.phone,
       this.age,
       this.artistId,
-      this.gender});
+      this.gender,
+      this.subscription});
 
   factory _$UserImpl.fromJson(Map<String, dynamic> json) =>
       _$$UserImplFromJson(json);
@@ -207,6 +266,10 @@ class _$UserImpl with DiagnosticableTreeMixin implements _User {
   @override
   final String uuid;
   @override
+  final String? stripeId;
+  @override
+  final String? stripeLink;
+  @override
   final String? avatar;
   @override
   final String? phone;
@@ -216,10 +279,12 @@ class _$UserImpl with DiagnosticableTreeMixin implements _User {
   final String? artistId;
   @override
   final Gender? gender;
+  @override
+  final UserSubscription? subscription;
 
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'User(email: $email, name: $name, uuid: $uuid, avatar: $avatar, phone: $phone, age: $age, artistId: $artistId, gender: $gender)';
+    return 'User(email: $email, name: $name, uuid: $uuid, stripeId: $stripeId, stripeLink: $stripeLink, avatar: $avatar, phone: $phone, age: $age, artistId: $artistId, gender: $gender, subscription: $subscription)';
   }
 
   @override
@@ -230,11 +295,14 @@ class _$UserImpl with DiagnosticableTreeMixin implements _User {
       ..add(DiagnosticsProperty('email', email))
       ..add(DiagnosticsProperty('name', name))
       ..add(DiagnosticsProperty('uuid', uuid))
+      ..add(DiagnosticsProperty('stripeId', stripeId))
+      ..add(DiagnosticsProperty('stripeLink', stripeLink))
       ..add(DiagnosticsProperty('avatar', avatar))
       ..add(DiagnosticsProperty('phone', phone))
       ..add(DiagnosticsProperty('age', age))
       ..add(DiagnosticsProperty('artistId', artistId))
-      ..add(DiagnosticsProperty('gender', gender));
+      ..add(DiagnosticsProperty('gender', gender))
+      ..add(DiagnosticsProperty('subscription', subscription));
   }
 
   @override
@@ -245,18 +313,24 @@ class _$UserImpl with DiagnosticableTreeMixin implements _User {
             (identical(other.email, email) || other.email == email) &&
             (identical(other.name, name) || other.name == name) &&
             (identical(other.uuid, uuid) || other.uuid == uuid) &&
+            (identical(other.stripeId, stripeId) ||
+                other.stripeId == stripeId) &&
+            (identical(other.stripeLink, stripeLink) ||
+                other.stripeLink == stripeLink) &&
             (identical(other.avatar, avatar) || other.avatar == avatar) &&
             (identical(other.phone, phone) || other.phone == phone) &&
             (identical(other.age, age) || other.age == age) &&
             (identical(other.artistId, artistId) ||
                 other.artistId == artistId) &&
-            (identical(other.gender, gender) || other.gender == gender));
+            (identical(other.gender, gender) || other.gender == gender) &&
+            (identical(other.subscription, subscription) ||
+                other.subscription == subscription));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, email, name, uuid, avatar, phone, age, artistId, gender);
+  int get hashCode => Object.hash(runtimeType, email, name, uuid, stripeId,
+      stripeLink, avatar, phone, age, artistId, gender, subscription);
 
   @JsonKey(ignore: true)
   @override
@@ -277,11 +351,14 @@ abstract class _User implements User {
       {required final String email,
       required final String name,
       required final String uuid,
+      final String? stripeId,
+      final String? stripeLink,
       final String? avatar,
       final String? phone,
       final int? age,
       final String? artistId,
-      final Gender? gender}) = _$UserImpl;
+      final Gender? gender,
+      final UserSubscription? subscription}) = _$UserImpl;
 
   factory _User.fromJson(Map<String, dynamic> json) = _$UserImpl.fromJson;
 
@@ -292,6 +369,10 @@ abstract class _User implements User {
   @override
   String get uuid;
   @override
+  String? get stripeId;
+  @override
+  String? get stripeLink;
+  @override
   String? get avatar;
   @override
   String? get phone;
@@ -301,6 +382,8 @@ abstract class _User implements User {
   String? get artistId;
   @override
   Gender? get gender;
+  @override
+  UserSubscription? get subscription;
   @override
   @JsonKey(ignore: true)
   _$$UserImplCopyWith<_$UserImpl> get copyWith =>

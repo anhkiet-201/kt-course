@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:kt_course/common/color/color.dart';
-import 'package:kt_course/common/extensions/context_extensions.dart';
 
 class CustomTextField extends StatelessWidget {
   const CustomTextField(

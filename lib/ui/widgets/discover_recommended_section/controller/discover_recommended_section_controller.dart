@@ -5,7 +5,6 @@ import 'package:kt_course/core/firebase/fire_store/fire_pagination.dart';
 import 'package:kt_course/core/firebase/fire_store/fire_store_query.dart';
 import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/services/model/native_song/native_song.dart';
-import 'package:kt_course/core/services/model/song/song.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
 part 'discover_recommended_section_controller.g.dart';

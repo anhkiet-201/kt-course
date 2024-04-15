@@ -1,14 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:kt_course/ui/pages/premium/controller/premium_controller.dart';
+import 'package:kt_course/ui/pages/premium/premium_page.dart';
 import 'package:kt_course/ui/pages/search/controller/search_controller.dart' as s;
 import 'package:kt_course/ui/pages/account/account_page.dart';
 import 'package:kt_course/ui/pages/account/controller/account_controller.dart';
 import 'package:kt_course/ui/pages/discover/controller/discover_controller.dart';
 import 'package:kt_course/ui/pages/discover/discover_page.dart';
 import 'package:kt_course/ui/pages/search/search_page.dart';
-import 'package:kt_course/ui/pages/study/controller/study_controller.dart';
-import 'package:kt_course/ui/pages/study/study_page.dart';
 import 'package:kt_course/ui/widgets/common/keep_alive_page.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
@@ -27,7 +27,7 @@ abstract class _TabBarControllerBase extends BaseController with Store {
   final listTab = [
     TabBarPredefine.discover,
     TabBarPredefine.search,
-    TabBarPredefine.study,
+    TabBarPredefine.premium,
     TabBarPredefine.account
   ];
 
@@ -51,27 +51,27 @@ abstract class _TabBarControllerBase extends BaseController with Store {
 enum TabBarPredefine {
   discover,
   search,
-  study,
+  premium,
   account;
 
   int get intValue => switch(this) {
     discover => 0,
     search => 1,
-    study => 2,
+    premium => 2,
     account => 3
   };
 
   String get title => switch(this) {
     discover => 'Discover',
     search => 'Search',
-    study => 'Study',
+    premium => 'premium',
     _ => ''
   };
 
   IconData get icon => switch(this) {
     discover => Icons.disabled_by_default,
     search => Icons.disabled_by_default,
-    study => Icons.disabled_by_default,
+    premium => Icons.disabled_by_default,
     account => Icons.disabled_by_default
   };
 
@@ -88,10 +88,10 @@ enum TabBarPredefine {
         child: const SearchPage(),
       ),
     ),
-    study => KeepAlivePage(
+    premium => KeepAlivePage(
       child: Provider(
-        create: (_) => StudyController(),
-        child: const StudyPage(),
+        create: (_) => PremiumController(),
+        child: const PremiumPage(),
       ),
     ),
     account => KeepAlivePage(
