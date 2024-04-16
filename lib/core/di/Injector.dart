@@ -24,6 +24,9 @@ import 'package:kt_course/global/app_links/controller/app_links_controller.dart'
 import 'package:kt_course/global/auth/controller/auth_controller.dart';
 import 'package:kt_course/global/auth/repository/auth_repository.dart';
 import 'package:kt_course/global/auth/repository/auth_repository_impl.dart';
+import 'package:kt_course/global/payment/controller/payment_controller.dart';
+import 'package:kt_course/global/payment/repository/payment_repository.dart';
+import 'package:kt_course/global/payment/repository/payment_repository_impl.dart';
 import 'package:kt_course/global/player/controller/player_controller.dart';
 import 'package:kt_course/global/settings/controller/settings_controller.dart';
 import 'package:kt_course/global/settings/repository/settings_repository.dart';
@@ -79,6 +82,7 @@ class Injector {
         .registerLazySingleton<SettingsRepository>(SettingsRepositoryImpl.new);
         _getIt
         .registerLazySingleton<ApiRepository>(ApiRepositoryImpl.new);
+    _getIt.registerLazySingleton<PaymentRepository>(PaymentRepositoryImpl.new);
   }
   _injectNavigator() {
     _getIt.registerLazySingleton<Navigator>(NavigatorImpl.new);
@@ -91,6 +95,7 @@ class Injector {
     _getIt.registerLazySingleton<SettingsController>(SettingsController.new);
     _getIt.registerSingleton<PlayerController>(PlayerController());
     _getIt.registerSingleton<AppLinksController>(AppLinksController());
+    _getIt.registerSingleton<PaymentController>(PaymentController());
   }
 
   _injectLocalStorage() async {

@@ -77,8 +77,7 @@ class AuthRepositoryImpl
           name: auth.currentUser?.displayName ?? auth.currentUser?.email ?? '',
           avatar: auth.currentUser?.photoURL,
         );
-    if (_user?.subscription != null &&
-        _user?.subscription?.paidStatus != PaidStatus.paid) {
+    if (_user?.subscription?.paidStatus != PaidStatus.paid) {
       /// Sync subscription status
       await paymentController.syncSubscriptionPlans();
     }

@@ -21,7 +21,7 @@ UserSubscription _$UserSubscriptionFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$UserSubscription {
   String get id => throw _privateConstructorUsedError;
-  String get paymentIntentClientSecret => throw _privateConstructorUsedError;
+  String get paymentIntentId => throw _privateConstructorUsedError;
   int get paidDate => throw _privateConstructorUsedError;
   int get expiredDate => throw _privateConstructorUsedError;
   SubscriptionPlans get plans => throw _privateConstructorUsedError;
@@ -41,7 +41,7 @@ abstract class $UserSubscriptionCopyWith<$Res> {
   @useResult
   $Res call(
       {String id,
-      String paymentIntentClientSecret,
+      String paymentIntentId,
       int paidDate,
       int expiredDate,
       SubscriptionPlans plans,
@@ -64,7 +64,7 @@ class _$UserSubscriptionCopyWithImpl<$Res, $Val extends UserSubscription>
   @override
   $Res call({
     Object? id = null,
-    Object? paymentIntentClientSecret = null,
+    Object? paymentIntentId = null,
     Object? paidDate = null,
     Object? expiredDate = null,
     Object? plans = null,
@@ -75,9 +75,9 @@ class _$UserSubscriptionCopyWithImpl<$Res, $Val extends UserSubscription>
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
               as String,
-      paymentIntentClientSecret: null == paymentIntentClientSecret
-          ? _value.paymentIntentClientSecret
-          : paymentIntentClientSecret // ignore: cast_nullable_to_non_nullable
+      paymentIntentId: null == paymentIntentId
+          ? _value.paymentIntentId
+          : paymentIntentId // ignore: cast_nullable_to_non_nullable
               as String,
       paidDate: null == paidDate
           ? _value.paidDate
@@ -117,7 +117,7 @@ abstract class _$$UserSubscriptionImplCopyWith<$Res>
   @useResult
   $Res call(
       {String id,
-      String paymentIntentClientSecret,
+      String paymentIntentId,
       int paidDate,
       int expiredDate,
       SubscriptionPlans plans,
@@ -139,7 +139,7 @@ class __$$UserSubscriptionImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
-    Object? paymentIntentClientSecret = null,
+    Object? paymentIntentId = null,
     Object? paidDate = null,
     Object? expiredDate = null,
     Object? plans = null,
@@ -150,9 +150,9 @@ class __$$UserSubscriptionImplCopyWithImpl<$Res>
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
               as String,
-      paymentIntentClientSecret: null == paymentIntentClientSecret
-          ? _value.paymentIntentClientSecret
-          : paymentIntentClientSecret // ignore: cast_nullable_to_non_nullable
+      paymentIntentId: null == paymentIntentId
+          ? _value.paymentIntentId
+          : paymentIntentId // ignore: cast_nullable_to_non_nullable
               as String,
       paidDate: null == paidDate
           ? _value.paidDate
@@ -182,7 +182,7 @@ class _$UserSubscriptionImpl
     implements _UserSubscription {
   const _$UserSubscriptionImpl(
       {required this.id,
-      required this.paymentIntentClientSecret,
+      required this.paymentIntentId,
       required this.paidDate,
       required this.expiredDate,
       required this.plans,
@@ -194,7 +194,7 @@ class _$UserSubscriptionImpl
   @override
   final String id;
   @override
-  final String paymentIntentClientSecret;
+  final String paymentIntentId;
   @override
   final int paidDate;
   @override
@@ -207,7 +207,7 @@ class _$UserSubscriptionImpl
 
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'UserSubscription(id: $id, paymentIntentClientSecret: $paymentIntentClientSecret, paidDate: $paidDate, expiredDate: $expiredDate, plans: $plans, paidStatus: $paidStatus)';
+    return 'UserSubscription(id: $id, paymentIntentId: $paymentIntentId, paidDate: $paidDate, expiredDate: $expiredDate, plans: $plans, paidStatus: $paidStatus)';
   }
 
   @override
@@ -216,8 +216,7 @@ class _$UserSubscriptionImpl
     properties
       ..add(DiagnosticsProperty('type', 'UserSubscription'))
       ..add(DiagnosticsProperty('id', id))
-      ..add(DiagnosticsProperty(
-          'paymentIntentClientSecret', paymentIntentClientSecret))
+      ..add(DiagnosticsProperty('paymentIntentId', paymentIntentId))
       ..add(DiagnosticsProperty('paidDate', paidDate))
       ..add(DiagnosticsProperty('expiredDate', expiredDate))
       ..add(DiagnosticsProperty('plans', plans))
@@ -230,9 +229,8 @@ class _$UserSubscriptionImpl
         (other.runtimeType == runtimeType &&
             other is _$UserSubscriptionImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.paymentIntentClientSecret,
-                    paymentIntentClientSecret) ||
-                other.paymentIntentClientSecret == paymentIntentClientSecret) &&
+            (identical(other.paymentIntentId, paymentIntentId) ||
+                other.paymentIntentId == paymentIntentId) &&
             (identical(other.paidDate, paidDate) ||
                 other.paidDate == paidDate) &&
             (identical(other.expiredDate, expiredDate) ||
@@ -244,8 +242,8 @@ class _$UserSubscriptionImpl
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, id, paymentIntentClientSecret,
-      paidDate, expiredDate, plans, paidStatus);
+  int get hashCode => Object.hash(runtimeType, id, paymentIntentId, paidDate,
+      expiredDate, plans, paidStatus);
 
   @JsonKey(ignore: true)
   @override
@@ -265,7 +263,7 @@ class _$UserSubscriptionImpl
 abstract class _UserSubscription implements UserSubscription {
   const factory _UserSubscription(
       {required final String id,
-      required final String paymentIntentClientSecret,
+      required final String paymentIntentId,
       required final int paidDate,
       required final int expiredDate,
       required final SubscriptionPlans plans,
@@ -277,7 +275,7 @@ abstract class _UserSubscription implements UserSubscription {
   @override
   String get id;
   @override
-  String get paymentIntentClientSecret;
+  String get paymentIntentId;
   @override
   int get paidDate;
   @override

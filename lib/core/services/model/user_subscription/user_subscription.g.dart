@@ -10,7 +10,7 @@ _$UserSubscriptionImpl _$$UserSubscriptionImplFromJson(
         Map<String, dynamic> json) =>
     _$UserSubscriptionImpl(
       id: json['id'] as String,
-      paymentIntentClientSecret: json['paymentIntentClientSecret'] as String,
+      paymentIntentId: json['paymentIntentId'] as String,
       paidDate: json['paidDate'] as int,
       expiredDate: json['expiredDate'] as int,
       plans: SubscriptionPlans.fromJson(json['plans'] as Map<String, dynamic>),
@@ -23,7 +23,7 @@ Map<String, dynamic> _$$UserSubscriptionImplToJson(
         _$UserSubscriptionImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'paymentIntentClientSecret': instance.paymentIntentClientSecret,
+      'paymentIntentId': instance.paymentIntentId,
       'paidDate': instance.paidDate,
       'expiredDate': instance.expiredDate,
       'plans': instance.plans.toJson(),

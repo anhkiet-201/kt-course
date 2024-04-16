@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/core/services/model/subscription_plans/subscription_plans.dart';
-import 'package:kt_course/core/services/model/user_subscription/user_subscription.dart';
 import 'package:kt_course/global/payment/payment_repository_provider.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
@@ -20,7 +19,7 @@ abstract class _PaymentControllerBase extends BaseController with Store, Payment
     _isHandling = true;
     try {
       await paymentRepository.subscribe(plans: plans);
-      await paymentRepository.syncSubscriptionPlans(withStatus: PaidStatus.paid);
+      await paymentRepository.syncSubscriptionPlans();
     } catch(error) {
       nav.showSnackBar(error: error);
     } finally {

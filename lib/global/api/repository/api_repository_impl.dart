@@ -4,6 +4,7 @@ import 'package:kt_course/core/firebase/fire_store/fire_pagination.dart';
 import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/services/model/artist/artist.dart';
 import 'package:kt_course/core/services/model/song/song.dart';
+import 'package:kt_course/core/services/model/subscription_plans/subscription_plans.dart';
 import 'package:kt_course/global/api/repository/api_repository.dart';
 import 'package:kt_course/global/auth/auth_repository_provider.dart';
 
@@ -54,4 +55,7 @@ class ApiRepositoryImpl
     }
     return fireStore.getAllUploadedSongsByUser(user: authRepository.user!, cursor: cursor);
   }
+
+  @override
+  Future<List<SubscriptionPlans>> getSubscriptionPlans() => fireStore.getSubscriptionPlans();
 }

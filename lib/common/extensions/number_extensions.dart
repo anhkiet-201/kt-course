@@ -36,8 +36,8 @@ extension NumberExtension on num {
   /// Example:
   /// ```dart
   /// final dateSinceEpoch = 1711872425064;
-  /// final formattedDateTime = dateSinceEpoch.toDateTimeFormat; // Output: 75.00%
-  ///
+  /// final formattedDateTime = dateSinceEpoch.toDateTimeFormat; // Output: 2023-09-22 12:33:45
+  /// ```
   String get toDateTimeFormat =>
       DateTime.fromMillisecondsSinceEpoch(toInt()).dateFormat;
 }

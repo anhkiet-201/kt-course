@@ -30,16 +30,17 @@ class PayIntent with _$PayIntent {
       => _$PayIntentFromJson(json);
 }
 
+
 enum PayStatus {
   canceled,
   processing,
-  @JsonKey(name: 'requires_action')
+  @JsonValue('requires_action')
   requiresAction,
-  @JsonKey(name: 'requires_capture')
+  @JsonValue('requires_capture')
   requiresCapture,
-  @JsonKey(name: 'requires_confirmation')
+  @JsonValue('requires_confirmation')
   requiresConfirmation,
-  @JsonKey(name: 'requires_payment_method')
+  @JsonValue('requires_payment_method')
   requiresPaymentMethod,
   succeeded;
 }

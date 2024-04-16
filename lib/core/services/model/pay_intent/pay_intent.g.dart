@@ -32,9 +32,9 @@ Map<String, dynamic> _$$PayIntentImplToJson(_$PayIntentImpl instance) =>
 const _$PayStatusEnumMap = {
   PayStatus.canceled: 'canceled',
   PayStatus.processing: 'processing',
-  PayStatus.requiresAction: 'requiresAction',
-  PayStatus.requiresCapture: 'requiresCapture',
-  PayStatus.requiresConfirmation: 'requiresConfirmation',
-  PayStatus.requiresPaymentMethod: 'requiresPaymentMethod',
+  PayStatus.requiresAction: 'requires_action',
+  PayStatus.requiresCapture: 'requires_capture',
+  PayStatus.requiresConfirmation: 'requires_confirmation',
+  PayStatus.requiresPaymentMethod: 'requires_payment_method',
   PayStatus.succeeded: 'succeeded',
 };

@@ -15,7 +15,7 @@ class UserSubscription with _$UserSubscription {
   @JsonSerializable(explicitToJson: true)
   const factory UserSubscription({
     required String id,
-    required String paymentIntentClientSecret,
+    required String paymentIntentId,
     required int paidDate,
     required int expiredDate,
     required SubscriptionPlans plans,

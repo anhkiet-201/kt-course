@@ -1,4 +1,5 @@
 import 'package:flutter_stripe/flutter_stripe.dart';
+import 'package:kt_course/core/base/exception/api_error.dart';
 import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/logger/logger.dart';
 import 'package:kt_course/core/services/model/pay_intent/pay_intent.dart';
@@ -27,7 +28,7 @@ class PaymentRepositoryImpl
           .millisecondsSinceEpoch;
       final UserSubscription userSubscription = UserSubscription(
         id: const Uuid().v8(),
-        paymentIntentClientSecret: payIntent.clientSecret,
+        paymentIntentId: payIntent.id,
         plans: plans,
         expiredDate: expiredDate,
         paidDate: payIntent.created,
@@ -44,11 +45,14 @@ class PaymentRepositoryImpl
       /// Init Stripe payment sheet
       await Stripe.instance.initPaymentSheet(
         paymentSheetParameters: SetupPaymentSheetParameters(
-          paymentIntentClientSecret: payIntent.clientSecret,
-          merchantDisplayName: plans.name,
-          googlePay: gpay,
-          customerId: user.stripeId,
-        ),
+            paymentIntentClientSecret: payIntent.clientSecret,
+            merchantDisplayName: plans.name,
+            googlePay: gpay,
+            customerId: user.stripeId,
+            billingDetails: BillingDetails(
+              name: user.name,
+              email: user.email,
+            )),
       );
 
       /// Show payment sheet
@@ -56,6 +60,10 @@ class PaymentRepositoryImpl
     } catch (error) {
       log.e(error);
       fireStore.removeSubscription(user: user);
+      if (error is StripeException) {
+        throw APIError(
+            messages: [error.error.localizedMessage ?? 'Error from payment!']);
+      }
       rethrow;
     }
     return true;
@@ -66,9 +74,9 @@ class PaymentRepositoryImpl
     final user = authRepository.user;
     if (user?.subscription == null) return false;
     try {
-      final PayIntent payIntent = await fireStore.getPayIntentBySecrect(
-          secret: user!.subscription!.paymentIntentClientSecret);
-      if (payIntent.status != PayStatus.succeeded) {
+      final PayIntent? payIntent = await fireStore.getPayIntentBySecrect(
+          id: user!.subscription!.paymentIntentId, user: user);
+      if (payIntent?.status != PayStatus.succeeded) {
         return false;
       }
       return true;
@@ -79,31 +87,18 @@ class PaymentRepositoryImpl
   }
 
   @override
-  Future<void> syncSubscriptionPlans({PaidStatus? withStatus}) async {
+  Future<void> syncSubscriptionPlans() async {
     final user = authRepository.user;
-    if (user == null) return;
+    if (user?.subscription == null) return;
+
     try {
-      if (withStatus != null && user.subscription != null) {
-        if (withStatus == PaidStatus.paid) {
-          await fireStore.addSubscription(
-              subscription: user.subscription!.copyWith(
-                paidStatus: withStatus,
-              ),
-              user: user);
-        } else {
-          await fireStore.removeSubscription(user: user);
-        }
-        return;
-      }
       final isRecentPaid = await checkRecentSubscriptionPlans();
-      if (isRecentPaid && user.subscription != null) {
+      if (isRecentPaid) {
         await fireStore.addSubscription(
-            subscription: user.subscription!.copyWith(
+            subscription: user!.subscription!.copyWith(
               paidStatus: PaidStatus.paid,
             ),
             user: user);
-      } else {
-        await fireStore.removeSubscription(user: user);
       }
     } catch (error) {
       log.e(error);
