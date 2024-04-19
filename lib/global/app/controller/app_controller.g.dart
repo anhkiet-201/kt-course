@@ -18,10 +18,14 @@ mixin _$AppController on _AppControllerBase, Store {
     return super.themeMode;
   }
 
+  bool _themeModeIsInitialized = false;
+
   @override
   set themeMode(ThemeMode value) {
-    _$themeModeAtom.reportWrite(value, super.themeMode, () {
+    _$themeModeAtom.reportWrite(
+        value, _themeModeIsInitialized ? super.themeMode : null, () {
       super.themeMode = value;
+      _themeModeIsInitialized = true;
     });
   }
 

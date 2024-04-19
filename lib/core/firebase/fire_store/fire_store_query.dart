@@ -3,6 +3,7 @@ import 'package:kt_course/core/firebase/extensions/fire_store_extensions.dart';
 import 'package:kt_course/core/firebase/extensions/firebase_call.dart';
 import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/services/model/artist/artist.dart';
+import 'package:kt_course/core/services/model/device_fcm_token/device_fcm_token.dart';
 import 'package:kt_course/core/services/model/song/song.dart';
 import 'package:kt_course/core/services/model/user/user.dart';
 
@@ -17,6 +18,15 @@ class FirebaseFireStoreQuery
     await call(() => _userCollection.doc(user.uuid).add(user.toJson()));
   }
 
+  Future<void> pushFCMToken({required DeviceFcmToken deviceFcmToken}) async {
+    if (auth.currentUser == null) return;
+    await call(() => _userCollection
+        .doc(auth.currentUser!.uid)
+        .collection('fcm_tokens')
+        .doc(deviceFcmToken.deviceId)
+        .set(deviceFcmToken.toJson()));
+  }
+
   Future<User?> getUserByUID(String uid) async {
     final data = await call(() => _userCollection.doc(uid).getOne);
     if (data == null) return null;
@@ -28,8 +38,8 @@ class FirebaseFireStoreQuery
 
   Future<void> registerAsArtist(
       {required Artist artist, required User user}) async {
-        final art = artist.copyWith(uid: user.uuid);
-        await call(() => _fireStore.runTransaction((transaction) async {
+    final art = artist.copyWith(uid: user.uuid);
+    await call(() => _fireStore.runTransaction((transaction) async {
           transaction.update(_userCollection.doc(user.uuid),
               user.copyWith(artistId: art.id).toJson());
           transaction.set(_artistCollection.doc(art.id), art.toJson());
@@ -44,7 +54,7 @@ class FirebaseFireStoreQuery
   Future<Artist?> getArtistProfileById({required String id}) async {
     return call(() async {
       final data = await _artistCollection.doc(id).getOne;
-      if(data == null) return null;
+      if (data == null) return null;
       return Artist.fromJson(data);
     });
   }

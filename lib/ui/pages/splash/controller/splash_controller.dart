@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:kt_course/global/app_links/app_links_controller_provider.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
+import 'package:kt_course/global/firebase_messaging/firebase_messaging.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
 part 'splash_controller.g.dart';
@@ -18,6 +19,7 @@ abstract class _SplashControllerBase extends BaseController
 
   @action
   initialize() async {
+     await FCMController.instance.init();
     FirebaseAuth.instance.userChanges().listen((event) {
       authController.syncUser(
           syncWithUpdateState: FirebaseAuth.instance.currentUser?.uid == null

@@ -99,10 +99,14 @@ mixin _$EditProfileController on _EditProfileControllerBase, Store {
   @override
   Gender? get _changeGender => changeGender;
 
+  bool __changeGenderIsInitialized = false;
+
   @override
   set _changeGender(Gender? value) {
-    _$_changeGenderAtom.reportWrite(value, super._changeGender, () {
+    _$_changeGenderAtom.reportWrite(
+        value, __changeGenderIsInitialized ? super._changeGender : null, () {
       super._changeGender = value;
+      __changeGenderIsInitialized = true;
     });
   }
 
