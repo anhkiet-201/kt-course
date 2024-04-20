@@ -15,13 +15,13 @@ class PaginationViewController<T> = _PaginationViewControllerBase<T>
 
 abstract class _PaginationViewControllerBase<T> extends BaseController
     with Store {
-  final Future<FirePagination<T>> Function(CursorType? cursor) dataCallable;
+  final Future<FirePagination<T>> Function(CursorType<T>? cursor) dataCallable;
   late final ScrollController scrollController;
   final bool enablePullDown;
   final bool enablePullUp;
 
   @readonly
-  CursorType? _cursor;
+  CursorType<T>? _cursor;
 
   @readonly
   ObservableList<T> _data = ObservableList();
@@ -37,7 +37,7 @@ abstract class _PaginationViewControllerBase<T> extends BaseController
 
   _PaginationViewControllerBase({
     required Future<FirePagination<T>> Function(
-      CursorType? cursor,
+      CursorType<T>? cursor,
     ) callableFunc,
     this.enablePullDown = true,
     this.enablePullUp = true,
@@ -57,7 +57,7 @@ abstract class _PaginationViewControllerBase<T> extends BaseController
   @action
   Future<void> _scrollListen() async {}
 
-  Future<List<T>> _onLoadData({CursorType? cursor}) async {
+  Future<List<T>> _onLoadData({CursorType<T>? cursor}) async {
     try {
       final response = await dataCallable(cursor);
       _cursor = response.cursor;

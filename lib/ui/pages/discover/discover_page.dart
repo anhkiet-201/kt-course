@@ -10,7 +10,6 @@ import 'package:kt_course/global/player/player_controller_provider.dart';
 import 'package:kt_course/ui/pages/discover/controller/discover_controller.dart';
 import 'package:kt_course/ui/widgets/bouncing_tap_wrapper/bouncing_tap_wrapper.dart';
 import 'package:kt_course/ui/widgets/card/listened_recently.dart';
-import 'package:kt_course/ui/widgets/card/play_list_card.dart';
 import 'package:kt_course/ui/widgets/discover_recommended_section/discover_recommended_section.dart';
 import 'package:kt_course/ui/widgets/staggered_list/staggered_list.dart';
 
@@ -32,7 +31,6 @@ class DiscoverPage extends StatelessWidget
               _topBar,
               Expanded(
                 child: Observer(builder: (context) {
-                  final ctrl = controller(context);
                   return SingleChildScrollView(
                     // physics: ScrollSnappingPhysics(),
                     child: Column(

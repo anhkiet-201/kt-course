@@ -15,7 +15,7 @@ class PlaylistDetailsController = _PlaylistDetailsControllerBase
 
 abstract class _PlaylistDetailsControllerBase extends BaseController
     with Store, PlayerControllerProvider {
-  final FirePagination<NativeSong> _pagination;
+  final FirePaginationNativeParse<NativeSong, Song> _pagination;
 
   NativeSong get firstSong => _pagination.data.first;
 
@@ -29,7 +29,7 @@ abstract class _PlaylistDetailsControllerBase extends BaseController
   @readonly
   late Playlist _playlist;
 
-  _PlaylistDetailsControllerBase({required FirePagination<NativeSong> pagination})
+  _PlaylistDetailsControllerBase({required FirePaginationNativeParse<NativeSong, Song> pagination})
       : _pagination = pagination, _playlist = Playlist(
         source: pagination.data,
       );

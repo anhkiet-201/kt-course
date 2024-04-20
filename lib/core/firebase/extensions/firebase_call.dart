@@ -8,14 +8,13 @@ Future<T> call<T>(Future<T> Function() function) async =>
       throw APIError(messages: [error.message ?? 'Something is wrong!']);
     });
 
-typedef CursorType = QueryDocumentSnapshot<Map<String, dynamic>>;
-Future<FirePagination<E>> paginationCall<E>({
-  required Query<Map<String, dynamic>> ref,
-  required E Function(Map<String, dynamic> element) converter,
+typedef CursorType<T> = QueryDocumentSnapshot<T>;
+Future<FirePagination<T>> paginationCall<T extends Object?>({
+  required Query<T> ref,
   int limit = 20,
-  CursorType? cursor,
+  CursorType<T>? cursor,
 }) async {
-  CursorType? newCursor = cursor;
+  CursorType<T>? newCursor = cursor;
   final query = cursor != null ? ref.startAfterDocument(cursor) : ref;
   final snapshot = await query.limit(limit).get();
   if (snapshot.size < limit) {
@@ -25,6 +24,6 @@ Future<FirePagination<E>> paginationCall<E>({
   }
   return FirePagination(
     cursor: newCursor,
-    data: snapshot.docs.map((e) => converter(e.data())).toList(),
+    data: snapshot.docs.map((e) => e.data()).toList(),
   );
 }

@@ -5,7 +5,6 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/widgets.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
-import 'package:kt_course/common/extensions/duration_extensions.dart';
 import 'package:kt_course/core/firebase/fire_storage/fire_storage_query.dart';
 import 'package:kt_course/core/firebase/fire_storage/upload_item.dart';
 import 'package:kt_course/core/firebase/firebase_provider.dart';

@@ -31,7 +31,7 @@ abstract class _ManageUploadedSongsControllerBase extends BaseController
     paginationController = PaginationViewController(callableFunc: _loadData);
   }
 
-  Future<FirePagination<Song>> _loadData(CursorType? cursor) {
+  Future<FirePagination<Song>> _loadData(CursorType<Song>? cursor) {
     return apiRepository.getAllUploadedSongs(cursor: cursor);
   }
 

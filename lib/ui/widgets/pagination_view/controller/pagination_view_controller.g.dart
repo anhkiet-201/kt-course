@@ -20,16 +20,16 @@ mixin _$PaginationViewController<T> on _PaginationViewControllerBase<T>, Store {
   late final _$_cursorAtom =
       Atom(name: '_PaginationViewControllerBase._cursor', context: context);
 
-  QueryDocumentSnapshot<Map<String, dynamic>>? get cursor {
+  QueryDocumentSnapshot<T>? get cursor {
     _$_cursorAtom.reportRead();
     return super._cursor;
   }
 
   @override
-  QueryDocumentSnapshot<Map<String, dynamic>>? get _cursor => cursor;
+  QueryDocumentSnapshot<T>? get _cursor => cursor;
 
   @override
-  set _cursor(QueryDocumentSnapshot<Map<String, dynamic>>? value) {
+  set _cursor(QueryDocumentSnapshot<T>? value) {
     _$_cursorAtom.reportWrite(value, super._cursor, () {
       super._cursor = value;
     });

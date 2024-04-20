@@ -14,39 +14,29 @@ extension FirestoreExtension<T extends Object?> on DocumentReference<T> {
     }
   }
 
-  Future<void> add(dynamic data) async {
-    try {
-      await update(data);
-    } catch (_) {
-      log.d('Data not exists!');
-      await set(data);
-    }
+  Future<void> add(T data) async {
+    set(data, SetOptions(merge: true));
   }
 }
 
-extension FirestoreExtensionList on Query<Map<String, dynamic>> {
-  Future<List<E>> getList<E>(
-    E Function(Map<String, dynamic> data) converter, {
+extension FirestoreExtensionList<T extends Object?> on Query<T> {
+  Future<List<T>> getList({
     int limit = 20,
   }) async {
     try {
       final snapshot = await get();
-      return snapshot.docs.map((e) => converter(e.data())).toList();
+      return snapshot.docs.map((e) => e.data()).toList();
     } catch (e) {
       log.e(e);
       rethrow;
     }
   }
 
-  Future<FirePagination<E>> getPagination<E>({
-    int limit = 20,
-    CursorType? cursor,
-    required E Function(Map<String, dynamic> element) converter,
-  }) async {
+  Future<FirePagination<T>> getPagination(
+      {int limit = 20, CursorType<T>? cursor}) async {
     try {
-      final snapshot = await paginationCall<E>(
+      final snapshot = await paginationCall<T>(
         ref: this,
-        converter: converter,
         cursor: cursor,
         limit: limit,
       );

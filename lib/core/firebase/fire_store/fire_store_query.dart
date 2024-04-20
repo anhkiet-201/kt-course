@@ -1,11 +1,10 @@
-import 'dart:ffi';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:kt_course/core/firebase/extensions/fire_store_extensions.dart';
 import 'package:kt_course/core/firebase/extensions/firebase_call.dart';
 import 'package:kt_course/core/firebase/fire_store/fire_pagination.dart';
 import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/services/model/artist/artist.dart';
+import 'package:kt_course/core/services/model/native_search/native_search.dart';
 import 'package:kt_course/core/services/model/native_song/native_song.dart';
 import 'package:kt_course/core/services/model/song/song.dart';
 import 'package:kt_course/core/services/model/user/user.dart';
@@ -18,16 +17,14 @@ class FirebaseFireStoreQuery
 
   /// Use for add new or update user data
   Future<void> addUser(User user) async {
-    await call(() => _userCollection.doc(user.uuid).add(user.toJson()));
+    await call(() => _userCollection.doc(user.uuid).set(user, SetOptions()));
   }
 
   Future<User?> getUserByUID(String uid) async {
-    final data = await call(() => _userCollection.doc(uid).getOne);
-    if (data == null) return null;
-    return User.fromJson(data);
+    return await call(() => _userCollection.doc(uid).getOne);
   }
 
-  Stream<DocumentSnapshot<Map<String, dynamic>>> onUserChange(String uuid) =>
+  Stream<DocumentSnapshot<User>> onUserChange(String uuid) =>
       _userCollection.doc(uuid).snapshots().asBroadcastStream();
 
   Future<void> registerAsArtist(
@@ -45,16 +42,11 @@ class FirebaseFireStoreQuery
     await call(() => _artistCollection.doc(user.artistId).delete());
   }
 
-  Future<Artist?> getArtistProfileById({required String id}) async {
-    return call(() async {
-      final data = await _artistCollection.doc(id).getOne;
-      if (data == null) return null;
-      return Artist.fromJson(data);
-    });
-  }
+  Future<Artist?> getArtistProfileById({required String id}) async =>
+      call(() => _artistCollection.doc(id).getOne);
 
   Future<void> uploadSong({required Song song}) async {
-    await call(() => _songCollection.doc(song.id).set(song.toJson()));
+    await call(() => _songCollection.doc(song.id).set(song));
   }
 
   Future<void> deleteSong({required Song song}) async {
@@ -65,15 +57,12 @@ class FirebaseFireStoreQuery
   }
 
   Future<FirePagination<Song>> getAllUploadedSongsByUser(
-      {CursorType? cursor, int limit = 20, required User user}) async {
+      {CursorType<Song>? cursor, int limit = 20, required User user}) async {
     return await _songCollection
         .where('artistId', isEqualTo: user.artistId)
         .getPagination(
           cursor: cursor,
           limit: limit,
-          converter: (element) {
-            return Song.fromJson(element);
-          },
         );
   }
 
@@ -86,9 +75,9 @@ class FirebaseFireStoreQuery
     );
   }
 
-  Future<FirePagination<NativeSong>> getSongByCondition({
+  Future<FirePaginationNativeParse<NativeSong, Song>> getSongByCondition({
     required SongCondition condition,
-    CursorType? cursor,
+    CursorType<Song>? cursor,
   }) async {
     const limit = 20;
     final query = switch (condition) {
@@ -103,9 +92,6 @@ class FirebaseFireStoreQuery
     final songData = await query.getPagination(
       cursor: cursor,
       limit: limit,
-      converter: (element) {
-        return Song.fromJson(element);
-      },
     );
     final nativeSongs = <NativeSong>[];
     for (var element in songData.data) {
@@ -114,7 +100,104 @@ class FirebaseFireStoreQuery
         nativeSongs.add(nvSong);
       }
     }
-    return FirePagination(cursor: songData.cursor, data: nativeSongs);
+    return FirePaginationNativeParse(
+        cursor: songData.cursor, data: nativeSongs);
+  }
+
+  Future<FirePaginationNativeParse<NativeSong, Song>> searchSong({
+    required String keyword,
+    CursorType<Song>? cursor,
+    int limit = 10,
+  }) async {
+    final songs = await call(() => _songCollection
+        .where('name', isGreaterThanOrEqualTo: 'a')
+        .where('name', isLessThanOrEqualTo: 'a' + '\uf8ff')
+        .orderBy('name')
+        .orderBy('uploadTime', descending: true)
+        .getPagination(
+          limit: limit,
+          cursor: cursor,
+        ));
+    final parsedNativeSong = <NativeSong>[];
+    for (var song in songs.data) {
+      final nativeSong = await _getNativeSong(song: song);
+      if (nativeSong != null) {
+        parsedNativeSong.add(nativeSong);
+      }
+    }
+    return FirePaginationNativeParse(
+      cursor: songs.cursor,
+      data: parsedNativeSong,
+    );
+  }
+
+  Future<FirePagination<Artist>> searchArtist({
+    required String keyword,
+    CursorType<Artist>? cursor,
+    int limit = 10,
+  }) =>
+      call(() => _artistCollection
+          .where('name', isLessThanOrEqualTo: keyword)
+          .orderBy('name', descending: true)
+          .getPagination(
+            limit: limit,
+            cursor: cursor,
+          ));
+
+  Future<FirePagination<User>> searchUser({
+    required String keyword,
+    CursorType<User>? cursor,
+    int limit = 10,
+  }) =>
+      call(() => _userCollection
+          .where('name', isLessThanOrEqualTo: keyword)
+          .orderBy('name', descending: true)
+          .getPagination(
+            limit: limit,
+            cursor: cursor,
+          ));
+
+  Future<NativeSearch> search({
+    required String keyword,
+    int limit = 10,
+    Map<String, CursorType>? nativeSearchCursor,
+  }) async {
+    FirePaginationNativeParse<NativeSong, Song>? paginationSong;
+    FirePagination<Artist>? paginationArtist;
+    FirePagination<User>? paginationUser;
+    if (nativeSearchCursor == null) {
+      paginationSong = await searchSong(keyword: keyword, limit: limit);
+      paginationArtist = await searchArtist(keyword: keyword, limit: limit);
+      paginationUser = await searchUser(keyword: keyword, limit: limit);
+    } else {
+      for (var cursor in nativeSearchCursor.entries) {
+        switch (cursor.key) {
+          case 'Song':
+            paginationSong = await searchSong(
+                keyword: keyword,
+                limit: limit,
+                cursor: cursor.value as QueryDocumentSnapshot<Song>?);
+            break;
+          case 'Artist':
+            paginationArtist = await searchArtist(
+                keyword: keyword,
+                limit: limit,
+                cursor: cursor.value as QueryDocumentSnapshot<Artist>?);
+            break;
+          case 'User':
+            paginationUser = await searchUser(
+                keyword: keyword,
+                limit: limit,
+                cursor: cursor as QueryDocumentSnapshot<User>?);
+            break;
+        }
+      }
+    }
+    return NativeSearch(
+      paginationSong: paginationSong,
+      paginationArtist: paginationArtist,
+      paginationUser: paginationUser,
+    );
   }
 }
 

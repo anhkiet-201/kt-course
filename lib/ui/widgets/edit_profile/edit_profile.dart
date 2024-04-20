@@ -108,7 +108,6 @@ class EditProfile extends StatelessWidget
       });
 
   Widget get _genderEdit => Builder(builder: (context) {
-        final ctrl = controller(context);
         return Padding(
           padding: const EdgeInsets.all(16),
           child: Column(

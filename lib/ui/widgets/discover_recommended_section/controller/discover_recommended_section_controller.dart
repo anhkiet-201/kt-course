@@ -21,7 +21,7 @@ abstract class _DiscoverRecommendedSectionControllerBase extends BaseController
   @readonly
   ObservableList<NativeSong> _data = ObservableList();
 
-  FirePagination<NativeSong>? _pagination;
+  FirePaginationNativeParse<NativeSong, Song>? _pagination;
 
   _DiscoverRecommendedSectionControllerBase(SongCondition condition) {
     _initialize(condition);
@@ -41,7 +41,7 @@ abstract class _DiscoverRecommendedSectionControllerBase extends BaseController
     data[0] = data[index];
     data[index] = temp;
     nav.toPlaylistDetails(
-      pagination: FirePagination(
+      pagination: FirePaginationNativeParse(
         cursor: _pagination?.cursor,
         data: data,
       ),

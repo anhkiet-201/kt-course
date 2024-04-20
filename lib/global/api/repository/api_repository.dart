@@ -14,7 +14,7 @@ abstract interface class ApiRepository extends BaseRepository {
   Future<void> uploadSong({required Song song});
 
   Future<FirePagination<Song>> getAllUploadedSongs({
-    CursorType? cursor,
+    CursorType<Song>? cursor,
     int limit = 20,
   });
 }
