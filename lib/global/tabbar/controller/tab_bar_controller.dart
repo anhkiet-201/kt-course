@@ -91,7 +91,7 @@ enum TabBarPredefine {
     study => KeepAlivePage(
       child: Provider(
         create: (_) => StudyController(),
-        child: const StudyPage(),
+        child: StudyPage(),
       ),
     ),
     account => KeepAlivePage(

@@ -11,4 +11,5 @@ class AppConfig {
   static final sendbirdChatAppId = dotenv.get('SEND_BIRD_APP_ID');
   static final apiHost = dotenv.get('KT_COURSE_API_HOST');
   static final googleClientId = dotenv.get('GOOGLE_CLIENT_ID');
+  static final bannerAdsCa = dotenv.get('BANNER_ADS_CA');
 }
