@@ -110,8 +110,8 @@ class FirebaseFireStoreQuery
     int limit = 10,
   }) async {
     final songs = await call(() => _songCollection
-        .where('name', isGreaterThanOrEqualTo: 'a')
-        .where('name', isLessThanOrEqualTo: 'a' + '\uf8ff')
+        .where('name', isGreaterThanOrEqualTo: keyword)
+        .where('name', isLessThanOrEqualTo: '$keyword\uf8ff')
         .orderBy('name')
         .orderBy('uploadTime', descending: true)
         .getPagination(
@@ -137,7 +137,8 @@ class FirebaseFireStoreQuery
     int limit = 10,
   }) =>
       call(() => _artistCollection
-          .where('name', isLessThanOrEqualTo: keyword)
+            .where('name', isGreaterThanOrEqualTo: keyword)
+          .where('name', isLessThanOrEqualTo: '$keyword\uf8ff')
           .orderBy('name', descending: true)
           .getPagination(
             limit: limit,
@@ -150,7 +151,8 @@ class FirebaseFireStoreQuery
     int limit = 10,
   }) =>
       call(() => _userCollection
-          .where('name', isLessThanOrEqualTo: keyword)
+          .where('name', isGreaterThanOrEqualTo: keyword)
+          .where('name', isLessThanOrEqualTo: '$keyword\uf8ff')
           .orderBy('name', descending: true)
           .getPagination(
             limit: limit,
@@ -159,7 +161,7 @@ class FirebaseFireStoreQuery
 
   Future<NativeSearch> search({
     required String keyword,
-    int limit = 10,
+    int limit = 20,
     Map<String, CursorType>? nativeSearchCursor,
   }) async {
     FirePaginationNativeParse<NativeSong, Song>? paginationSong;

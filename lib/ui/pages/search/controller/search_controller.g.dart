@@ -81,6 +81,24 @@ mixin _$SearchController on _SearchControllerBase, Store {
     });
   }
 
+  late final _$_dataAtom =
+      Atom(name: '_SearchControllerBase._data', context: context);
+
+  ObserverList<SearchListItem<dynamic>> get data {
+    _$_dataAtom.reportRead();
+    return super._data;
+  }
+
+  @override
+  ObserverList<SearchListItem<dynamic>> get _data => data;
+
+  @override
+  set _data(ObserverList<SearchListItem<dynamic>> value) {
+    _$_dataAtom.reportWrite(value, super._data, () {
+      super._data = value;
+    });
+  }
+
   late final _$_SearchControllerBaseActionController =
       ActionController(name: '_SearchControllerBase', context: context);
 
