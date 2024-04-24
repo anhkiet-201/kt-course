@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/logger/logger.dart';
 import 'package:kt_course/core/services/model/user/user.dart';
-import 'package:kt_course/core/services/model/user_subscription/user_subscription.dart';
 import 'package:kt_course/global/auth/repository/auth_repository.dart';
 import 'package:kt_course/global/payment/payment_controller_provider.dart';
 
@@ -77,10 +76,6 @@ class AuthRepositoryImpl
           name: auth.currentUser?.displayName ?? auth.currentUser?.email ?? '',
           avatar: auth.currentUser?.photoURL,
         );
-    if (_user?.subscription?.paidStatus != PaidStatus.paid) {
-      /// Sync subscription status
-      await paymentController.syncSubscriptionPlans();
-    }
     log.i('Sync data done!');
   }
 

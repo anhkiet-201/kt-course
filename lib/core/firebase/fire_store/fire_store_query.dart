@@ -16,7 +16,6 @@ import 'package:kt_course/core/services/model/pay_intent/pay_intent.dart';
 import 'package:kt_course/core/services/model/song/song.dart';
 import 'package:kt_course/core/services/model/subscription_plans/subscription_plans.dart';
 import 'package:kt_course/core/services/model/user/user.dart';
-import 'package:kt_course/core/services/model/user_subscription/user_subscription.dart';
 
 part 'fire_store_path.dart';
 
@@ -135,13 +134,6 @@ class FirebaseFireStoreQuery
         _plansCollection.getList((data) => SubscriptionPlans.fromJson(data)));
   }
 
-  Future<void> addSubscription({
-    required UserSubscription subscription,
-    required User user,
-  }) async {
-    await addUser(user.copyWith(subscription: subscription));
-  }
-
   Future<void> removeSubscription({
     required User user,
   }) async {
@@ -186,11 +178,16 @@ class FirebaseFireStoreQuery
     }
   }
 
-  // Future<PayIntent> getPayIntentInfo({
-  //   required String
-  // }) async {
-
-  // }
+  Stream<DocumentSnapshot<Map<String, dynamic>>> onPaymentStatusChnage({
+    required User user,
+    required String paymentId,
+  }) =>
+      _userCollection
+          .doc(user.uuid)
+          .collection('payments')
+          .doc(paymentId)
+          .snapshots()
+          .asBroadcastStream();
 }
 
 enum SongCondition {
