@@ -10,7 +10,8 @@ class AuthRepositoryImpl
     with
         FirebaseAuthProvider,
         FirebaseFireStoreProvider,
-        PaymentControllerProvider
+        PaymentControllerProvider,
+        FirebaseFireFuncProvider
     implements AuthRepository {
   @override
   Future<bool> signIn(LoginMethodProvider loginMethodProvider) async {
@@ -22,6 +23,7 @@ class AuthRepositoryImpl
       } else if (loginMethodProvider is GoogleLoginProvider) {
         await auth.signWithGoogle();
       }
+      await func.createStripeAccIfNeed();
     } catch (e) {
       await auth.signOut();
       rethrow;

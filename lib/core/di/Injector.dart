@@ -8,6 +8,7 @@ import 'package:kt_course/common/app_config.dart';
 import 'package:kt_course/common/firebase_options.dart';
 import 'package:kt_course/core/data/local/hive_storage/local_storage.dart';
 import 'package:kt_course/core/data/local/impl/local_starage_impl.dart';
+import 'package:kt_course/core/firebase/fire-functions/fire_functions_call.dart';
 import 'package:kt_course/core/firebase/fire_auth/fire_auth.dart';
 import 'package:kt_course/core/firebase/fire_storage/fire_storage_query.dart';
 import 'package:kt_course/core/firebase/fire_store/fire_store_query.dart';
@@ -71,6 +72,7 @@ class Injector {
         () => FirebaseFireStoreQuery());
     _getIt.registerLazySingleton<FirebaseFireStorageQuery>(
         () => FirebaseFireStorageQuery());
+    _getIt.registerLazySingleton<FireFunctionsCall>(() => FireFunctionsCall());
   }
 
   _injectRepository() {
@@ -80,10 +82,10 @@ class Injector {
         SettingValueRepositoryImpl.new);
     _getIt
         .registerLazySingleton<SettingsRepository>(SettingsRepositoryImpl.new);
-        _getIt
-        .registerLazySingleton<ApiRepository>(ApiRepositoryImpl.new);
+    _getIt.registerLazySingleton<ApiRepository>(ApiRepositoryImpl.new);
     _getIt.registerLazySingleton<PaymentRepository>(PaymentRepositoryImpl.new);
   }
+
   _injectNavigator() {
     _getIt.registerLazySingleton<Navigator>(NavigatorImpl.new);
   }
