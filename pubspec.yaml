@@ -96,6 +96,7 @@ dependencies:
   flutter_local_notifications: ^17.0.1
   firebase_messaging: ^14.7.19
   device_info_plus: ^10.1.0
+  google_mobile_ads: ^5.0.0
 
 dev_dependencies:
   flutter_test:

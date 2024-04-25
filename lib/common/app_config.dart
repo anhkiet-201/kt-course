@@ -14,4 +14,5 @@ class AppConfig {
   static final stripeHost = dotenv.get('STRIPE_HOST');
   static final stripePublicKey = dotenv.get('STRIPE_PUBLIC_KEY');
   static final stripeSecretKey = dotenv.get('STRIPE_SECRET_KEY');
+  static final bannerAdsCa = dotenv.get('BANNER_ADS_CA');
 }
