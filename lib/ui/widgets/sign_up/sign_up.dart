@@ -74,7 +74,9 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
                 controller: ctrl.emailController,
                 keyboardType: TextInputType.emailAddress,
               ),
-              const SizedBox(height: 5,),
+              const SizedBox(
+                height: 5,
+              ),
               _buildLabel(ctrl.error[0], color: context.color.error),
               const SizedBox(
                 height: 20,
@@ -87,47 +89,75 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
 
   Widget get _inputPassword => Observer(builder: (context) {
         final ctrl = controller(context);
-        return Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(
-                height: 50,
-              ),
-              Text(
-                'Tạo một mật khẩu',
-                style: context.textTheme.headlineMedium?.copyWith(
-                  color: context.color.onBackground,
-                  fontWeight: FontWeight.bold,
+        return SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(
+                  height: 50,
                 ),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              CustomTextField(
-                focusNode: ctrl.passwordFocusNode,
-                controller: ctrl.passwordController,
-                obscureText: !ctrl.shoudShowPassword,
-                maxLines: 1,
-                suffixIcon: IconButton(
-                  icon: Icon(
-                    ctrl.shoudShowPassword
-                        ? Icons.visibility_rounded
-                        : Icons.visibility_off_rounded,
+                Text(
+                  'Tạo một mật khẩu',
+                  style: context.textTheme.headlineMedium?.copyWith(
+                    color: context.color.onBackground,
+                    fontWeight: FontWeight.bold,
                   ),
-                  onPressed: ctrl.showOrHidePassword,
                 ),
-              ),
-              const SizedBox(
-                height: 5,
-              ),
-              _buildLabel(ctrl.error[1], color: context.color.error),
-              const SizedBox(
-                height: 20,
-              ),
-              _buildNextButton(1),
-            ],
+                const SizedBox(
+                  height: 20,
+                ),
+                CustomTextField(
+                  focusNode: ctrl.passwordFocusNode,
+                  controller: ctrl.passwordController,
+                  obscureText: !ctrl.shoudShowPassword,
+                  maxLines: 1,
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      ctrl.shoudShowPassword
+                          ? Icons.visibility_rounded
+                          : Icons.visibility_off_rounded,
+                    ),
+                    onPressed: ctrl.showOrHidePassword,
+                  ),
+                ),
+                const SizedBox(
+                  height: 25,
+                ),
+                Text(
+                  'Xác nhận lại mật khẩu.',
+                  style: context.textTheme.headlineSmall?.copyWith(
+                    color: context.color.onBackground,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                CustomTextField(
+                  controller: ctrl.repasswordController,
+                  obscureText: !ctrl.shoudShowPassword,
+                  maxLines: 1,
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      ctrl.shoudShowPassword
+                          ? Icons.visibility_rounded
+                          : Icons.visibility_off_rounded,
+                    ),
+                    onPressed: ctrl.showOrHidePassword,
+                  ),
+                ),
+                const SizedBox(
+                  height: 5,
+                ),
+                _buildLabel(ctrl.error[1], color: context.color.error),
+                const SizedBox(
+                  height: 20,
+                ),
+                _buildNextButton(1),
+              ],
+            ),
           ),
         );
       });

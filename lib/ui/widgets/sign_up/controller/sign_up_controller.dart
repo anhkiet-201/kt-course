@@ -15,6 +15,7 @@ abstract class _SignUpControllerBase extends BaseController
     with Store, AuthControllerProvider {
   late final TextEditingController emailController;
   late final TextEditingController passwordController;
+  late final TextEditingController repasswordController;
   late final TextEditingController ageController;
   late final TextEditingController nameController;
   late final PageController pageController;
@@ -23,6 +24,7 @@ abstract class _SignUpControllerBase extends BaseController
     pageController = PageController();
     emailController = TextEditingController();
     passwordController = TextEditingController();
+    repasswordController = TextEditingController();
     ageController = TextEditingController();
     nameController = TextEditingController();
     _listen();
@@ -57,6 +59,9 @@ abstract class _SignUpControllerBase extends BaseController
       _validation();
     });
     passwordController.addListener(() {
+      _validation();
+    });
+    repasswordController.addListener(() {
       _validation();
     });
     ageController.addListener(() {
@@ -95,7 +100,11 @@ abstract class _SignUpControllerBase extends BaseController
           : 'Email không hợp lệ.',
       1 => Constants.passwordRegex.hasMatch(passwordController.text.trim()) ||
               passwordController.text.isEmpty
-          ? ''
+          ? (repasswordController.text.isEmpty
+              ? ''
+              : passwordController.text != repasswordController.text
+                  ? 'Mật khẩu không trùng nhau'
+                  : '')
           : '''Mật khẩu phải:
           1. Có độ dài từ 8 đến 15 ký tự.
           2. Phải chứa ký tự hoa và ký tự thường.
@@ -114,7 +123,8 @@ abstract class _SignUpControllerBase extends BaseController
     };
     completedStep[_step] = switch (_step) {
           0 => emailController.text.isNotEmpty,
-          1 => passwordController.text.isNotEmpty,
+          1 => passwordController.text.isNotEmpty &&
+              passwordController.text == repasswordController.text,
           2 => ageController.text.isNotEmpty,
           3 => _selectedGender != null,
           4 => nameController.text.isNotEmpty,
