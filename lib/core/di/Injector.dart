@@ -1,11 +1,14 @@
 import 'dart:convert';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:kt_course/common/app_config.dart';
 import 'package:kt_course/common/firebase_options.dart';
 import 'package:kt_course/core/data/local/hive_storage/local_storage.dart';
 import 'package:kt_course/core/data/local/impl/local_starage_impl.dart';
+import 'package:kt_course/core/firebase/fire-functions/fire_functions_call.dart';
 import 'package:kt_course/core/firebase/fire_auth/fire_auth.dart';
 import 'package:kt_course/core/firebase/fire_storage/fire_storage_query.dart';
 import 'package:kt_course/core/firebase/fire_store/fire_store_query.dart';
@@ -22,6 +25,9 @@ import 'package:kt_course/global/app_links/controller/app_links_controller.dart'
 import 'package:kt_course/global/auth/controller/auth_controller.dart';
 import 'package:kt_course/global/auth/repository/auth_repository.dart';
 import 'package:kt_course/global/auth/repository/auth_repository_impl.dart';
+import 'package:kt_course/global/payment/controller/payment_controller.dart';
+import 'package:kt_course/global/payment/repository/payment_repository.dart';
+import 'package:kt_course/global/payment/repository/payment_repository_impl.dart';
 import 'package:kt_course/global/player/controller/player_controller.dart';
 import 'package:kt_course/global/settings/controller/settings_controller.dart';
 import 'package:kt_course/global/settings/repository/settings_repository.dart';
@@ -35,6 +41,7 @@ class Injector {
 
   initialize() async {
     await _initializeEnv();
+    await _initializeStripePayment();
     await _initializeFirebase();
     _injectRepository();
     _injectNavigator();
@@ -45,6 +52,13 @@ class Injector {
 
   _initializeEnv() async {
     await dotenv.load(fileName: ".env");
+  }
+
+  _initializeStripePayment() async {
+    Stripe.publishableKey = AppConfig.stripePublicKey;
+    Stripe.merchantIdentifier = 'merchant.kt_music.stripe.test';
+    // Stripe.urlScheme = 'kt_music_payment';
+    await Stripe.instance.applySettings();
   }
 
   _initializeFirebase() async {
@@ -58,6 +72,7 @@ class Injector {
         () => FirebaseFireStoreQuery());
     _getIt.registerLazySingleton<FirebaseFireStorageQuery>(
         () => FirebaseFireStorageQuery());
+    _getIt.registerLazySingleton<FireFunctionsCall>(() => FireFunctionsCall());
   }
 
   _injectRepository() {
@@ -67,9 +82,10 @@ class Injector {
         SettingValueRepositoryImpl.new);
     _getIt
         .registerLazySingleton<SettingsRepository>(SettingsRepositoryImpl.new);
-        _getIt
-        .registerLazySingleton<ApiRepository>(ApiRepositoryImpl.new);
+    _getIt.registerLazySingleton<ApiRepository>(ApiRepositoryImpl.new);
+    _getIt.registerLazySingleton<PaymentRepository>(PaymentRepositoryImpl.new);
   }
+
   _injectNavigator() {
     _getIt.registerLazySingleton<Navigator>(NavigatorImpl.new);
   }
@@ -81,6 +97,7 @@ class Injector {
     _getIt.registerLazySingleton<SettingsController>(SettingsController.new);
     _getIt.registerSingleton<PlayerController>(PlayerController());
     _getIt.registerSingleton<AppLinksController>(AppLinksController());
+    _getIt.registerSingleton<PaymentController>(PaymentController());
   }
 
   _injectLocalStorage() async {

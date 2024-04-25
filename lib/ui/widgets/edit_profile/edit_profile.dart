@@ -11,7 +11,7 @@ import 'package:kt_course/ui/widgets/bouncing_tap_wrapper/bouncing_tap_wrapper.d
 import 'package:kt_course/ui/widgets/button/s_button.dart';
 import 'package:kt_course/ui/widgets/custom_textfield/custom_textfield.dart';
 import 'package:kt_course/ui/widgets/edit_profile/controller/edit_profile_controller.dart';
-import 'package:kt_course/ui/widgets/upload/image_upload.dart';
+import 'package:kt_course/ui/widgets/upload/image/image_upload.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 class EditProfile extends StatelessWidget

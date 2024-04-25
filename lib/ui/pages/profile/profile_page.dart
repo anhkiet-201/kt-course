@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:custom_pop_up_menu/custom_pop_up_menu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -7,6 +8,7 @@ import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/common/extensions/hero_animation_extensions.dart';
+import 'package:kt_course/common/extensions/iterable_extension.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
 import 'package:kt_course/ui/pages/profile/controller/profile_controller.dart';
 import 'package:kt_course/ui/widgets/avatar/avatar.dart';
@@ -55,13 +57,7 @@ class ProfilePage extends StatelessWidget
                 .withOpacity(ctrl.appBarBackgroundProgress),
             surfaceTintColor: Colors.transparent,
             actions: [
-              if (ctrl.isCurrent)
-                SButton(
-                  expand: false,
-                  style: SButtonStyle.wrapItem,
-                  onPressed: controller(context).openEdit,
-                  child: const Icon(Icons.edit_rounded),
-                ),
+              if (ctrl.isCurrent) _menuButton,
               const SizedBox(
                 width: 16,
               ),
@@ -187,4 +183,63 @@ class ProfilePage extends StatelessWidget
   Widget get _fotter => Column(
         children: [],
       );
+
+  Widget get _menuButton => Builder(builder: (context) {
+    final ctrl = controller(context);
+    final customMenuCtrl = CustomPopupMenuController();
+        return CustomPopupMenu(
+          controller: customMenuCtrl,
+          arrowColor: context.color.background.withOpacity(0.5),
+          menuBuilder: () {
+            return Container(
+              constraints: BoxConstraints(
+                maxWidth: context.width * 0.4,
+              ),
+              decoration: BoxDecoration(
+                color: context.color.background.withOpacity(0.5),
+                borderRadius: BorderRadius.circular(4),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(
+                    sigmaX: 5,
+                    sigmaY: 5,
+                  ),
+                  child: Column(
+                    children: ctrl.viewType.memuOptions
+                        .map((e) {
+                          return TextButton(
+                            onPressed: () {
+                              customMenuCtrl.hideMenu();
+                              e.action();
+                            },
+                            style: TextButton.styleFrom(
+                                shape: const RoundedRectangleBorder()),
+                            child: Text(
+                              e.lable,
+                              style: TextStyle(
+                                color: context.color.onBackground,
+                              ),
+                            ),
+                          );
+                        })
+                        .cast<Widget>()
+                        .interleavedInsert(Container(
+                          height: 1,
+                          color: context.color.onBackground.withOpacity(0.3),
+                        ))
+                        .toList(),
+                  ),
+                ),
+              ),
+            );
+          },
+          pressType: PressType.singleClick,
+          child: Icon(
+            Icons.more_horiz_rounded,
+            color: context.color.onBackground,
+          ),
+        );
+      });
 }

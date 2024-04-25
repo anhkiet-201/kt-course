@@ -144,7 +144,7 @@ abstract class _EditProfileControllerBase extends BaseController
   }
 
   @action
-  void _onUploadComplete(String url, String token) => _url = url;
+  void _onUploadComplete(String url, String token) => _url = '$url&token=$token';
 
   @action
   void selectGender(Gender gender) {

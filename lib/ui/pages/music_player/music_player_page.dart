@@ -9,14 +9,16 @@ import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/common/extensions/hero_animation_extensions.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
 import 'package:kt_course/global/player/controller/player_controller.dart';
+import 'package:kt_course/global/player/player_controller_provider.dart';
 import 'package:kt_course/ui/pages/music_player/controller/music_player_controller.dart';
 import 'package:kt_course/ui/widgets/bouncing_tap_wrapper/bouncing_tap_wrapper.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
+import 'package:kt_course/ui/widgets/image/s_image.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:kt_course/ui/widgets/button/close_button.dart' as button;
 
 class MusicPlayerPage extends StatelessWidget
-    with ControllerProvider<MusicPlayerController> {
+    with ControllerProvider<MusicPlayerController>, PlayerControllerProvider {
   const MusicPlayerPage({super.key});
 
   @override
@@ -34,7 +36,7 @@ class MusicPlayerPage extends StatelessWidget
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),
                   child: Image.network(
-                    'https://www.forbes.com/advisor/wp-content/uploads/2023/09/how-much-does-a-cat-cost.jpeg-900x510.jpg',
+                    playerController.currentPlay?.song.cover ?? '',
                     fit: BoxFit.cover,
                     height: context.height,
                     width: context.width,
@@ -93,7 +95,7 @@ class MusicPlayerPage extends StatelessWidget
                         padding: EdgeInsets.all(8.0),
                         child: SizedBox.square(
                           dimension: 30,
-                          child: button.CloseButton(),
+                          child: button.SCloseButton(),
                         ),
                       ),
                     ).animate().fade(
@@ -106,9 +108,8 @@ class MusicPlayerPage extends StatelessWidget
                           borderRadius: BorderRadius.circular(10),
                           child: SizedBox.square(
                             dimension: context.width * 0.7,
-                            child: Image.network(
-                              'https://www.forbes.com/advisor/wp-content/uploads/2023/09/how-much-does-a-cat-cost.jpeg-900x510.jpg',
-                              fit: BoxFit.cover,
+                            child: SImage(
+                              url: playerController.currentPlay?.song.cover ?? '',
                             ).heroTag('avt'),
                           ),
                         ),
@@ -144,12 +145,12 @@ class MusicPlayerPage extends StatelessWidget
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Song name',
+                    '${playerController.currentPlay?.song.name}',
                     style: context.textTheme.titleMedium
                         ?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   Text(
-                    'Artist',
+                    '${playerController.currentPlay?.artist.name}',
                     style: context.textTheme.titleSmall?.copyWith(
                         color: context.color.onBackground.withOpacity(0.5)),
                   ).heroTag('artist')
@@ -221,10 +222,15 @@ class MusicPlayerPage extends StatelessWidget
                         SButton(
                           expand: false,
                           style: SButtonStyle.text,
-                          child: Icon(
-                            Icons.skip_previous_rounded,
-                            color: context.color.onBackground,
-                            size: 40,
+                          onPressed: playerController.previous,
+                          child: Observer(
+                            builder: (context) {
+                              return Icon(
+                                Icons.skip_previous_rounded,
+                                color: context.color.onBackground.withOpacity(playerController.hasPrevious ? 1.0 : 0.3),
+                                size: 40,
+                              );
+                            }
                           ),
                         ),
                         Expanded(
@@ -288,10 +294,16 @@ class MusicPlayerPage extends StatelessWidget
                         SButton(
                           expand: false,
                           style: SButtonStyle.text,
-                          child: Icon(
-                            Icons.skip_next_rounded,
-                            color: context.color.onBackground,
-                            size: 40,
+                          onPressed: playerController.next,
+                          child: Observer(
+                            builder: (context) {
+                              return Icon(
+                                Icons.skip_next_rounded,
+                                color: context.color.onBackground.withOpacity(
+                                    playerController.hasNext ? 1.0 : 0.3),
+                                size: 40,
+                              );
+                            }
                           ),
                         ),
                       ],

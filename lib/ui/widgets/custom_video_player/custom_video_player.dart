@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
-import 'package:flutter_windowmanager/flutter_windowmanager.dart';
 import 'package:kt_course/common/extensions/hero_animation_extensions.dart';
 import 'package:kt_course/ui/widgets/custom_video_player/controller/custom_video_player_controller.dart';
 import 'package:video_player/video_player.dart';
@@ -37,9 +36,9 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer> {
   @override
   void initState() {
     super.initState();
-    if(widget.secure) {
-      FlutterWindowManager.addFlags(FlutterWindowManager.FLAG_SECURE);
-    }
+    // if(widget.secure) {
+    //   FlutterWindowManager.addFlags(FlutterWindowManager.FLAG_SECURE);
+    // }
   }
 
   @override
@@ -65,8 +64,6 @@ class _CustomVideoPlayerState extends State<CustomVideoPlayer> {
   void dispose() {
     super.dispose();
     _controller.onDispose();
-    if(widget.secure) {
-      FlutterWindowManager.clearFlags(FlutterWindowManager.FLAG_SECURE);
-    }
+
   }
 }

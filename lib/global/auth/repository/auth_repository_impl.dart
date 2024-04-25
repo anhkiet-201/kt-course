@@ -4,9 +4,14 @@ import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/logger/logger.dart';
 import 'package:kt_course/core/services/model/user/user.dart';
 import 'package:kt_course/global/auth/repository/auth_repository.dart';
+import 'package:kt_course/global/payment/payment_controller_provider.dart';
 
 class AuthRepositoryImpl
-    with FirebaseAuthProvider, FirebaseFireStoreProvider
+    with
+        FirebaseAuthProvider,
+        FirebaseFireStoreProvider,
+        PaymentControllerProvider,
+        FirebaseFireFuncProvider
     implements AuthRepository {
   @override
   Future<bool> signIn(LoginMethodProvider loginMethodProvider) async {
@@ -18,6 +23,7 @@ class AuthRepositoryImpl
       } else if (loginMethodProvider is GoogleLoginProvider) {
         await auth.signWithGoogle();
       }
+      await func.createStripeAccIfNeed();
     } catch (e) {
       await auth.signOut();
       rethrow;

@@ -35,4 +35,16 @@ class FirebaseFireStorageQuery with FirebaseAuthProvider {
           ),
         );
   }
+
+  Future<void> delete({
+    required Reference ref,
+  }) async {
+    await ref.delete();
+  }
+
+  Future<void> deleteByUrl({
+    required String url,
+  }) async {
+    await _storage.refFromURL(url).delete();
+  }
 }

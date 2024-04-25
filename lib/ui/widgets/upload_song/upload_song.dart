@@ -1,5 +1,5 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
@@ -7,8 +7,8 @@ import 'package:kt_course/core/base/controller/controller_provider.dart';
 import 'package:kt_course/ui/widgets/bouncing_tap_wrapper/bouncing_tap_wrapper.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
 import 'package:kt_course/ui/widgets/custom_textfield/custom_textfield.dart';
-import 'package:kt_course/ui/widgets/upload/image_upload.dart';
-import 'package:kt_course/ui/widgets/upload/song_upload.dart';
+import 'package:kt_course/ui/widgets/upload/image/image_upload.dart';
+import 'package:kt_course/ui/widgets/upload/song/song_upload_preview.dart';
 import 'package:kt_course/ui/widgets/upload_song/controller/upload_song_controller.dart';
 
 class UploadSong extends StatelessWidget
@@ -123,6 +123,35 @@ class UploadSong extends StatelessWidget
             return ctrl.isPickedAudio
                 ? Row(
                     children: [
+                      SizedBox.square(
+                        dimension: 18,
+                        child: Observer(builder: (context) {
+                          return ctrl.isPickedAudio &&
+                                  ctrl.uploadController.isUploading
+                              ? const CircularProgressIndicator(
+                                  strokeCap: StrokeCap.round,
+                                )
+                              : StreamBuilder<PlayerState>(
+                                  stream:
+                                      ctrl.previewPlayer.onPlayerStateChanged,
+                                  builder: (context, snapshot) {
+                                    return GestureDetector(
+                                      onTap: ctrl.previewOrPause,
+                                      child: Icon(
+                                        switch (snapshot.data) {
+                                          PlayerState.playing =>
+                                            Icons.pause_circle_filled_rounded,
+                                          _ => Icons.play_circle_fill_rounded,
+                                        },
+                                        color: context.color.primary,
+                                      ),
+                                    );
+                                  });
+                        }),
+                      ),
+                      const SizedBox(
+                        width: 5,
+                      ),
                       Expanded(
                         child: SongUpload(controller: ctrl.uploadController),
                       ),
@@ -187,7 +216,7 @@ class UploadSong extends StatelessWidget
         );
       });
 
-  Widget get _inputSongDescription=> Builder(builder: (context) {
+  Widget get _inputSongDescription => Builder(builder: (context) {
         return Padding(
           padding: const EdgeInsets.all(16),
           child: Column(

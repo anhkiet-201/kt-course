@@ -9,4 +9,7 @@ extension on FirebaseFireStoreQuery {
 
   CollectionReference<Map<String, dynamic>> get _songCollection =>
       _fireStore.collection('Song');
+
+  CollectionReference<Map<String, dynamic>> get _plansCollection =>
+      _fireStore.collection('SubscriptionPlans');
 }

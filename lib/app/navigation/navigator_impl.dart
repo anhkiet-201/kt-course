@@ -14,7 +14,7 @@ var globalContext = nav.Navigator.globalContext;
 class NavigatorImpl implements nav.Navigator {
   @override
   void pop({Object? result}) {
-    nav.Navigator.navigationKey.currentState?.pop();
+    nav.Navigator.navigationKey.currentState?.pop(result);
   }
 
   @override
@@ -23,9 +23,9 @@ class NavigatorImpl implements nav.Navigator {
       Duration? duration,
       nav.NavigatorAnimationType animationType =
           nav.NavigatorAnimationType.fade}) {
-           final pageRoute = PageRouteCustom<T>(builder: (_) {
-              return page;
-            });
+    final pageRoute = PageRouteCustom<T>(builder: (_) {
+      return page;
+    });
     return switch (type) {
       nav.PushType.nomal =>
         nav.Navigator.navigationKey.currentState?.push(pageRoute),
@@ -137,5 +137,51 @@ class NavigatorImpl implements nav.Navigator {
             ),
           );
         });
+  }
+
+  @override
+  Future<T?>? showConfirmSheet<T>(Widget page) {
+    final context = nav.Navigator.globalContext;
+    if (context == null) return null;
+    return showModalBottomSheet(
+      context: context,
+      useRootNavigator: true,
+      elevation: 0,
+      isDismissible: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) {
+        return BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+          child: Container(
+            width: double.maxFinite,
+            decoration: BoxDecoration(
+              color: context.color.background,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: SafeArea(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: context.color.onBackground,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const SizedBox(
+                        height: 5,
+                        width: 50,
+                      ),
+                    ),
+                  ),
+                  page,
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
   }
 }

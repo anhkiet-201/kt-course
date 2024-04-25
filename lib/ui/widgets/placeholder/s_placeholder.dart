@@ -23,7 +23,12 @@ class SPlaceholder extends StatelessWidget {
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: color ?? context.color.background,
+        color: color ??
+            Color.lerp(
+              context.color.background,
+              Colors.black,
+              0.1,
+            ),
         borderRadius: borderRadius,
         shape: shape,
       ),

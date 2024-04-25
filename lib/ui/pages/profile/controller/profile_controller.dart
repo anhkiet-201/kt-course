@@ -14,8 +14,8 @@ part 'profile_controller.g.dart';
 
 class ProfileController = _ProfileControllerBase with _$ProfileController;
 
-abstract class _ProfileControllerBase extends BaseController with Store, AuthControllerProvider, ApiRepositoryProvider {
-
+abstract class _ProfileControllerBase extends BaseController
+    with Store, AuthControllerProvider, ApiRepositoryProvider {
   final User? _user;
 
   late final Artist? _artist;
@@ -37,15 +37,17 @@ abstract class _ProfileControllerBase extends BaseController with Store, AuthCon
 
   bool get isCurrent => _user == null;
 
-  _ProfileControllerBase({User? user, this.viewType = ProfileViewType.user}) : _user = user {
+  _ProfileControllerBase({User? user, this.viewType = ProfileViewType.user})
+      : _user = user {
     _initialize(user);
   }
 
   _initialize(User? user) async {
     _listenScroll();
-    if(user?.artistId != null ) {
+    if (user?.artistId != null) {
       _isLoading = true;
-      _artist = await apiRepository.getArtistProfileById(id: _user?.artistId ?? '');
+      _artist =
+          await apiRepository.getArtistProfileById(id: _user?.artistId ?? '');
       _isLoading = false;
     } else {
       _artist = authController.artist;
@@ -57,9 +59,9 @@ abstract class _ProfileControllerBase extends BaseController with Store, AuthCon
     final profileHeight = (globalContext?.height ?? 900) * 0.8;
     scrollController.addListener(() {
       final progress = scrollController.offset / profileHeight;
-      if(progress < 0) {
+      if (progress < 0) {
         _appBarBackgroundProgress = 0;
-      } else if(progress > 1) {
+      } else if (progress > 1) {
         _appBarBackgroundProgress = 1;
       } else {
         _appBarBackgroundProgress = progress;
@@ -68,16 +70,42 @@ abstract class _ProfileControllerBase extends BaseController with Store, AuthCon
   }
 
   void openEdit() {
-    nav.toEditProfile(); 
+    nav.toEditProfile();
   }
 
   @override
-  FutureOr onDispose() {
-
-  }
+  FutureOr onDispose() {}
 }
 
 enum ProfileViewType {
   user,
   artist;
+
+  List<ProfileMenuOptionsItem> get memuOptions => switch (this) {
+        user => [
+            ProfileMenuOptionsItem(
+              lable: 'Edit profile',
+              action: nav.toEditProfile,
+              icon: Icons.mode_edit_rounded,
+            ),
+          ],
+        artist => [
+            ProfileMenuOptionsItem(
+              lable: 'Manage songs',
+              action: nav.toManageUploadedSongs,
+              icon: Icons.mode_edit_rounded,
+            ),
+          ]
+      };
+}
+
+class ProfileMenuOptionsItem {
+  final String lable;
+  final Function() action;
+  final IconData icon;
+  const ProfileMenuOptionsItem({
+    required this.lable,
+    required this.action,
+    required this.icon,
+  });
 }
