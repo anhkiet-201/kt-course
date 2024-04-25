@@ -31,7 +31,6 @@ class DiscoverPage extends StatelessWidget
               _topBar,
               Expanded(
                 child: Observer(builder: (context) {
-                  final ctrl = controller(context);
                   return SingleChildScrollView(
                     // physics: ScrollSnappingPhysics(),
                     child: Column(

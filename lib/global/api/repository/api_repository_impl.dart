@@ -47,7 +47,7 @@ class ApiRepositoryImpl
 
   @override
   Future<FirePagination<Song>> getAllUploadedSongs({
-    CursorType? cursor,
+    CursorType<Song>? cursor,
     int limit = 20,
   }) async {
     if(authRepository.user == null) {

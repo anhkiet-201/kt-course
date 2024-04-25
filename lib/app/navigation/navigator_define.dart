@@ -232,7 +232,7 @@ class NavigationDefine with AuthControllerProvider {
         title: 'Confirm to delete ${song.name}');
   }
 
-  toPlaylistDetails({required FirePagination<NativeSong> pagination}) {
+  toPlaylistDetails({required FirePaginationNativeParse<NativeSong, Song> pagination}) {
     _navigator.push(
       Provider(
         create: (_) => PlaylistDetailsController(pagination: pagination),

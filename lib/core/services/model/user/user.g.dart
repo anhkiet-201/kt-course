@@ -40,7 +40,7 @@ Map<String, dynamic> _$$UserImplToJson(_$UserImpl instance) =>
 
 const _$GenderEnumMap = {
   Gender.male: 'male',
-  Gender.feMale: 'feMale',
+  Gender.female: 'female',
   Gender.nonBinary: 'nonBinary',
   Gender.other: 'other',
   Gender.preferNotToSay: 'preferNotToSay',

@@ -1,15 +1,27 @@
 part of 'fire_store_query.dart';
 
 extension on FirebaseFireStoreQuery {
-  CollectionReference<Map<String, dynamic>> get _userCollection =>
-      _fireStore.collection('User');
+  CollectionReference<User> get _userCollection =>
+      _fireStore.collection('User').withConverter<User>(
+            fromFirestore: (snapshot, _) => User.fromJson(snapshot.data()!),
+            toFirestore: (user, _) => user.toJson(),
+          );
 
-  CollectionReference<Map<String, dynamic>> get _artistCollection =>
-      _fireStore.collection('Artist');
+  CollectionReference<Artist> get _artistCollection =>
+      _fireStore.collection('Artist').withConverter<Artist>(
+            fromFirestore: (snapshot, _) => Artist.fromJson(snapshot.data()!),
+            toFirestore: (artist, _) => artist.toJson(),
+          );
 
-  CollectionReference<Map<String, dynamic>> get _songCollection =>
-      _fireStore.collection('Song');
+  CollectionReference<SubscriptionPlans> get _plansCollection =>
+      _fireStore.collection('SubscriptionPlans').withConverter<SubscriptionPlans>(
+            fromFirestore: (snapshot, _) => SubscriptionPlans.fromJson(snapshot.data()!),
+            toFirestore: (plan, _) => plan.toJson(),
+          );
 
-  CollectionReference<Map<String, dynamic>> get _plansCollection =>
-      _fireStore.collection('SubscriptionPlans');
+  CollectionReference<Song> get _songCollection =>
+      _fireStore.collection('Song').withConverter<Song>(
+            fromFirestore: (snapshot, _) => Song.fromJson(snapshot.data()!),
+            toFirestore: (song, _) => song.toJson(),
+          );
 }

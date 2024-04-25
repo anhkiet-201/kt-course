@@ -114,7 +114,6 @@ class PaginationView<T> extends StatelessWidget {
 
   Widget get _list => Observer(
         builder: ((context) {
-          // print('Debug 112 Rerender ${controller.data.length}');
           return controller.data.isEmpty
               ? (emptyWidget ?? _empty)
               : SliverList.builder(

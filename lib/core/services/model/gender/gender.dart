@@ -4,8 +4,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 enum Gender {
   @JsonValue('male')
   male,
-  @JsonValue('feMale')
-  feMale,
+  @JsonValue('female')
+  female,
   @JsonValue('nonBinary')
   nonBinary,
   @JsonValue('other')
@@ -15,7 +15,7 @@ enum Gender {
 
   String get title => switch (this) {
         male => 'Male',
-        feMale => 'Female',
+        female => 'Female',
         nonBinary => 'Non-binary',
         other => 'Other',
         preferNotToSay => 'Prefer Not To Say'

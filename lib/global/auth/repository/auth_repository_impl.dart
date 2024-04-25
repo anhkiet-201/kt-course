@@ -102,12 +102,8 @@ class AuthRepositoryImpl
   User? get user => _user;
 
   @override
-  Stream<User?> get onUserDataChange =>
-      fireStore.onUserChange(user?.uuid ?? '').map((event) {
-        final data = event.data();
-        if (data == null) {
-          return null;
-        }
-        return User.fromJson(data);
-      }).asBroadcastStream();
+  Stream<User?> get onUserDataChange => fireStore
+      .onUserChange(user?.uuid ?? '')
+      .map((event) => event.data())
+      .asBroadcastStream();
 }

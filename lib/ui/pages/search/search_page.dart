@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
-import 'package:kt_course/ui/pages/search/controller/search_controller.dart' as s;
+import 'package:kt_course/ui/pages/search/controller/search_controller.dart'
+    as s;
+import 'package:kt_course/ui/widgets/image/s_image.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:neumorphic_ui/neumorphic_ui.dart';
 
 class SearchPage extends StatelessWidget
     with ControllerProvider<s.SearchController> {
@@ -53,10 +56,145 @@ class SearchPage extends StatelessWidget
       });
 
   Widget get _searchResult => Observer(builder: (context) {
+        final ctrl = controller(context);
         return Column(
-          children: [for (int i = 0; i < 10; i++) const SizedBox()],
+          children: [
+            for (int i = 0; i < ctrl.data.length; i++)
+              _buildSearchItem(ctrl.data.elementAt(i))
+          ],
         );
       });
+
+  Widget _buildSearchItem(s.SearchListItem item) {
+    return switch (item) {
+      s.SearchSongListItem songItem => Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: SizedBox(
+            height: 50,
+            child: Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: AspectRatio(
+                    aspectRatio: 1,
+                    child: SImage(url: songItem.item.song.cover),
+                  ),
+                ),
+                Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        songItem.name,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        'Bài hát - ${songItem.item.artist.name}',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.white.withOpacity(0.5),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              ],
+            ),
+          ),
+        ),
+      s.SearchArtistListItem artistItem =>
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: SizedBox(
+            height: 50,
+            child: Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(25),
+                  child: AspectRatio(
+                    aspectRatio: 1,
+                    child: SImage(url: artistItem.item.thumbnail),
+                  ),
+                ),
+                Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        artistItem.name,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        'Nghệ sĩ',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.white.withOpacity(0.5),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              ],
+            ),
+          ),
+        ),
+      s.SearchUserListItem userItem =>
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: SizedBox(
+            height: 50,
+            child: Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(25),
+                  child: AspectRatio(
+                    aspectRatio: 1,
+                    child: SImage(url: userItem.item.avatar),
+                  ),
+                ),
+                Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        userItem.name,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        'Hồ sơ',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.white.withOpacity(0.5),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              ],
+            ),
+          ),
+        ),
+      _ => const SizedBox.shrink()
+    };
+  }
 
   Widget _label(String text) {
     return Padding(
@@ -100,8 +238,11 @@ class SearchPage extends StatelessWidget
                     duration: const Duration(milliseconds: 300),
                     child: ctrl.isLoading
                         ? SizedBox(
-                      child: LoadingAnimationWidget.horizontalRotatingDots(color: context.color.onBackground, size: 24),
-                    )
+                            child:
+                                LoadingAnimationWidget.horizontalRotatingDots(
+                                    color: context.color.onBackground,
+                                    size: 24),
+                          )
                         : GestureDetector(
                             onTap: ctrl.backToRecommended,
                             child: const Icon(Icons.arrow_back_rounded),

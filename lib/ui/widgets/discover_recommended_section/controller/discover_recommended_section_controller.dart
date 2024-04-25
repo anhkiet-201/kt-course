@@ -5,6 +5,7 @@ import 'package:kt_course/core/firebase/fire_store/fire_pagination.dart';
 import 'package:kt_course/core/firebase/fire_store/fire_store_query.dart';
 import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/services/model/native_song/native_song.dart';
+import 'package:kt_course/core/services/model/song/song.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
 part 'discover_recommended_section_controller.g.dart';
@@ -20,7 +21,7 @@ abstract class _DiscoverRecommendedSectionControllerBase extends BaseController
   @readonly
   ObservableList<NativeSong> _data = ObservableList();
 
-  FirePagination<NativeSong>? _pagination;
+  FirePaginationNativeParse<NativeSong, Song>? _pagination;
 
   _DiscoverRecommendedSectionControllerBase(SongCondition condition) {
     _initialize(condition);
@@ -40,7 +41,7 @@ abstract class _DiscoverRecommendedSectionControllerBase extends BaseController
     data[0] = data[index];
     data[index] = temp;
     nav.toPlaylistDetails(
-      pagination: FirePagination(
+      pagination: FirePaginationNativeParse(
         cursor: _pagination?.cursor,
         data: data,
       ),
