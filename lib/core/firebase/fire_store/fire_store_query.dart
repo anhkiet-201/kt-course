@@ -14,6 +14,7 @@ import 'package:kt_course/core/services/model/artist/artist.dart';
 import 'package:kt_course/core/services/model/native_search/native_search.dart';
 import 'package:kt_course/core/services/model/native_song/native_song.dart';
 import 'package:kt_course/core/services/model/pay_intent/pay_intent.dart';
+import 'package:kt_course/core/services/model/device_fcm_token/device_fcm_token.dart';
 import 'package:kt_course/core/services/model/song/song.dart';
 import 'package:kt_course/core/services/model/subscription_plans/subscription_plans.dart';
 import 'package:kt_course/core/services/model/user/user.dart';
@@ -32,6 +33,15 @@ class FirebaseFireStoreQuery
   /// Use for add new or update user data
   Future<void> addUser(User user) async {
     await call(() => _userCollection.doc(user.uuid).set(user, SetOptions()));
+  }
+
+  Future<void> pushFCMToken({required DeviceFcmToken deviceFcmToken}) async {
+    if (auth.currentUser == null) return;
+    await call(() => _userCollection
+        .doc(auth.currentUser!.uid)
+        .collection('fcm_tokens')
+        .doc(deviceFcmToken.deviceId)
+        .set(deviceFcmToken.toJson()));
   }
 
   Future<User?> getUserByUID(String uid) async {
@@ -151,7 +161,7 @@ class FirebaseFireStoreQuery
     int limit = 10,
   }) =>
       call(() => _artistCollection
-            .where('name', isGreaterThanOrEqualTo: keyword)
+          .where('name', isGreaterThanOrEqualTo: keyword)
           .where('name', isLessThanOrEqualTo: '$keyword\uf8ff')
           .orderBy('name', descending: true)
           .getPagination(

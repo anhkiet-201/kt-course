@@ -35,10 +35,14 @@ mixin _$AuthController on _AuthControllerBase, Store {
   @override
   User? get _user => user;
 
+  bool __userIsInitialized = false;
+
   @override
   set _user(User? value) {
-    _$_userAtom.reportWrite(value, super._user, () {
+    _$_userAtom.reportWrite(value, __userIsInitialized ? super._user : null,
+        () {
       super._user = value;
+      __userIsInitialized = true;
     });
   }
 
