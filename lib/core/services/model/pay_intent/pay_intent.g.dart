@@ -15,7 +15,7 @@ _$PayIntentImpl _$$PayIntentImplFromJson(Map<String, dynamic> json) =>
       status: $enumDecodeNullable(_$PayStatusEnumMap, json['status']) ??
           PayStatus.requiresPaymentMethod,
       description: json['description'] as String,
-      created: json['created'] as int,
+      created: (json['created'] as num).toInt(),
     );
 
 Map<String, dynamic> _$$PayIntentImplToJson(_$PayIntentImpl instance) =>

@@ -11,8 +11,8 @@ _$UserSubscriptionImpl _$$UserSubscriptionImplFromJson(
     _$UserSubscriptionImpl(
       id: json['id'] as String,
       paymentIntentId: json['paymentIntentId'] as String,
-      paidDate: json['paidDate'] as int,
-      expiredDate: json['expiredDate'] as int,
+      paidDate: (json['paidDate'] as num).toInt(),
+      expiredDate: (json['expiredDate'] as num).toInt(),
       plans: SubscriptionPlans.fromJson(json['plans'] as Map<String, dynamic>),
       paidStatus:
           $enumDecodeNullable(_$PaidStatusEnumMap, json['paidStatus']) ??

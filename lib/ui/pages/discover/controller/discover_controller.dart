@@ -22,7 +22,6 @@ abstract class _DiscoverControllerBase extends BaseController with Store {
 
   @override
   FutureOr onDispose() {
-
   }
 }
 

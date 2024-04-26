@@ -15,6 +15,29 @@ mixin _$UploadSongController on _UploadSongControllerBase, Store {
   bool get isValid => (_$isValidComputed ??= Computed<bool>(() => super.isValid,
           name: '_UploadSongControllerBase.isValid'))
       .value;
+  Computed<bool>? _$hasChangeComputed;
+
+  @override
+  bool get hasChange =>
+      (_$hasChangeComputed ??= Computed<bool>(() => super.hasChange,
+              name: '_UploadSongControllerBase.hasChange'))
+          .value;
+
+  late final _$songAtom =
+      Atom(name: '_UploadSongControllerBase.song', context: context);
+
+  @override
+  Song get song {
+    _$songAtom.reportRead();
+    return super.song;
+  }
+
+  @override
+  set song(Song value) {
+    _$songAtom.reportWrite(value, super.song, () {
+      super.song = value;
+    });
+  }
 
   late final _$_isLoadingAtom =
       Atom(name: '_UploadSongControllerBase._isLoading', context: context);
@@ -88,58 +111,6 @@ mixin _$UploadSongController on _UploadSongControllerBase, Store {
     });
   }
 
-  late final _$_urlAtom =
-      Atom(name: '_UploadSongControllerBase._url', context: context);
-
-  String get url {
-    _$_urlAtom.reportRead();
-    return super._url;
-  }
-
-  @override
-  String get _url => url;
-
-  @override
-  set _url(String value) {
-    _$_urlAtom.reportWrite(value, super._url, () {
-      super._url = value;
-    });
-  }
-
-  late final _$_imageUrlAtom =
-      Atom(name: '_UploadSongControllerBase._imageUrl', context: context);
-
-  String? get imageUrl {
-    _$_imageUrlAtom.reportRead();
-    return super._imageUrl;
-  }
-
-  @override
-  String? get _imageUrl => imageUrl;
-
-  @override
-  set _imageUrl(String? value) {
-    _$_imageUrlAtom.reportWrite(value, super._imageUrl, () {
-      super._imageUrl = value;
-    });
-  }
-
-  late final _$_isValidNameAtom =
-      Atom(name: '_UploadSongControllerBase._isValidName', context: context);
-
-  @override
-  bool get _isValidName {
-    _$_isValidNameAtom.reportRead();
-    return super._isValidName;
-  }
-
-  @override
-  set _isValidName(bool value) {
-    _$_isValidNameAtom.reportWrite(value, super._isValidName, () {
-      super._isValidName = value;
-    });
-  }
-
   late final _$pickAudioAsyncAction =
       AsyncAction('_UploadSongControllerBase.pickAudio', context: context);
 
@@ -179,11 +150,11 @@ mixin _$UploadSongController on _UploadSongControllerBase, Store {
   }
 
   @override
-  void _listenNameField() {
+  void _listenTextField() {
     final _$actionInfo = _$_UploadSongControllerBaseActionController
-        .startAction(name: '_UploadSongControllerBase._listenNameField');
+        .startAction(name: '_UploadSongControllerBase._listenTextField');
     try {
-      return super._listenNameField();
+      return super._listenTextField();
     } finally {
       _$_UploadSongControllerBaseActionController.endAction(_$actionInfo);
     }
@@ -225,7 +196,9 @@ mixin _$UploadSongController on _UploadSongControllerBase, Store {
   @override
   String toString() {
     return '''
-isValid: ${isValid}
+song: ${song},
+isValid: ${isValid},
+hasChange: ${hasChange}
     ''';
   }
 }

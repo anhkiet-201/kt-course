@@ -67,10 +67,14 @@ mixin _$PlayerController on _PlayerControllerBase, Store {
   @override
   bool get _hasNext => hasNext;
 
+  bool __hasNextIsInitialized = false;
+
   @override
   set _hasNext(bool value) {
-    _$_hasNextAtom.reportWrite(value, super._hasNext, () {
+    _$_hasNextAtom
+        .reportWrite(value, __hasNextIsInitialized ? super._hasNext : null, () {
       super._hasNext = value;
+      __hasNextIsInitialized = true;
     });
   }
 
@@ -85,10 +89,14 @@ mixin _$PlayerController on _PlayerControllerBase, Store {
   @override
   bool get _hasPrevious => hasPrevious;
 
+  bool __hasPreviousIsInitialized = false;
+
   @override
   set _hasPrevious(bool value) {
-    _$_hasPreviousAtom.reportWrite(value, super._hasPrevious, () {
+    _$_hasPreviousAtom.reportWrite(
+        value, __hasPreviousIsInitialized ? super._hasPrevious : null, () {
       super._hasPrevious = value;
+      __hasPreviousIsInitialized = true;
     });
   }
 

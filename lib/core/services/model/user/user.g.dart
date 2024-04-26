@@ -14,7 +14,7 @@ _$UserImpl _$$UserImplFromJson(Map<String, dynamic> json) => _$UserImpl(
       stripeLink: json['stripeLink'] as String?,
       avatar: json['avatar'] as String?,
       phone: json['phone'] as String?,
-      age: json['age'] as int?,
+      age: (json['age'] as num?)?.toInt(),
       artistId: json['artistId'] as String?,
       gender: $enumDecodeNullable(_$GenderEnumMap, json['gender']),
       subscription: json['subscription'] == null

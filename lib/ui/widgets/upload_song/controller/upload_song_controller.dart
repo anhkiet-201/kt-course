@@ -10,6 +10,7 @@ import 'package:kt_course/core/firebase/fire_storage/upload_item.dart';
 import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/services/model/song/song.dart';
 import 'package:kt_course/global/api/api_repository_provider.dart';
+import 'package:kt_course/ui/widgets/tags_input/controller/tags_input_controller.dart';
 import 'package:kt_course/ui/widgets/upload/controller/upload_controller.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
@@ -22,33 +23,42 @@ class UploadSongController = _UploadSongControllerBase
 
 abstract class _UploadSongControllerBase extends BaseController
     with Store, FirebaseFireStorageProvider, ApiRepositoryProvider {
-  final Song? song;
+  late final TagsInputController tagsInputController;
+  final Song? previousSong;
 
-  _UploadSongControllerBase({this.song}) {
+  _UploadSongControllerBase({this.previousSong})
+      : song = previousSong ??
+            Song.create(
+              name: '',
+              duration: 0,
+              url: '',
+            ) {
+    tagsInputController = TagsInputController(initTags: song.tags ?? []);
     nameController = TextEditingController();
     _initialize();
-    uploadController.onComplete(_onUploadComplete);
-    imageUploadController.onComplete(
-      (url, token) {
-        _imageUrl = '$url&token=$token';
-      },
-    );
-    _listenNameField();
+    _listenTextField();
   }
+
+  @observable
+  Song song;
 
   @action
   _initialize() {
-    if (song != null) {
-      nameController.text = song!.name;
-      descriptionController.text = song?.description ?? '';
+    uploadController.onComplete(_onUploadComplete);
+    imageUploadController.onComplete(
+      (url, token) {
+        song = song.copyWith(cover: '$url&token=$token');
+      },
+    );
+    if (previousSong != null) {
+      nameController.text = song.name;
+      descriptionController.text = song.description ?? '';
       _isPickedAudio = true;
-      _url = song!.url;
-      if(song?.cover != null) {
-        _imageUrl = song?.cover;
-        imageUploadController.preview(url: _imageUrl ?? '');
+      if (song.cover != null) {
+        imageUploadController.preview(url: song.cover ?? '');
         _isPickedImage = true;
       }
-      uploadController.preview(url: _url, fileName: song?.name);
+      uploadController.preview(url: song.url, fileName: song.name);
     }
   }
 
@@ -64,14 +74,6 @@ abstract class _UploadSongControllerBase extends BaseController
   @readonly
   bool _isReady = true;
 
-  @readonly
-  String _url = '';
-
-  @readonly
-  String? _imageUrl;
-
-  String _token = '';
-
   final songId = const UuidV8().generate();
 
   Duration duration = Duration.zero;
@@ -79,14 +81,20 @@ abstract class _UploadSongControllerBase extends BaseController
   bool _isSuccess = false;
 
   @computed
-  bool get isValid =>
-      _url.isNotEmpty &&
-      _isValidName &&
-      _isReady &&
-      (_isPickedImage == (_imageUrl ?? '').isNotEmpty);
+  bool get isValid => song.name.isNotEmpty && song.url.isNotEmpty && hasChange;
 
-  @observable
-  bool _isValidName = false;
+  @computed
+  bool get hasChange {
+    if (previousSong == null) return true;
+    return song.name != previousSong?.name ||
+        song.token != previousSong?.token ||
+        song.description != previousSong?.description ||
+        song.cover != previousSong?.cover ||
+        tagsInputController.tags.length != (song.tags ?? []).length ||
+        tagsInputController.tags
+            .where((element) => !(song.tags ?? []).contains(element))
+            .isNotEmpty;
+  }
 
   late final TextEditingController nameController;
 
@@ -97,9 +105,12 @@ abstract class _UploadSongControllerBase extends BaseController
   final AudioPlayer previewPlayer = AudioPlayer();
 
   @action
-  void _listenNameField() {
+  void _listenTextField() {
     nameController.addListener(() {
-      _isValidName = nameController.text.trim().isNotEmpty;
+      song = song.copyWith(name: nameController.text);
+    });
+    descriptionController.addListener(() {
+      song = song.copyWith(description: descriptionController.text);
     });
   }
 
@@ -126,7 +137,8 @@ abstract class _UploadSongControllerBase extends BaseController
     previewPlayer
         .setSourceDeviceFile(filePickerResult.files.single.path!)
         .then((value) async {
-      duration = await previewPlayer.getDuration() ?? Duration.zero;
+      final duration = await previewPlayer.getDuration() ?? Duration.zero;
+      song = song.copyWith(duration: duration.inMilliseconds);
       _isReady = true;
     });
   }
@@ -156,8 +168,8 @@ abstract class _UploadSongControllerBase extends BaseController
   @action
   void clearPickedAudio() {
     _isPickedAudio = false;
-    _url = '';
-    if (song != null) {
+    song = song.copyWith(url: '');
+    if (previousSong != null) {
       uploadController.clearPreview();
       return;
     }
@@ -175,15 +187,15 @@ abstract class _UploadSongControllerBase extends BaseController
     if (previewPlayer.state == PlayerState.playing) {
       previewPlayer.pause();
     } else {
-      previewPlayer.play(UrlSource(_url));
+      previewPlayer.play(UrlSource(song.url));
     }
   }
 
   @action
   void clearPickedImage() {
     _isPickedImage = false;
-    _imageUrl = '';
-    if(song != null) {
+    song = song.copyWith(cover: null);
+    if (previousSong != null) {
       imageUploadController.clearPreview();
       return;
     }
@@ -201,22 +213,10 @@ abstract class _UploadSongControllerBase extends BaseController
     }
     _isLoading = true;
     try {
-      final parseSong = song?.copyWith(
-        cover: _imageUrl,
-        name: nameController.text.trim(),
-        description: descriptionController.text.trim(),
-        url: _url,
-        token: _token,
-      ) ?? Song.create(
-        name: nameController.text.trim(),
-        duration: duration.inMilliseconds,
-        description: descriptionController.text.trim(),
-        url: _url,
-      ).copyWith(
-          id: songId,
-          url: _url,
-          token: _token,
-          cover: _imageUrl);
+      final parseSong = song.copyWith(
+        tags: tagsInputController.values,
+        id: songId,
+      );
       await apiRepository.uploadSong(song: parseSong);
       _isSuccess = true;
       nav.pop();
@@ -241,8 +241,7 @@ abstract class _UploadSongControllerBase extends BaseController
 
   @action
   void _onUploadComplete(String url, String token) {
-    _url = url;
-    _token = token;
+    song = song.copyWith(url: url, token: token);
   }
 
   @override
