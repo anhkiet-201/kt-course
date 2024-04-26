@@ -37,7 +37,7 @@ class TabBar extends StatelessWidget
                     iconSize: 24,
                     padding: padding,
                     icon: e.icon,
-                    leading: e == TabBarPredefine.account
+                    leading: e == TabBarPredefine.social
                         ? const SizedBox.square(
                             dimension: 24,
                             child: Avatar(radius: 24),

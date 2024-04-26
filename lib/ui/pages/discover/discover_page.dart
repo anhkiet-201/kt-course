@@ -1,3 +1,4 @@
+import 'package:kt_course/common/extensions/hero_animation_extensions.dart';
 import 'package:kt_course/core/firebase/fire_store/fire_store_query.dart';
 import 'package:kt_course/core/navigation/navigator.dart' as navigator;
 import 'package:flutter/material.dart';
@@ -8,7 +9,9 @@ import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
 import 'package:kt_course/global/player/player_controller_provider.dart';
 import 'package:kt_course/ui/pages/discover/controller/discover_controller.dart';
+import 'package:kt_course/ui/widgets/avatar/avatar.dart';
 import 'package:kt_course/ui/widgets/bouncing_tap_wrapper/bouncing_tap_wrapper.dart';
+import 'package:kt_course/ui/widgets/button/s_button.dart';
 import 'package:kt_course/ui/widgets/card/listened_recently.dart';
 import 'package:kt_course/ui/widgets/discover_recommended_section/discover_recommended_section.dart';
 import 'package:kt_course/ui/widgets/staggered_list/staggered_list.dart';
@@ -56,22 +59,14 @@ class DiscoverPage extends StatelessWidget
               alignment: Alignment.center,
               child: Row(
                 children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        color: context.color.primary,
-                        borderRadius: BorderRadius.circular(25)),
-                    child: Text(
-                      'A',
-                      style: context.textTheme.headlineSmall?.copyWith(
-                          color: context.color.background,
-                          fontWeight: FontWeight.bold),
-                    ),
+                  SButton(
+                    style: SButtonStyle.wrapItem, 
+                    expand: false, 
+                    onPressed: controller(context).showAccountSheet, 
+                    child: const Avatar().heroTag('avatar'),
                   ),
                   const SizedBox(
-                    width: 10,
+                    width: 4,
                   ),
                   Expanded(
                     child: SizedBox(

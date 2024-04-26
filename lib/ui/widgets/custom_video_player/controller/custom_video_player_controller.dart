@@ -1,8 +1,10 @@
+// ignore_for_file: library_private_types_in_public_api
+
 import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:kt_course/core/di/Injector.dart';
+import 'package:kt_course/core/di/injector.dart';
 import 'package:kt_course/core/navigation/navigator.dart' as nav;
 import 'package:kt_course/ui/widgets/custom_video_player/custom_video_player_full_screen.dart';
 import 'package:mobx/mobx.dart';

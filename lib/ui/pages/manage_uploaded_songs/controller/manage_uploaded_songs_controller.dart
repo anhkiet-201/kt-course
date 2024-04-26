@@ -1,3 +1,5 @@
+// ignore_for_file: library_private_types_in_public_api
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -67,8 +69,9 @@ abstract class _ManageUploadedSongsControllerBase extends BaseController
               rightIcon: const SizedBox.shrink(),
               onPressed: () async {
                 nav.pop();
-                final result = await nav.toConfirmDeleteSongSheet<bool>(song: song);
-                if(result ?? false) {
+                final result =
+                    await nav.toConfirmDeleteSongSheet<bool>(song: song);
+                if (result ?? false) {
                   paginationController.removeElement(song);
                   nav.showSnackBar(message: '${song.name} has been deleted!');
                 }

@@ -23,7 +23,8 @@ class SettingOptionsSelectSheet<T> extends StatelessWidget
             ctrl.items.map((e) {
               return Container(
                 decoration: BoxDecoration(
-                    color: context.color.onPrimaryContainer.withOpacity(.2),
+                    color: Color.lerp(
+                        context.color.background, SColors.cardContainer, 0.5),
                     borderRadius: BorderRadius.circular(10)),
                 margin: const EdgeInsets.symmetric(vertical: 2, horizontal: 10),
                 child: TextButton(
@@ -57,7 +58,11 @@ class SettingOptionsSelectSheet<T> extends StatelessWidget
                   ),
                 ),
               );
-            }).toList(),
+            }).toList() + [
+              SizedBox(
+                height: context.mediaQueryPadding.bottom + 20,
+              )
+            ],
       );
     });
   }

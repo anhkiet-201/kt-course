@@ -47,15 +47,15 @@ class AuthRepositoryImpl
       required String name,
       required int age,
       required String gender}) async {
-    final f_user = await auth.signUp(
+    final fUser = await auth.signUp(
         email: email, password: password, name: name, age: age, gender: gender);
-    if (f_user == null) return false;
+    if (fUser == null) return false;
     await fireStore.addUser(
       User(
-        email: f_user.email ?? '',
-        name: f_user.displayName ?? '',
-        uuid: f_user.uid,
-        avatar: f_user.photoURL,
+        email: fUser.email ?? '',
+        name: fUser.displayName ?? '',
+        uuid: fUser.uid,
+        avatar: fUser.photoURL,
       ),
     );
     return true;

@@ -1,3 +1,5 @@
+// ignore_for_file: library_private_types_in_public_api
+
 import 'dart:async';
 
 import 'package:kt_course/app/navigation/navigator_define.dart';
@@ -8,10 +10,10 @@ part 'account_controller.g.dart';
 
 class AccountController = _AccountControllerBase with _$AccountController;
 
-abstract class _AccountControllerBase extends BaseController with Store, AuthControllerProvider {
-
+abstract class _AccountControllerBase extends BaseController
+    with Store, AuthControllerProvider {
   void openArtistManager() {
-    if(authController.user?.artistId == null) {
+    if (authController.user?.artistId == null) {
       nav.toArtistRegister();
       return;
     }
@@ -27,7 +29,5 @@ abstract class _AccountControllerBase extends BaseController with Store, AuthCon
   }
 
   @override
-  FutureOr onDispose() {
-
-  }
+  FutureOr onDispose() {}
 }

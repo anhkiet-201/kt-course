@@ -111,7 +111,6 @@ class FirebaseFireStoreQuery
         _songCollection.orderBy('uploadTime', descending: true),
       SongCondition.mostViews =>
         _songCollection.orderBy('listenCount', descending: true),
-      _ => _songCollection
     };
     final songData = await query.getPagination(
       cursor: cursor,

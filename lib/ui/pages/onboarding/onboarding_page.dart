@@ -7,7 +7,6 @@ import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/ui/pages/onboarding/controller/onboarding_controller.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
-import 'package:neumorphic_ui/neumorphic_ui.dart';
 
 class OnboardingPage extends StatelessWidget
     with ControllerProvider<OnboardingController>, AuthControllerProvider {

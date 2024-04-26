@@ -1,4 +1,4 @@
-import 'package:kt_course/core/di/Injector.dart';
+import 'package:kt_course/core/di/injector.dart';
 import 'package:kt_course/global/auth/repository/auth_repository.dart';
 
 mixin AuthRepositoryProvider {

@@ -1,5 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
@@ -28,7 +30,8 @@ class AccountPage extends StatelessWidget
 
   AbstractSettingsSection get _info => SettingsSection(
         tiles: [
-          CustomSettingsTile(child: Builder(builder: (context) {
+          CustomSettingsTile(child: Observer(builder: (context) {
+            final user = authController.user;
             return Padding(
               padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 26),
               child: Column(
@@ -44,7 +47,7 @@ class AccountPage extends StatelessWidget
                     height: 15,
                   ),
                   Text(
-                    'Anh Kiet',
+                    '${user?.name}',
                     style: context.textTheme.headlineMedium
                         ?.copyWith(color: context.color.onBackground),
                   ).heroTag('name'),
@@ -59,7 +62,7 @@ class AccountPage extends StatelessWidget
                         width: 5,
                       ),
                       Text(
-                        'igg.anhkiet1@gmail.com',
+                        '${user?.email}',
                         style: context.textTheme.bodyLarge?.copyWith(
                           color: context.color.onBackground,
                         ),
@@ -82,18 +85,18 @@ class AccountPage extends StatelessWidget
                   icon: const Icon(Icons.settings),
                   onPress: nav.toSettings),
               SettingOptionsButton(
-                title: 'Artist',
-                icon: const Icon(Icons.settings),
+                title: 'Artist profile',
+                icon: const Icon(Icons.person_rounded),
                 onPress: controller(context).openArtistManager,
               ),
               SettingOptionsButton(
-                title: 'Profile',
-                icon: const Icon(Icons.settings),
+                title: 'Social profile',
+                icon: const Icon(CupertinoIcons.person_2_fill),
                 onPress: controller(context).openProfile,
               ),
               SettingOptionsButton(
                 title: 'Change password',
-                icon: const Icon(Icons.settings),
+                icon: const Icon(Icons.password_rounded),
                 onPress: controller(context).changePassword,
               ),
             ],

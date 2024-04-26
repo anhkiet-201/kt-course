@@ -1,3 +1,5 @@
+// ignore_for_file: library_private_types_in_public_api
+
 import 'dart:async';
 import 'dart:io';
 
@@ -129,6 +131,7 @@ abstract class _EditProfileControllerBase extends BaseController
           gender: _changeGender
         ),
       );
+      _isSuccess = true;
     } catch (error) {
       nav.showSnackBar(error: error);
     }

@@ -1,4 +1,4 @@
-import 'package:kt_course/core/di/Injector.dart';
+import 'package:kt_course/core/di/injector.dart';
 import 'package:kt_course/global/payment/repository/payment_repository.dart';
 
 mixin PaymentRepositoryProvider {

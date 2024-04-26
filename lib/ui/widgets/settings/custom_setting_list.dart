@@ -17,12 +17,12 @@ class CustomSettingList extends StatelessWidget {
       tileHighlightColor: Colors.transparent,
     );
     return SettingsList(
-        platform: DevicePlatform.iOS,
+        platform: DevicePlatform.android,
         lightTheme: settingTheme,
         darkTheme: settingTheme,
-        applicationType: ApplicationType.cupertino,
+        applicationType: ApplicationType.material,
         contentPadding: EdgeInsets.only(top: context.mediaQueryPadding.top),
-        physics: const BouncingScrollPhysics(
+        physics: const ClampingScrollPhysics(
             parent: AlwaysScrollableScrollPhysics()),
         sections: sections,
       );
