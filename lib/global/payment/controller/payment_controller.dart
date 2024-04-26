@@ -1,9 +1,9 @@
+// ignore_for_file: library_private_types_in_public_api
+
 import 'dart:async';
 
 import 'package:kt_course/app/navigation/navigator_define.dart';
-import 'package:kt_course/core/services/model/pay_intent/pay_intent.dart';
 import 'package:kt_course/core/services/model/subscription_plans/subscription_plans.dart';
-import 'package:kt_course/core/services/model/user_subscription/user_subscription.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/global/payment/payment_repository_provider.dart';
 import 'package:mobx/mobx.dart';

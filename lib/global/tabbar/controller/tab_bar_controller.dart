@@ -1,9 +1,12 @@
+// ignore_for_file: library_private_types_in_public_api
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:kt_course/ui/pages/premium/controller/premium_controller.dart';
 import 'package:kt_course/ui/pages/premium/premium_page.dart';
-import 'package:kt_course/ui/pages/search/controller/search_controller.dart' as s;
+import 'package:kt_course/ui/pages/search/controller/search_controller.dart'
+    as s;
 import 'package:kt_course/ui/pages/account/account_page.dart';
 import 'package:kt_course/ui/pages/account/controller/account_controller.dart';
 import 'package:kt_course/ui/pages/discover/controller/discover_controller.dart';
@@ -18,11 +21,11 @@ part 'tab_bar_controller.g.dart';
 class TabBarController = _TabBarControllerBase with _$TabBarController;
 
 abstract class _TabBarControllerBase extends BaseController with Store {
-
   @observable
   TabBarPredefine currentTab = TabBarPredefine.discover;
 
-  late final PageController pageController = PageController(initialPage: currentTab.intValue);
+  late final PageController pageController =
+      PageController(initialPage: currentTab.intValue);
 
   final listTab = [
     TabBarPredefine.discover,
@@ -31,10 +34,11 @@ abstract class _TabBarControllerBase extends BaseController with Store {
     TabBarPredefine.account
   ];
 
-  @action 
+  @action
   changeTab(int tabIndex) {
     currentTab = listTab[tabIndex];
-    pageController.animateToPage(tabIndex, duration: const Duration(milliseconds: 300), curve: Curves.linear);
+    pageController.animateToPage(tabIndex,
+        duration: const Duration(milliseconds: 300), curve: Curves.linear);
   }
 
   @action
@@ -54,51 +58,47 @@ enum TabBarPredefine {
   premium,
   account;
 
-  int get intValue => switch(this) {
-    discover => 0,
-    search => 1,
-    premium => 2,
-    account => 3
-  };
+  int get intValue =>
+      switch (this) { discover => 0, search => 1, premium => 2, account => 3 };
 
-  String get title => switch(this) {
-    discover => 'Discover',
-    search => 'Search',
-    premium => 'premium',
-    _ => ''
-  };
+  String get title => switch (this) {
+        discover => 'Discover',
+        search => 'Search',
+        premium => 'premium',
+        _ => ''
+      };
 
-  IconData get icon => switch(this) {
-    discover => Icons.disabled_by_default,
-    search => Icons.disabled_by_default,
-    premium => Icons.disabled_by_default,
-    account => Icons.disabled_by_default
-  };
+  IconData get icon => switch (this) {
+        discover => Icons.disabled_by_default,
+        search => Icons.disabled_by_default,
+        premium => Icons.disabled_by_default,
+        account => Icons.disabled_by_default
+      };
 
-  Widget get page => switch(this) {
-    discover => KeepAlivePage(
-      child: Provider(
-        create: (_) => DiscoverController(),
-        child: const DiscoverPage(),
-      ),
-    ),
-    search => KeepAlivePage(
-      child: Provider(
-        create: (_) => s.SearchController(),
-        child: const SearchPage(),
-      ),
-    ),
-    premium => KeepAlivePage(
-      child: Provider(
-        create: (_) => PremiumController(),
-        child: const PremiumPage(),
-      ),
-    ),
-    account => KeepAlivePage(
-      child: Provider(
-        create: (_) => AccountController(),
-        child: const AccountPage(),
-      ),
-    )
-  };
+  Widget get page => switch (this) {
+        discover => KeepAlivePage(
+            child: Provider(
+              create: (_) => DiscoverController(),
+              child: const DiscoverPage(),
+            ),
+          ),
+        search => KeepAlivePage(
+            child: Provider(
+              create: (_) => s.SearchController(),
+              child: const SearchPage(),
+            ),
+          ),
+        premium => KeepAlivePage(
+            child: Provider(
+              create: (_) => PremiumController(),
+              child: const PremiumPage(),
+            ),
+          ),
+        account => KeepAlivePage(
+            child: Provider(
+              create: (_) => AccountController(),
+              child: const AccountPage(),
+            ),
+          )
+      };
 }

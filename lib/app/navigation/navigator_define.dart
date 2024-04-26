@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart' as material;
-import 'package:kt_course/core/di/Injector.dart';
+import 'package:kt_course/core/di/injector.dart';
 import 'package:kt_course/core/firebase/fire_store/fire_pagination.dart';
 import 'package:kt_course/core/navigation/navigator.dart';
 import 'package:kt_course/core/reactive/setting_value/controller/setting_value.dart';

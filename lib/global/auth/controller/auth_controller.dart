@@ -1,8 +1,8 @@
+// ignore_for_file: library_private_types_in_public_api
+
 import 'dart:async';
 
-import 'package:flutter/widgets.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
-import 'package:kt_course/app/navigation/navigator_impl.dart';
 import 'package:kt_course/core/data/local/hive_storage/local_storage_provider.dart';
 import 'package:kt_course/core/logger/logger.dart';
 import 'package:kt_course/core/services/model/artist/artist.dart';

@@ -1,3 +1,5 @@
+// ignore_for_file: library_private_types_in_public_api
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -9,8 +11,8 @@ part 'app_controller.g.dart';
 
 class AppController = _AppControllerBase with _$AppController;
 
-abstract class _AppControllerBase extends BaseController with Store, LocalStorageProvider {
-
+abstract class _AppControllerBase extends BaseController
+    with Store, LocalStorageProvider {
   _AppControllerBase() {
     _initialize();
   }
@@ -19,8 +21,9 @@ abstract class _AppControllerBase extends BaseController with Store, LocalStorag
   late ThemeMode themeMode;
 
   _initialize() {
-    final themeModeData = localStorage.get(LocalStorageKeyPredefined.themeMode) ?? 0;
-    themeMode = switch(themeModeData) {
+    final themeModeData =
+        localStorage.get(LocalStorageKeyPredefined.themeMode) ?? 0;
+    themeMode = switch (themeModeData) {
       0 => ThemeMode.system,
       1 => ThemeMode.light,
       _ => ThemeMode.dark,
@@ -29,7 +32,7 @@ abstract class _AppControllerBase extends BaseController with Store, LocalStorag
 
   @action
   changeThemeMode(ThemeMode themeMode) {
-    final themeModeData = switch(themeMode) {
+    final themeModeData = switch (themeMode) {
       ThemeMode.system => 0,
       ThemeMode.light => 1,
       _ => 2
@@ -39,7 +42,5 @@ abstract class _AppControllerBase extends BaseController with Store, LocalStorag
   }
 
   @override
-  FutureOr onDispose() {
-
-  }
+  FutureOr onDispose() {}
 }

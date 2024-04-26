@@ -157,14 +157,4 @@ class SignIn extends StatelessWidget with ControllerProvider<SignInController> {
           ),
         );
       });
-
-  Widget _buildLabel(String label, {Color? color}) =>
-      Builder(builder: (context) {
-        return Text(
-          label,
-          style: context.textTheme.labelSmall?.copyWith(
-            color: color,
-          ),
-        );
-      });
 }

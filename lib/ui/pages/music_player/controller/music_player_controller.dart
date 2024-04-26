@@ -1,3 +1,5 @@
+// ignore_for_file: library_private_types_in_public_api
+
 import 'dart:async';
 
 import 'package:kt_course/global/player/player_controller_provider.dart';
@@ -5,10 +7,11 @@ import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
 part 'music_player_controller.g.dart';
 
-class MusicPlayerController = _MusicPlayerControllerBase with _$MusicPlayerController;
+class MusicPlayerController = _MusicPlayerControllerBase
+    with _$MusicPlayerController;
 
-abstract class _MusicPlayerControllerBase extends BaseController with Store, PlayerControllerProvider {
-
+abstract class _MusicPlayerControllerBase extends BaseController
+    with Store, PlayerControllerProvider {
   Stream<Duration?> get playDuration => playerController.duration;
 
   @readonly
@@ -22,7 +25,7 @@ abstract class _MusicPlayerControllerBase extends BaseController with Store, Pla
 
   Future<void> _initialize() async {
     playerController.position.listen((event) {
-      if(!_isSeeking) {
+      if (!_isSeeking) {
         _playPosition = event;
       }
     });
@@ -42,7 +45,5 @@ abstract class _MusicPlayerControllerBase extends BaseController with Store, Pla
   }
 
   @override
-  FutureOr onDispose() {
-
-  }
+  FutureOr onDispose() {}
 }

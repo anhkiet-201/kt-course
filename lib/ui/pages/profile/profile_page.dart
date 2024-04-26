@@ -180,7 +180,7 @@ class ProfilePage extends StatelessWidget
         );
       });
 
-  Widget get _fotter => Column(
+  Widget get _fotter => const Column(
         children: [],
       );
 

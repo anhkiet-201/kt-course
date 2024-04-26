@@ -1,3 +1,5 @@
+// ignore_for_file: library_private_types_in_public_api
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -37,6 +39,7 @@ abstract class _ProfileControllerBase extends BaseController
 
   bool get isCurrent => _user == null;
 
+  // ignore: unused_element
   _ProfileControllerBase({User? user, this.viewType = ProfileViewType.user})
       : _user = user {
     _initialize(user);
