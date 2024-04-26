@@ -7,6 +7,7 @@ import 'package:kt_course/core/base/controller/controller_provider.dart';
 import 'package:kt_course/ui/widgets/bouncing_tap_wrapper/bouncing_tap_wrapper.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
 import 'package:kt_course/ui/widgets/custom_textfield/custom_textfield.dart';
+import 'package:kt_course/ui/widgets/tags_input/tags_input.dart';
 import 'package:kt_course/ui/widgets/upload/image/image_upload.dart';
 import 'package:kt_course/ui/widgets/upload/song/song_upload_preview.dart';
 import 'package:kt_course/ui/widgets/upload_song/controller/upload_song_controller.dart';
@@ -25,6 +26,10 @@ class UploadSong extends StatelessWidget
             _inputSongName,
             _audioPicker,
             _inputSongDescription,
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: TagsInput(controller: controller(context).tagsInputController),
+            ),
             _button,
           ],
         ),

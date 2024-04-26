@@ -153,7 +153,7 @@ class NavigationDefine with AuthControllerProvider {
   toUploadMusic({Song? song}) {
     _navigator.showBottomSheet(
       Provider(
-        create: (_) => UploadSongController(song: song),
+        create: (_) => UploadSongController(previousSong: song),
         child: const UploadSong(),
         dispose: (_, controller) => controller.onDispose(),
       ),

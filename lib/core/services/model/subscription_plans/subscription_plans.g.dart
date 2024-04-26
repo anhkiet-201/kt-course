@@ -11,9 +11,9 @@ _$SubscriptionPlansImpl _$$SubscriptionPlansImplFromJson(
     _$SubscriptionPlansImpl(
       id: json['id'] as String,
       name: json['name'] as String,
-      price: json['price'] as int,
+      price: (json['price'] as num).toInt(),
       currency: json['currency'] as String? ?? 'vnd',
-      availabilityTime: json['availabilityTime'] as int? ?? 1,
+      availabilityTime: (json['availabilityTime'] as num?)?.toInt() ?? 1,
       descriptions: (json['descriptions'] as List<dynamic>)
           .map((e) => e as String)
           .toList(),

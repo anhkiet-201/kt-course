@@ -20,10 +20,14 @@ mixin _$PlaylistDetailsController on _PlaylistDetailsControllerBase, Store {
   @override
   Playlist get _playlist => playlist;
 
+  bool __playlistIsInitialized = false;
+
   @override
   set _playlist(Playlist value) {
-    _$_playlistAtom.reportWrite(value, super._playlist, () {
+    _$_playlistAtom.reportWrite(
+        value, __playlistIsInitialized ? super._playlist : null, () {
       super._playlist = value;
+      __playlistIsInitialized = true;
     });
   }
 

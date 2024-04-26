@@ -25,6 +25,7 @@ class Song with _$Song {
       @Default(0)
       int listenCount,
       String? lyric,
+      List<String>? tags,
       @Default([]) List<String> otherArtist}) = _Song;
 
   static create(

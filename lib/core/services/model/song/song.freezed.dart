@@ -31,6 +31,7 @@ mixin _$Song {
   String? get description => throw _privateConstructorUsedError;
   int get listenCount => throw _privateConstructorUsedError;
   String? get lyric => throw _privateConstructorUsedError;
+  List<String>? get tags => throw _privateConstructorUsedError;
   List<String> get otherArtist => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -55,6 +56,7 @@ abstract class $SongCopyWith<$Res> {
       String? description,
       int listenCount,
       String? lyric,
+      List<String>? tags,
       List<String> otherArtist});
 }
 
@@ -82,6 +84,7 @@ class _$SongCopyWithImpl<$Res, $Val extends Song>
     Object? description = freezed,
     Object? listenCount = null,
     Object? lyric = freezed,
+    Object? tags = freezed,
     Object? otherArtist = null,
   }) {
     return _then(_value.copyWith(
@@ -129,6 +132,10 @@ class _$SongCopyWithImpl<$Res, $Val extends Song>
           ? _value.lyric
           : lyric // ignore: cast_nullable_to_non_nullable
               as String?,
+      tags: freezed == tags
+          ? _value.tags
+          : tags // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
       otherArtist: null == otherArtist
           ? _value.otherArtist
           : otherArtist // ignore: cast_nullable_to_non_nullable
@@ -156,6 +163,7 @@ abstract class _$$SongImplCopyWith<$Res> implements $SongCopyWith<$Res> {
       String? description,
       int listenCount,
       String? lyric,
+      List<String>? tags,
       List<String> otherArtist});
 }
 
@@ -180,6 +188,7 @@ class __$$SongImplCopyWithImpl<$Res>
     Object? description = freezed,
     Object? listenCount = null,
     Object? lyric = freezed,
+    Object? tags = freezed,
     Object? otherArtist = null,
   }) {
     return _then(_$SongImpl(
@@ -227,6 +236,10 @@ class __$$SongImplCopyWithImpl<$Res>
           ? _value.lyric
           : lyric // ignore: cast_nullable_to_non_nullable
               as String?,
+      tags: freezed == tags
+          ? _value._tags
+          : tags // ignore: cast_nullable_to_non_nullable
+              as List<String>?,
       otherArtist: null == otherArtist
           ? _value._otherArtist
           : otherArtist // ignore: cast_nullable_to_non_nullable
@@ -251,8 +264,10 @@ class _$SongImpl with DiagnosticableTreeMixin implements _Song {
       this.description,
       this.listenCount = 0,
       this.lyric,
+      final List<String>? tags,
       final List<String> otherArtist = const []})
-      : _otherArtist = otherArtist;
+      : _tags = tags,
+        _otherArtist = otherArtist;
 
   factory _$SongImpl.fromJson(Map<String, dynamic> json) =>
       _$$SongImplFromJson(json);
@@ -281,6 +296,16 @@ class _$SongImpl with DiagnosticableTreeMixin implements _Song {
   final int listenCount;
   @override
   final String? lyric;
+  final List<String>? _tags;
+  @override
+  List<String>? get tags {
+    final value = _tags;
+    if (value == null) return null;
+    if (_tags is EqualUnmodifiableListView) return _tags;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
   final List<String> _otherArtist;
   @override
   @JsonKey()
@@ -292,7 +317,7 @@ class _$SongImpl with DiagnosticableTreeMixin implements _Song {
 
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'Song(id: $id, name: $name, artistId: $artistId, duration: $duration, url: $url, token: $token, cover: $cover, uploadTime: $uploadTime, description: $description, listenCount: $listenCount, lyric: $lyric, otherArtist: $otherArtist)';
+    return 'Song(id: $id, name: $name, artistId: $artistId, duration: $duration, url: $url, token: $token, cover: $cover, uploadTime: $uploadTime, description: $description, listenCount: $listenCount, lyric: $lyric, tags: $tags, otherArtist: $otherArtist)';
   }
 
   @override
@@ -311,6 +336,7 @@ class _$SongImpl with DiagnosticableTreeMixin implements _Song {
       ..add(DiagnosticsProperty('description', description))
       ..add(DiagnosticsProperty('listenCount', listenCount))
       ..add(DiagnosticsProperty('lyric', lyric))
+      ..add(DiagnosticsProperty('tags', tags))
       ..add(DiagnosticsProperty('otherArtist', otherArtist));
   }
 
@@ -335,6 +361,7 @@ class _$SongImpl with DiagnosticableTreeMixin implements _Song {
             (identical(other.listenCount, listenCount) ||
                 other.listenCount == listenCount) &&
             (identical(other.lyric, lyric) || other.lyric == lyric) &&
+            const DeepCollectionEquality().equals(other._tags, _tags) &&
             const DeepCollectionEquality()
                 .equals(other._otherArtist, _otherArtist));
   }
@@ -354,6 +381,7 @@ class _$SongImpl with DiagnosticableTreeMixin implements _Song {
       description,
       listenCount,
       lyric,
+      const DeepCollectionEquality().hash(_tags),
       const DeepCollectionEquality().hash(_otherArtist));
 
   @JsonKey(ignore: true)
@@ -383,6 +411,7 @@ abstract class _Song implements Song {
       final String? description,
       final int listenCount,
       final String? lyric,
+      final List<String>? tags,
       final List<String> otherArtist}) = _$SongImpl;
 
   factory _Song.fromJson(Map<String, dynamic> json) = _$SongImpl.fromJson;
@@ -409,6 +438,8 @@ abstract class _Song implements Song {
   int get listenCount;
   @override
   String? get lyric;
+  @override
+  List<String>? get tags;
   @override
   List<String> get otherArtist;
   @override

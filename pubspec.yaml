@@ -97,6 +97,7 @@ dependencies:
   firebase_messaging: ^14.7.19
   device_info_plus: ^10.1.0
   google_mobile_ads: ^5.0.0
+  textfield_tags: ^3.0.1
 
 dev_dependencies:
   flutter_test:
