@@ -2,6 +2,7 @@
 
 import 'dart:async';
 
+import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
 
@@ -15,6 +16,10 @@ abstract class _DiscoverControllerBase extends BaseController with Store {
 
   @action
   void selectOption(TopbarOption option) {}
+
+  void showAccountSheet() {
+    nav.toAccount();
+  }
 
   @override
   FutureOr onDispose() {}

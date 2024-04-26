@@ -6,7 +6,6 @@ import 'package:kt_course/ui/pages/search/controller/search_controller.dart'
     as s;
 import 'package:kt_course/ui/widgets/image/s_image.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
-import 'package:neumorphic_ui/neumorphic_ui.dart';
 
 class SearchPage extends StatelessWidget
     with ControllerProvider<s.SearchController> {

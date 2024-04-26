@@ -7,6 +7,8 @@ import 'package:kt_course/core/services/model/native_song/native_song.dart';
 import 'package:kt_course/core/services/model/song/song.dart';
 import 'package:kt_course/core/services/model/user/user.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
+import 'package:kt_course/ui/pages/account/account_page.dart';
+import 'package:kt_course/ui/pages/account/controller/account_controller.dart';
 import 'package:kt_course/ui/pages/artist_access/artist_access_page.dart';
 import 'package:kt_course/ui/pages/artist_access/controller/artist_access_controller.dart';
 import 'package:kt_course/ui/pages/home/controller/home_controller.dart';
@@ -166,17 +168,14 @@ class NavigationDefine with AuthControllerProvider {
       required List<SettingOptionsSelectSheetItem> items,
       Function(T)? onChangeCallBack,
       String? title}) {
-    _navigator.showBottomSheet(
+    _navigator.showConfirmSheet(
         Provider(
           create: (_) => SettingOptionsSheetController<T>(
               settingValue: settingValue,
               items: items,
               onChangeCallBack: onChangeCallBack),
           child: SettingOptionsSelectSheet<T>(),
-        ),
-        title: title,
-        initialChildSize: 0.5,
-        maxChildSize: 0.5);
+        ));
   }
 
   enterVideoPlayerFullScreenMode(CustomVideoPlayerController controller) {
@@ -238,6 +237,15 @@ class NavigationDefine with AuthControllerProvider {
         create: (_) => PlaylistDetailsController(pagination: pagination),
         child: const PlaylistDetails(),
       ),
+    );
+  }
+
+  toAccount() {
+    _navigator.showBottomSheet(
+      Provider(
+        create: (_) => AccountController(),
+        child: const AccountPage(),
+      )
     );
   }
 }

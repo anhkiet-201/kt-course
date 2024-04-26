@@ -7,11 +7,11 @@ import 'package:kt_course/ui/pages/premium/controller/premium_controller.dart';
 import 'package:kt_course/ui/pages/premium/premium_page.dart';
 import 'package:kt_course/ui/pages/search/controller/search_controller.dart'
     as s;
-import 'package:kt_course/ui/pages/account/account_page.dart';
-import 'package:kt_course/ui/pages/account/controller/account_controller.dart';
 import 'package:kt_course/ui/pages/discover/controller/discover_controller.dart';
 import 'package:kt_course/ui/pages/discover/discover_page.dart';
 import 'package:kt_course/ui/pages/search/search_page.dart';
+import 'package:kt_course/ui/pages/social/controller/social_controller.dart';
+import 'package:kt_course/ui/pages/social/social_page.dart';
 import 'package:kt_course/ui/widgets/common/keep_alive_page.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
@@ -31,7 +31,7 @@ abstract class _TabBarControllerBase extends BaseController with Store {
     TabBarPredefine.discover,
     TabBarPredefine.search,
     TabBarPredefine.premium,
-    TabBarPredefine.account
+    TabBarPredefine.social
   ];
 
   @action
@@ -56,23 +56,23 @@ enum TabBarPredefine {
   discover,
   search,
   premium,
-  account;
+  social;
 
   int get intValue =>
-      switch (this) { discover => 0, search => 1, premium => 2, account => 3 };
+      switch (this) { discover => 0, search => 1, premium => 2, social => 3 };
 
   String get title => switch (this) {
         discover => 'Discover',
         search => 'Search',
-        premium => 'premium',
-        _ => ''
+        premium => 'Premium',
+        social => 'Social'
       };
 
   IconData get icon => switch (this) {
-        discover => Icons.disabled_by_default,
-        search => Icons.disabled_by_default,
-        premium => Icons.disabled_by_default,
-        account => Icons.disabled_by_default
+        discover => Icons.home_rounded,
+        search => Icons.search_rounded,
+        premium => Icons.payment_rounded,
+        social => Icons.social_distance_rounded
       };
 
   Widget get page => switch (this) {
@@ -94,10 +94,10 @@ enum TabBarPredefine {
               child: const PremiumPage(),
             ),
           ),
-        account => KeepAlivePage(
+        social => KeepAlivePage(
             child: Provider(
-              create: (_) => AccountController(),
-              child: const AccountPage(),
+              create: (_) => SocialController(),
+              child: const SocialPage(),
             ),
           )
       };
