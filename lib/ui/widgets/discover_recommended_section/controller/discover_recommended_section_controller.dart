@@ -29,9 +29,13 @@ abstract class _DiscoverRecommendedSectionControllerBase extends BaseController
 
   @action
   Future<void> _initialize(SongCondition condition) async {
-    _pagination = await fireStore.getSongByCondition(condition: condition);
-    _data.addAll(_pagination?.data ?? []);
-    _isLoading = false;
+    try {
+      _pagination = await fireStore.getSongByCondition(condition: condition);
+      _data.addAll(_pagination?.data ?? []);
+      _isLoading = false;
+    } catch(_) {
+      nav.showSnackBar(message: 'Error while loading');
+    }
   }
 
   Future<void> seeDetails(int index) async {

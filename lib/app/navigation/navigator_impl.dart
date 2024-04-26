@@ -18,14 +18,21 @@ class NavigatorImpl implements nav.Navigator {
   }
 
   @override
-  Future<T?>? push<T>(Widget page,
-      {nav.PushType type = nav.PushType.nomal,
-      Duration? duration,
-      nav.NavigatorAnimationType animationType =
-          nav.NavigatorAnimationType.fade}) {
-    final pageRoute = PageRouteCustom<T>(builder: (_) {
-      return page;
-    });
+  Future<T?>? push<T>(
+    Widget page, {
+    nav.PushType type = nav.PushType.nomal,
+    Duration? duration,
+    nav.NavigatorAnimationType animationType = nav.NavigatorAnimationType.fade,
+    String? routeName,
+  }) {
+    final pageRoute = PageRouteCustom<T>(
+      builder: (_) {
+        return page;
+      },
+      settings: RouteSettings(
+        name: routeName,
+      ),
+    );
     return switch (type) {
       nav.PushType.nomal =>
         nav.Navigator.navigationKey.currentState?.push(pageRoute),

@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
+import 'package:kt_course/app/navigation/navigator_impl.dart';
 import 'package:kt_course/core/data/local/hive_storage/local_storage_provider.dart';
 import 'package:kt_course/core/logger/logger.dart';
 import 'package:kt_course/core/services/model/artist/artist.dart';
@@ -25,6 +27,7 @@ abstract class _AuthControllerBase extends BaseController
         LocalStorageProvider {
   final StreamController<User?> onUserChange = StreamController.broadcast();
   StreamSubscription? _cancelable;
+  bool _previousNullEvent = false;
 
   _AuthControllerBase() {
     /// Navigate the screen based on authentication status
@@ -41,10 +44,12 @@ abstract class _AuthControllerBase extends BaseController
         log.d('Login with: ${event.toJson()}');
       } else {
         /// Cancel listen stream if user is logout
+        if(_previousNullEvent) return;
         _cancelable?.cancel();
         nav.toOnBoading();
         log.d('Not login!');
       }
+      _previousNullEvent = event == null;
     });
   }
 

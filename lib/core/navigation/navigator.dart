@@ -58,6 +58,7 @@ abstract interface class Navigator {
     PushType type,
     NavigatorAnimationType animationType,
     Duration? duration,
+    String? routeName,
   });
 
   void pop({Object? result});

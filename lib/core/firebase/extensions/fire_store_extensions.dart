@@ -21,7 +21,7 @@ extension FirestoreExtension<T extends Object?> on DocumentReference<T> {
 }
 
 extension FirestoreExtensionList<T extends Object?> on Query<T> {
-  Future<List<T>> getList(SubscriptionPlans Function(dynamic data) param0, {
+  Future<List<T>> getList({
     int limit = 20,
   }) async {
     try {

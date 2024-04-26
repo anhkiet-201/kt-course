@@ -227,8 +227,7 @@ class FirebaseFireStoreQuery
   }
 
   Future<List<SubscriptionPlans>> getSubscriptionPlans() async {
-    return call(() =>
-        _plansCollection.getList((data) => SubscriptionPlans.fromJson(data)));
+    return call(() => _plansCollection.getList());
   }
 
   Future<void> removeSubscription({
