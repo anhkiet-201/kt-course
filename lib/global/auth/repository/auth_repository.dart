@@ -1,5 +1,5 @@
 import 'package:kt_course/core/base/repository/base_repository.dart';
-import 'package:kt_course/core/services/model/user/user.dart';
+import 'package:kt_course/core/model/user/user.dart';
 
 abstract class LoginMethodProvider {}
 

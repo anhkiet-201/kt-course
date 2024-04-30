@@ -24,4 +24,10 @@ extension on FirebaseFireStoreQuery {
             fromFirestore: (snapshot, _) => Song.fromJson(snapshot.data()!),
             toFirestore: (song, _) => song.toJson(),
           );
+
+    CollectionReference<TagsMetaData> get _tagsCollection =>
+      _fireStore.collection('TagsMetaData').withConverter<TagsMetaData>(
+            fromFirestore: (snapshot, _) => TagsMetaData.fromJson(snapshot.data()!),
+            toFirestore: (tag, _) => tag.toJson(),
+          );
 }

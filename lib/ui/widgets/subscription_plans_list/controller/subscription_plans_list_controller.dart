@@ -4,7 +4,7 @@ import 'dart:async';
 
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/core/logger/logger.dart';
-import 'package:kt_course/core/services/model/subscription_plans/subscription_plans.dart';
+import 'package:kt_course/core/model/subscription_plans/subscription_plans.dart';
 import 'package:kt_course/global/api/api_repository_provider.dart';
 import 'package:kt_course/global/payment/payment_controller_provider.dart';
 import 'package:mobx/mobx.dart';

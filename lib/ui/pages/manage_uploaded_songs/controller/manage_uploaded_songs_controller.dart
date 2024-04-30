@@ -9,7 +9,7 @@ import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/core/firebase/extensions/firebase_call.dart';
 import 'package:kt_course/core/firebase/fire_store/fire_pagination.dart';
-import 'package:kt_course/core/services/model/song/song.dart';
+import 'package:kt_course/core/model/song/song.dart';
 import 'package:kt_course/global/api/api_repository_provider.dart';
 import 'package:kt_course/ui/widgets/card/song_uploaded_card.dart';
 import 'package:kt_course/ui/widgets/pagination_view/controller/pagination_view_controller.dart';

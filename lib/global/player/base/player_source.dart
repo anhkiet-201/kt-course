@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:kt_course/core/services/model/native_song/native_song.dart';
+import 'package:kt_course/core/model/native_song/native_song.dart';
 
 @immutable
 abstract interface class PlayerSource {

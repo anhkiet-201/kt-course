@@ -15,4 +15,5 @@ class AppConfig {
   static final stripePublicKey = dotenv.get('STRIPE_PUBLIC_KEY');
   static final stripeSecretKey = dotenv.get('STRIPE_SECRET_KEY');
   static final bannerAdsCa = dotenv.get('BANNER_ADS_CA');
+  static final rewardedAdsCa = dotenv.get('REWARDED_ADS_CA');
 }

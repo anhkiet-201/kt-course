@@ -5,8 +5,9 @@ import 'dart:async';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/core/data/local/hive_storage/local_storage_provider.dart';
 import 'package:kt_course/core/logger/logger.dart';
-import 'package:kt_course/core/services/model/artist/artist.dart';
-import 'package:kt_course/core/services/model/user/user.dart';
+import 'package:kt_course/core/model/artist/artist.dart';
+import 'package:kt_course/core/model/user/user.dart';
+import 'package:kt_course/core/model/user_subscription/user_subscription.dart';
 import 'package:kt_course/global/api/api_repository_provider.dart';
 import 'package:kt_course/global/auth/auth_repository_provider.dart';
 import 'package:kt_course/global/auth/repository/auth_repository.dart';
@@ -67,6 +68,13 @@ abstract class _AuthControllerBase extends BaseController
 
   @readonly
   bool _isSyncing = false;
+
+  @computed
+  bool get isPremium {
+    var now = DateTime.now().millisecondsSinceEpoch;
+    return (_user?.subscription?.expiredDate ?? 0) >= now &&
+        _user?.subscription?.paidStatus == PaidStatus.paid;
+  }
 
   LoginMethodProvider? _loginMethodProvider;
   LoginMethodProvider? get loginMethod => _loginMethodProvider;

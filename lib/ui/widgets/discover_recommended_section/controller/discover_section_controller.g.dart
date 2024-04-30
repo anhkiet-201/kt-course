@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'discover_recommended_section_controller.dart';
+part of 'discover_section_controller.dart';
 
 // **************************************************************************
 // StoreGenerator
@@ -8,11 +8,9 @@ part of 'discover_recommended_section_controller.dart';
 
 // ignore_for_file: non_constant_identifier_names, unnecessary_brace_in_string_interps, unnecessary_lambdas, prefer_expression_function_bodies, lines_longer_than_80_chars, avoid_as, avoid_annotating_with_dynamic, no_leading_underscores_for_local_identifiers
 
-mixin _$DiscoverRecommendedSectionController
-    on _DiscoverRecommendedSectionControllerBase, Store {
-  late final _$_isLoadingAtom = Atom(
-      name: '_DiscoverRecommendedSectionControllerBase._isLoading',
-      context: context);
+mixin _$DiscoverSectionController on _DiscoverSectionControllerBase, Store {
+  late final _$_isLoadingAtom =
+      Atom(name: '_DiscoverSectionControllerBase._isLoading', context: context);
 
   bool get isLoading {
     _$_isLoadingAtom.reportRead();
@@ -29,32 +27,31 @@ mixin _$DiscoverRecommendedSectionController
     });
   }
 
-  late final _$_dataAtom = Atom(
-      name: '_DiscoverRecommendedSectionControllerBase._data',
-      context: context);
+  late final _$_dataAtom =
+      Atom(name: '_DiscoverSectionControllerBase._data', context: context);
 
-  ObservableList<NativeSong> get data {
+  ObservableList<PlayableList> get data {
     _$_dataAtom.reportRead();
     return super._data;
   }
 
   @override
-  ObservableList<NativeSong> get _data => data;
+  ObservableList<PlayableList> get _data => data;
 
   @override
-  set _data(ObservableList<NativeSong> value) {
+  set _data(ObservableList<PlayableList> value) {
     _$_dataAtom.reportWrite(value, super._data, () {
       super._data = value;
     });
   }
 
   late final _$_initializeAsyncAction = AsyncAction(
-      '_DiscoverRecommendedSectionControllerBase._initialize',
+      '_DiscoverSectionControllerBase._initialize',
       context: context);
 
   @override
-  Future<void> _initialize(SongCondition condition) {
-    return _$_initializeAsyncAction.run(() => super._initialize(condition));
+  Future<void> _initialize() {
+    return _$_initializeAsyncAction.run(() => super._initialize());
   }
 
   @override

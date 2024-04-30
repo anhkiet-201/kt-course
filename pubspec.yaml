@@ -73,12 +73,12 @@ dependencies:
   video_player: ^2.8.2
 #  rive: ^0.12.4
   logger: ^2.0.2+1
-  modal_bottom_sheet: 3.0.0-pre
+  modal_bottom_sheet: ^3.0.0
   rxdart: ^0.27.7
-  just_audio: ^0.9.36
-  audio_service: ^0.18.12
+  just_audio: ^0.9.37
+  audio_service: ^0.18.13
   just_audio_background: ^0.0.1-beta.11
-  app_links: ^4.0.1
+  app_links: ^5.0.0
   text_scroll: ^0.2.0
   cached_network_image: ^3.3.1
   file_picker: ^8.0.0+1
@@ -87,13 +87,14 @@ dependencies:
   uuid: ^4.3.3
   custom_pop_up_menu: ^1.2.4
   visibility_detector: ^0.4.0+2
-  audioplayers: ^5.2.1
+  audioplayers: ^6.0.0
   flutter_stripe: ^10.1.1
   http: ^1.1.0
   flutter_local_notifications: ^17.0.1
   firebase_messaging: ^14.7.19
   device_info_plus: ^10.1.0
   google_mobile_ads: ^5.0.0
+  sticky_headers: ^0.3.0+2
 
 dev_dependencies:
   flutter_test:

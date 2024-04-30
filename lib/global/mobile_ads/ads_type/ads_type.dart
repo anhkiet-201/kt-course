@@ -25,3 +25,5 @@ class BannerType extends AdsType<BannerAd> {
   factory BannerType.adaptive({AdSize? size}) =>
       BannerType._(size); // Adaptive banner with optional size
 }
+
+class RewardedType extends AdsType<RewardedAd> {}

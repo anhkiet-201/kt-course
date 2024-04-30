@@ -1,5 +1,4 @@
 import 'package:kt_course/common/extensions/hero_animation_extensions.dart';
-import 'package:kt_course/core/firebase/fire_store/fire_store_query.dart';
 import 'package:kt_course/core/navigation/navigator.dart' as navigator;
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -13,6 +12,8 @@ import 'package:kt_course/ui/widgets/avatar/avatar.dart';
 import 'package:kt_course/ui/widgets/bouncing_tap_wrapper/bouncing_tap_wrapper.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
 import 'package:kt_course/ui/widgets/card/listened_recently.dart';
+import 'package:kt_course/ui/widgets/common/bottom_spacing.dart';
+import 'package:kt_course/ui/widgets/discover_recommended_section/controller/discover_section_controller.dart';
 import 'package:kt_course/ui/widgets/discover_recommended_section/discover_recommended_section.dart';
 import 'package:kt_course/ui/widgets/staggered_list/staggered_list.dart';
 
@@ -39,12 +40,16 @@ class DiscoverPage extends StatelessWidget
                     child: Column(
                       children: [
                         _listenedRecentlyList,
-                        DiscoverRecommendedSection(condition: SongCondition.latest),
+                        DiscoverRecommendedSection(
+                          discoverSectionType:
+                              DiscoverSectionType.hotWithin7Days,
+                        ),
                       ],
                     ),
                   );
                 }),
-              )
+              ),
+              const BottomSpacing(),
             ]),
       ),
     );
@@ -240,26 +245,6 @@ class DiscoverPage extends StatelessWidget
           child: const Text(
             'Category',
             style: TextStyle(fontWeight: FontWeight.bold),
-          ),
-        );
-      });
-
-  /// Mark the special text by %/text%
-  Widget _label(String text) => Builder(builder: (context) {
-        final buildText = text.split('%');
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-          child: Text.rich(
-            TextSpan(
-                children: buildText
-                    .map((e) => TextSpan(
-                        text: e.replaceFirst('/', ''),
-                        style: e.startsWith('/')
-                            ? TextStyle(color: context.color.primary)
-                            : null))
-                    .toList()),
-            style: context.textTheme.titleLarge
-                ?.copyWith(fontWeight: FontWeight.bold),
           ),
         );
       });

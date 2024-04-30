@@ -1,21 +1,22 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
-import 'package:kt_course/core/firebase/fire_store/fire_store_query.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
 import 'package:kt_course/ui/widgets/card/play_list_card.dart';
-import 'package:kt_course/ui/widgets/discover_recommended_section/controller/discover_recommended_section_controller.dart';
+import 'package:kt_course/ui/widgets/discover_recommended_section/controller/discover_section_controller.dart';
 import 'package:kt_course/ui/widgets/placeholder/s_placeholder.dart';
 
 class DiscoverRecommendedSection extends StatelessWidget {
   DiscoverRecommendedSection({
     super.key,
-    required this.condition,
+    required this.discoverSectionType
   });
 
-  final SongCondition condition;
-  late final DiscoverRecommendedSectionController controller =
-      DiscoverRecommendedSectionController(condition);
+  final DiscoverSectionType discoverSectionType;
+
+  late final DiscoverSectionController controller =
+      DiscoverSectionController(discoverSectionType);
 
   @override
   Widget build(BuildContext context) {
@@ -34,11 +35,8 @@ class DiscoverRecommendedSection extends StatelessWidget {
                         width: 100,
                         borderRadius: BorderRadius.circular(5),
                       )
-                    : Text(
-                        condition.label,
-                        style: context.textTheme.titleLarge
-                            ?.copyWith(fontWeight: FontWeight.bold),
-                      );
+                    : _title(
+                        discoverSectionType.title);
               }),
             ),
             const SizedBox(
@@ -63,7 +61,8 @@ class DiscoverRecommendedSection extends StatelessWidget {
                                 onPressed: () => controller.seeDetails(i),
                                 style: SButtonStyle.wrapItem,
                                 child: PlayListCard(
-                                  controller.data[i].song,
+                                  controller.data[i],
+                                  typeIndex: discoverSectionType.index,
                                 ),
                               ),
                       )
@@ -82,4 +81,21 @@ class DiscoverRecommendedSection extends StatelessWidget {
         height: 170,
         borderRadius: BorderRadius.circular(5),
       );
+
+    /// Mark the special text by %/text%
+  Widget _title(String text) => Builder(builder: (context) {
+        final buildText = text.split('%');
+        return Text.rich(
+          TextSpan(
+              children: buildText
+                  .map((e) => TextSpan(
+                      text: e.replaceFirst('/', ''),
+                      style: e.startsWith('/')
+                          ? TextStyle(color: context.color.primary)
+                          : null))
+                  .toList()),
+          style: context.textTheme.titleLarge
+              ?.copyWith(fontWeight: FontWeight.bold),
+        );
+      });
 }

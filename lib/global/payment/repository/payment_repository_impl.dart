@@ -3,8 +3,8 @@ import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:kt_course/core/base/exception/api_error.dart';
 import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/logger/logger.dart';
-import 'package:kt_course/core/services/model/pay_intent/pay_intent.dart';
-import 'package:kt_course/core/services/model/subscription_plans/subscription_plans.dart';
+import 'package:kt_course/core/model/pay_intent/pay_intent.dart';
+import 'package:kt_course/core/model/subscription_plans/subscription_plans.dart';
 import 'package:kt_course/global/auth/auth_repository_provider.dart';
 import 'package:kt_course/global/payment/repository/payment_repository.dart';
 

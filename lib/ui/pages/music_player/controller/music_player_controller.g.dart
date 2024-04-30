@@ -12,19 +12,27 @@ mixin _$MusicPlayerController on _MusicPlayerControllerBase, Store {
   late final _$_playPositionAtom =
       Atom(name: '_MusicPlayerControllerBase._playPosition', context: context);
 
-  Duration? get playPosition {
+  int get playPosition {
     _$_playPositionAtom.reportRead();
     return super._playPosition;
   }
 
   @override
-  Duration? get _playPosition => playPosition;
+  int get _playPosition => playPosition;
 
   @override
-  set _playPosition(Duration? value) {
+  set _playPosition(int value) {
     _$_playPositionAtom.reportWrite(value, super._playPosition, () {
       super._playPosition = value;
     });
+  }
+
+  late final _$_initializeAsyncAction =
+      AsyncAction('_MusicPlayerControllerBase._initialize', context: context);
+
+  @override
+  Future<void> _initialize() {
+    return _$_initializeAsyncAction.run(() => super._initialize());
   }
 
   @override

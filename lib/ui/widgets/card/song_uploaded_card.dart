@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/common/extensions/number_extensions.dart';
-import 'package:kt_course/core/services/model/song/song.dart';
+import 'package:kt_course/core/model/song/song.dart';
 import 'package:kt_course/ui/widgets/image/s_image.dart';
 
 class SongUploadedItem extends StatelessWidget {

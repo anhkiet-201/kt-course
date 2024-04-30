@@ -1,11 +1,10 @@
 import 'package:flutter/widgets.dart' as material;
 import 'package:kt_course/core/di/injector.dart';
-import 'package:kt_course/core/firebase/fire_store/fire_pagination.dart';
+import 'package:kt_course/core/model/playable/playable_list.dart';
 import 'package:kt_course/core/navigation/navigator.dart';
 import 'package:kt_course/core/reactive/setting_value/controller/setting_value.dart';
-import 'package:kt_course/core/services/model/native_song/native_song.dart';
-import 'package:kt_course/core/services/model/song/song.dart';
-import 'package:kt_course/core/services/model/user/user.dart';
+import 'package:kt_course/core/model/song/song.dart';
+import 'package:kt_course/core/model/user/user.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/ui/pages/account/account_page.dart';
 import 'package:kt_course/ui/pages/account/controller/account_controller.dart';
@@ -183,10 +182,13 @@ class NavigationDefine with AuthControllerProvider {
   }
 
   toMusicPlayer() {
-    _navigator.push(Provider(
-      create: (_) => MusicPlayerController(),
-      child: const MusicPlayerPage(),
-    ));
+    _navigator.push(
+      Provider(
+        create: (_) => MusicPlayerController(),
+        child: const MusicPlayerPage(),
+        dispose: (_, controller) => controller.onDispose(),
+      ),
+    );
   }
 
   toProfile({User? user}) {
@@ -231,11 +233,12 @@ class NavigationDefine with AuthControllerProvider {
         title: 'Confirm to delete ${song.name}');
   }
 
-  toPlaylistDetails({required FirePaginationNativeParse<NativeSong, Song> pagination}) {
+  toPlaylistDetails({required PlayableList playableList, int? typeIndex}) {
     _navigator.push(
       Provider(
-        create: (_) => PlaylistDetailsController(pagination: pagination),
-        child: const PlaylistDetails(),
+        create: (_) => PlaylistDetailsController(playableList: playableList),
+        child: PlaylistDetails(typeIndex: typeIndex,),
+        dispose: (_, controller) => controller.onDispose(),
       ),
     );
   }
