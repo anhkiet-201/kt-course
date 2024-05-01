@@ -5,11 +5,12 @@ import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/logger/logger.dart';
 import 'package:kt_course/core/model/pay_intent/pay_intent.dart';
 import 'package:kt_course/core/model/subscription_plans/subscription_plans.dart';
+import 'package:kt_course/global/api/api_repository_provider.dart';
 import 'package:kt_course/global/auth/auth_repository_provider.dart';
 import 'package:kt_course/global/payment/repository/payment_repository.dart';
 
 class PaymentRepositoryImpl
-    with AuthRepositoryProvider, FirebaseFireStoreProvider
+    with AuthRepositoryProvider, ApiRepositoryProvider, FirebaseFireStoreProvider
     implements PaymentRepository {
   final stripe = Stripe.instance;
 
@@ -18,9 +19,8 @@ class PaymentRepositoryImpl
     final user = authRepository.user;
     if (user == null) return null;
     try {
-      final PayIntent payIntent = await fireStore.createPayIntent(
+      final PayIntent payIntent = await apiRepository.createPayIntent(
         plans: plans,
-        user: user,
       );
 
       final gpay = PaymentSheetGooglePay(
@@ -49,7 +49,7 @@ class PaymentRepositoryImpl
       return payIntent;
     } catch (error) {
       log.e(error);
-      fireStore.removeSubscription(user: user);
+      apiRepository.removeSubscription(user: user);
       if (error is StripeException) {
         throw APIError(
             messages: [error.error.localizedMessage ?? 'Error from payment!']);

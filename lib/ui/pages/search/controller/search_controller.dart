@@ -5,10 +5,10 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:kt_course/core/firebase/extensions/firebase_call.dart';
-import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/model/artist/artist.dart';
 import 'package:kt_course/core/model/native_song/native_song.dart';
 import 'package:kt_course/core/model/user/user.dart';
+import 'package:kt_course/global/api/api_repository_provider.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
 import 'package:rxdart/rxdart.dart';
@@ -17,7 +17,7 @@ part 'search_controller.g.dart';
 class SearchController = _SearchControllerBase with _$SearchController;
 
 abstract class _SearchControllerBase extends BaseController
-    with Store, FirebaseFireStoreProvider {
+    with Store, ApiRepositoryProvider {
   late final TextEditingController searchController;
   late final ScrollController scrollController;
   late final StreamController<String> _searchStream;
@@ -78,7 +78,7 @@ abstract class _SearchControllerBase extends BaseController
   }
 
   _fetchData(String keyword) async {
-    final response = await fireStore.search(keyword: keyword);
+    final response = await apiRepository.search(keyword: keyword);
     _data.clear();
     nativeSearchCursor = response.nativeSearchCursor;
     final parsedList = <SearchListItem>[];

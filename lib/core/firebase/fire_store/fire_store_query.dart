@@ -15,6 +15,7 @@ import 'package:kt_course/core/model/native_search/native_search.dart';
 import 'package:kt_course/core/model/native_song/native_song.dart';
 import 'package:kt_course/core/model/pay_intent/pay_intent.dart';
 import 'package:kt_course/core/model/device_fcm_token/device_fcm_token.dart';
+import 'package:kt_course/core/model/play_list/play_list.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
 import 'package:kt_course/core/model/song/song.dart';
 import 'package:kt_course/core/model/subscription_plans/subscription_plans.dart';
@@ -338,5 +339,70 @@ class FirebaseFireStoreQuery
       );
     }
     return playableList;
+  }
+
+  Future<void> createPlaylist(PlayList playList) async => call(
+        () => _playlistCollection.doc(playList.id).add(playList),
+      );
+
+  Future<FirePagination<PlayList>> getPlaylistByOwnerId({
+    required String ownerId,
+    int limit = 20,
+    CursorType<PlayList>? cursor,
+  }) {
+    return call(
+      () => _playlistCollection
+          .where('extraData.ownerId', isEqualTo: ownerId)
+          .getPagination(
+            limit: limit,
+            cursor: cursor,
+          ),
+    );
+  }
+
+  Future<PlayList?> getPlaylistById({
+    required String id,
+  }) =>
+      call(() => _playlistCollection.doc(id).getOne);
+
+  Future<void> addSongToPlaylist({
+    required String songId,
+    required PlayList playlist,
+  }) =>
+      call(
+        () => _playlistCollection.doc(playlist.id).add(
+              playlist.copyWith(
+                songs: playlist.songs.map((e) => e).toList()..add(songId),
+              ),
+            ),
+      );
+
+  Future<void> removeSongFromPlaylist({
+    required String songId,
+    required PlayList playlist,
+  }) =>
+      call(
+        () => _playlistCollection.doc(playlist.id).add(
+              playlist.copyWith(
+                songs: playlist.songs.map((e) => e).toList()..remove(songId),
+              ),
+            ),
+      );
+  
+
+  Stream<QuerySnapshot<PlayList>> openPlaylistSream(String uuid) =>
+      _playlistCollection.where('extraData.ownerId', isEqualTo: uuid).snapshots();
+
+  Future<bool> isExistsInPlaylist({
+    required String songId,
+    required User user,
+  }) async {
+    return call(() async => (await _playlistCollection
+            .where('extraData.ownerId', isEqualTo: user.uuid)
+            .where('songs', arrayContains: songId)
+            .orderBy('songs')
+            .getPagination(limit: 1))
+        .data
+        .isNotEmpty);
   }
 }

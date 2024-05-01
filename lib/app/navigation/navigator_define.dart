@@ -21,10 +21,14 @@ import 'package:kt_course/ui/pages/onboarding/onboarding_page.dart';
 import 'package:kt_course/ui/pages/profile/controller/profile_controller.dart';
 import 'package:kt_course/ui/pages/profile/profile_page.dart';
 import 'package:kt_course/ui/pages/settings/settings_page.dart';
+import 'package:kt_course/ui/widgets/add_to_play_list/add_to_play_list.dart';
+import 'package:kt_course/ui/widgets/add_to_play_list/controller/add_to_play_list_controller.dart';
 import 'package:kt_course/ui/widgets/artist_register/artist_register.dart';
 import 'package:kt_course/ui/widgets/artist_register/controller/artist_register_controller.dart';
 import 'package:kt_course/ui/widgets/confirm_delete_song/confirm_delete_song.dart';
 import 'package:kt_course/ui/widgets/confirm_delete_song/controller/confirm_delete_song_controller.dart';
+import 'package:kt_course/ui/widgets/create_playlist/controller/create_playlist_controller.dart';
+import 'package:kt_course/ui/widgets/create_playlist/create_playlist.dart';
 import 'package:kt_course/ui/widgets/custom_video_player/controller/custom_video_player_controller.dart';
 import 'package:kt_course/ui/widgets/custom_video_player/custom_video_player_full_screen.dart';
 import 'package:kt_course/ui/widgets/edit_profile/controller/edit_profile_controller.dart';
@@ -249,6 +253,26 @@ class NavigationDefine with AuthControllerProvider {
         create: (_) => AccountController(),
         child: const AccountPage(),
       )
+    );
+  }
+
+  toCreatePlaylist() {
+    _navigator.showBottomSheet(
+      Provider(
+        create: (_) => CreatePlaylistController(),
+        child: const CreatePlaylist(),
+      ),
+      title: 'Create new playlist'
+    );
+  }
+
+  toAddToPlayList({required String songId}) {
+    _navigator.showBottomSheet(
+      Provider(
+        create: (_) => AddToPlayListController(songId),
+        child: const AddToPlayList(),
+      ),
+      title: 'Add to playlist'
     );
   }
 }

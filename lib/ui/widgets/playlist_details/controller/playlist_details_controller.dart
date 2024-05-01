@@ -5,7 +5,6 @@ import 'dart:async';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/extensions/duration_extensions.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
-import 'package:kt_course/global/player/base/player_source.dart';
 import 'package:kt_course/global/player/player_controller_provider.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
@@ -23,22 +22,16 @@ abstract class _PlaylistDetailsControllerBase extends BaseController
     return Duration(milliseconds: total).toHms;
   }
 
-  @readonly
-  late Playlist _playlist;
-
   ReactionDisposer? _autoOpenPlayerPage;
 
-  _PlaylistDetailsControllerBase({required this.playableList})
-      : _playlist = Playlist(
-        source: playableList.song
-      ) {
-        _autoOpenPlayerPage = reaction((p0) => playerController.hasPlayer, (p0) {
-          if(p0) {
-            nav.pop();
-            nav.toMusicPlayer();
-          }
-        });
+  _PlaylistDetailsControllerBase({required this.playableList}) {
+    _autoOpenPlayerPage = reaction((p0) => playerController.hasPlayer, (p0) {
+      if (p0) {
+        nav.pop();
+        nav.toMusicPlayer();
       }
+    });
+  }
 
   play() {
     playerController.playWithSource(

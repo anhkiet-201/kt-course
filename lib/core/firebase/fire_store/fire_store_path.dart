@@ -25,9 +25,16 @@ extension on FirebaseFireStoreQuery {
             toFirestore: (song, _) => song.toJson(),
           );
 
-    CollectionReference<TagsMetaData> get _tagsCollection =>
+  CollectionReference<TagsMetaData> get _tagsCollection =>
       _fireStore.collection('TagsMetaData').withConverter<TagsMetaData>(
-            fromFirestore: (snapshot, _) => TagsMetaData.fromJson(snapshot.data()!),
+            fromFirestore: (snapshot, _) =>
+                TagsMetaData.fromJson(snapshot.data()!),
             toFirestore: (tag, _) => tag.toJson(),
+          );
+
+  CollectionReference<PlayList> get _playlistCollection =>
+      _fireStore.collection('Playlist').withConverter<PlayList>(
+            fromFirestore: (snapshot, _) => PlayList.fromJson(snapshot.data()!),
+            toFirestore: (playlist, _) => playlist.toJson(),
           );
 }

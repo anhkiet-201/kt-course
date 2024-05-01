@@ -3,6 +3,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:kt_course/ui/pages/library/controller/library_controller.dart';
+import 'package:kt_course/ui/pages/library/library_page.dart';
 import 'package:kt_course/ui/pages/premium/controller/premium_controller.dart';
 import 'package:kt_course/ui/pages/premium/premium_page.dart';
 import 'package:kt_course/ui/pages/search/controller/search_controller.dart'
@@ -25,18 +27,11 @@ abstract class _TabBarControllerBase extends BaseController with Store {
   TabBarPredefine currentTab = TabBarPredefine.discover;
 
   late final PageController pageController =
-      PageController(initialPage: currentTab.intValue);
-
-  final listTab = [
-    TabBarPredefine.discover,
-    TabBarPredefine.search,
-    TabBarPredefine.premium,
-    TabBarPredefine.social
-  ];
+      PageController(initialPage: currentTab.index);
 
   @action
   changeTab(int tabIndex) {
-    currentTab = listTab[tabIndex];
+    currentTab = TabBarPredefine.values[tabIndex];
     pageController.animateToPage(tabIndex,
         duration: const Duration(milliseconds: 300), curve: Curves.linear);
   }
@@ -56,23 +51,23 @@ enum TabBarPredefine {
   discover,
   search,
   premium,
+  library,
   social;
-
-  int get intValue =>
-      switch (this) { discover => 0, search => 1, premium => 2, social => 3 };
 
   String get title => switch (this) {
         discover => 'Discover',
         search => 'Search',
         premium => 'Premium',
-        social => 'Social'
+        social => 'Social',
+        library => 'Library'
       };
 
   IconData get icon => switch (this) {
         discover => Icons.home_rounded,
         search => Icons.search_rounded,
         premium => Icons.payment_rounded,
-        social => Icons.social_distance_rounded
+        social => Icons.social_distance_rounded,
+        library => Icons.library_music_rounded
       };
 
   Widget get page => switch (this) {
@@ -98,6 +93,12 @@ enum TabBarPredefine {
             child: Provider(
               create: (_) => SocialController(),
               child: const SocialPage(),
+            ),
+          ),
+          library => KeepAlivePage(
+            child: Provider(
+              create: (_) => LibraryController(),
+              child: const LibraryPage(),
             ),
           )
       };
