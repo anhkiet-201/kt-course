@@ -3,7 +3,7 @@
 import 'dart:async';
 
 import 'package:kt_course/app/navigation/navigator_define.dart';
-import 'package:kt_course/core/services/model/subscription_plans/subscription_plans.dart';
+import 'package:kt_course/core/model/subscription_plans/subscription_plans.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/global/payment/payment_repository_provider.dart';
 import 'package:mobx/mobx.dart';

@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/common/extensions/hero_animation_extensions.dart';
-import 'package:kt_course/core/services/model/song/song.dart';
+import 'package:kt_course/core/model/playable/playable_list.dart';
 import 'package:kt_course/ui/widgets/image/s_image.dart';
 
 class PlayListCard extends StatelessWidget {
-  const PlayListCard(this.song, {super.key});
-  final Song song;
+  const PlayListCard(this._playableList, {super.key, this.typeIndex});
+  final PlayableList _playableList;
+  final int? typeIndex;
 
   @override
   Widget build(BuildContext context) {
@@ -22,12 +24,12 @@ class PlayListCard extends StatelessWidget {
                 color: Color.lerp(context.color.background, Colors.black, 0.1),
               ),
             ),
-          ).heroTag('song_background${song.id}'),
+          ).heroTag('song_background${_playableList.id}${typeIndex ?? ''}'),
           SizedBox.square(
             dimension: 170,
             child: SImage(
-              url: song.cover,
-            ).heroTag('song_cover${song.id}'),
+              url: _playableList.cover,
+            ).heroTag('song_cover${_playableList.id}${typeIndex ?? ''}'),
           ),
           SizedBox(
             width: 170,
@@ -46,10 +48,10 @@ class PlayListCard extends StatelessWidget {
                       DecoratedBox(
                         decoration: BoxDecoration(
                           color: Colors.primaries[
-                              song.uploadTime % Colors.primaries.length],
+                              _playableList.id.hashCode % Colors.primaries.length],
                         ),
                         child: const SizedBox(
-                          height: 20,
+                          height: 25,
                           width: 5,
                         ),
                       ),
@@ -59,16 +61,25 @@ class PlayListCard extends StatelessWidget {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Text(
-                          //   'Tuyển tập nhạc',
-                          //   style: context.textTheme.titleMedium
-                          //       ?.copyWith(fontWeight: FontWeight.bold),
-                          // ),
                           Text(
-                            song.name,
+                            'Tuyển tập',
                             style: context.textTheme.titleMedium
                                 ?.copyWith(fontWeight: FontWeight.bold),
-                          ).heroTag('song_name-${song.name}')
+                          ),
+                          DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: Colors.black12,
+                              borderRadius: BorderRadius.circular(2)
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                              child: Text(
+                                _playableList.name,
+                                style: context.textTheme.titleMedium
+                                    ?.copyWith(fontWeight: FontWeight.bold),
+                              ).heroTag('song_name-${_playableList.id}${typeIndex ?? ''}'),
+                            ),
+                          )
                         ],
                       ),
                     ],
@@ -79,7 +90,8 @@ class PlayListCard extends StatelessWidget {
                   DecoratedBox(
                     decoration: BoxDecoration(
                       color: Colors
-                          .primaries[song.uploadTime % Colors.primaries.length],
+                          .primaries[
+                          _playableList.id.hashCode % Colors.primaries.length],
                     ),
                     child: const SizedBox(
                       height: 5,

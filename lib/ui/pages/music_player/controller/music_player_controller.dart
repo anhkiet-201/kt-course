@@ -2,6 +2,8 @@
 
 import 'dart:async';
 
+import 'package:kt_course/app/navigation/navigator_define.dart';
+import 'package:kt_course/core/logger/logger.dart';
 import 'package:kt_course/global/player/player_controller_provider.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
@@ -12,10 +14,9 @@ class MusicPlayerController = _MusicPlayerControllerBase
 
 abstract class _MusicPlayerControllerBase extends BaseController
     with Store, PlayerControllerProvider {
-  Stream<Duration?> get playDuration => playerController.duration;
 
   @readonly
-  Duration? _playPosition;
+  int _playPosition = 0;
 
   bool _isSeeking = false;
 
@@ -23,10 +24,22 @@ abstract class _MusicPlayerControllerBase extends BaseController
     _initialize();
   }
 
+  ReactionDisposer? _autoPopDisposer;
+  ReactionDisposer? _seekingEventDisposer;
+
+  @action
   Future<void> _initialize() async {
-    playerController.position.listen((event) {
+    playerController.playerPageIsOpen = true;
+    _autoPopDisposer = reaction((p0) => playerController.hasPlayer, (p0) {
+      if (!p0) {
+        log.i('Exit player page if no player');
+        nav.pop();
+      }
+    });
+    _seekingEventDisposer =
+        reaction((p0) => playerController.position, (position) {
       if (!_isSeeking) {
-        _playPosition = event;
+        _playPosition = position;
       }
     });
   }
@@ -36,7 +49,7 @@ abstract class _MusicPlayerControllerBase extends BaseController
   }
 
   onSeeking(double value) {
-    _playPosition = Duration(milliseconds: value.toInt());
+    _playPosition = value.toInt();
   }
 
   onEndSeek(double value) {
@@ -45,5 +58,9 @@ abstract class _MusicPlayerControllerBase extends BaseController
   }
 
   @override
-  FutureOr onDispose() {}
+  FutureOr onDispose() {
+    playerController.playerPageIsOpen = false;
+    _autoPopDisposer?.call();
+    _seekingEventDisposer?.call();
+  }
 }

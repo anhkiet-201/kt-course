@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
-import 'package:kt_course/core/services/model/artist/artist.dart';
-import 'package:kt_course/core/services/model/user/user.dart';
+import 'package:kt_course/core/model/artist/artist.dart';
+import 'package:kt_course/core/model/user/user.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/ui/widgets/image/s_image.dart';
 

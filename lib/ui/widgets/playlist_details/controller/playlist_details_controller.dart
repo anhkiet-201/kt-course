@@ -2,10 +2,9 @@
 
 import 'dart:async';
 
+import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/extensions/duration_extensions.dart';
-import 'package:kt_course/core/firebase/fire_store/fire_pagination.dart';
-import 'package:kt_course/core/services/model/native_song/native_song.dart';
-import 'package:kt_course/core/services/model/song/song.dart';
+import 'package:kt_course/core/model/playable/playable_list.dart';
 import 'package:kt_course/global/player/base/player_source.dart';
 import 'package:kt_course/global/player/player_controller_provider.dart';
 import 'package:mobx/mobx.dart';
@@ -17,31 +16,38 @@ class PlaylistDetailsController = _PlaylistDetailsControllerBase
 
 abstract class _PlaylistDetailsControllerBase extends BaseController
     with Store, PlayerControllerProvider {
-  final FirePaginationNativeParse<NativeSong, Song> _pagination;
-
-  NativeSong get firstSong => _pagination.data.first;
-
-  List<NativeSong> get data => _pagination.data;
+  final PlayableList playableList;
 
   String get totalDuration {
-    final total = data.map((e) => e.song.duration).reduce((value, element) => value + element);
+    final total = playableList.song.map((e) => e.song.duration).reduce((value, element) => value + element);
     return Duration(milliseconds: total).toHms;
   }
 
   @readonly
   late Playlist _playlist;
 
-  _PlaylistDetailsControllerBase({required FirePaginationNativeParse<NativeSong, Song> pagination})
-      : _pagination = pagination, _playlist = Playlist(
-        source: pagination.data,
-      );
+  ReactionDisposer? _autoOpenPlayerPage;
+
+  _PlaylistDetailsControllerBase({required this.playableList})
+      : _playlist = Playlist(
+        source: playableList.song
+      ) {
+        _autoOpenPlayerPage = reaction((p0) => playerController.hasPlayer, (p0) {
+          if(p0) {
+            nav.pop();
+            nav.toMusicPlayer();
+          }
+        });
+      }
 
   play() {
     playerController.playWithSource(
-      playerSource: _playlist
+      playableList: playableList,
     );
   }
 
   @override
-  FutureOr onDispose() {}
+  FutureOr onDispose() {
+    _autoOpenPlayerPage?.call();
+  }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sticky_headers/sticky_headers.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/common/color/color.dart';
@@ -17,7 +18,8 @@ class PlaylistDetails extends StatelessWidget
     with
         ControllerProvider<PlaylistDetailsController>,
         PlayerControllerProvider {
-  const PlaylistDetails({super.key});
+  const PlaylistDetails({super.key, this.typeIndex});
+  final int? typeIndex;
 
   @override
   Widget build(BuildContext context) {
@@ -34,50 +36,119 @@ class PlaylistDetails extends StatelessWidget
                 color: Color.lerp(context.color.background, Colors.black, 0.1),
               ),
             ),
-          ).heroTag('song_background${ctrl.firstSong.song.id}'),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AspectRatio(
-                aspectRatio: 1,
-                child: Stack(
-                  children: [
-                    SImage(
-                      url: ctrl.firstSong.song.cover,
-                    ).heroTag('song_cover${ctrl.firstSong.song.id}'),
-                    const Align(
-                      alignment: Alignment.topLeft,
-                      child: SafeArea(
-                        child: SizedBox.square(
-                          dimension: 50,
-                          child: SCloseButton(),
+          ).heroTag('song_background${ctrl.playableList.cover}${typeIndex ?? ''}'),
+          SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AspectRatio(
+                  aspectRatio: 1,
+                  child: Stack(
+                    children: [
+                      SImage(
+                        width: context.width,
+                        height: context.width,
+                        url: ctrl.playableList.cover,
+                      ).heroTag('song_cover${ctrl.playableList.id}${typeIndex ?? ''}'),
+                      const Align(
+                        alignment: Alignment.topLeft,
+                        child: SafeArea(
+                          child: SizedBox.square(
+                            dimension: 50,
+                            child: SCloseButton(),
+                          ),
+                        ),
+                      ).animate().fade(duration: 300.ms),
+                      Positioned(
+                        bottom: 25,
+                        left: 16,
+                        right: 16,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: Colors.primaries[
+                                    ctrl.playableList.id.hashCode %
+                                        Colors.primaries.length],
+                              ),
+                              child: const SizedBox(
+                                height: 25,
+                                width: 5,
+                              ),
+                            ),
+                            const SizedBox(
+                              width: 10,
+                            ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  'Tuyển tập',
+                                  style: context.textTheme.titleMedium
+                                      ?.copyWith(fontWeight: FontWeight.bold),
+                                ),
+                                DecoratedBox(
+                                  decoration: BoxDecoration(
+                                      color: Colors.black12,
+                                      borderRadius: BorderRadius.circular(2)),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 5, vertical: 2),
+                                    child: Text(
+                                      ctrl.playableList.name,
+                                      style: context.textTheme.titleMedium
+                                          ?.copyWith(
+                                              fontWeight: FontWeight.bold),
+                                    ),
+                                  ),
+                                )
+                              ],
+                            ),
+                          ],
                         ),
                       ),
-                    ).animate().fade(duration: 300.ms)
-                    // SizedBox(
-                    //   width: double.maxFinite,
-                    //   height: double.maxFinite,
-                    //   child: DecoratedBox(
-                    //     decoration: BoxDecoration(
-                    //       gradient: LinearGradient(
-                    //         begin: Alignment.topCenter,
-                    //         end: Alignment.bottomCenter,
-                    //         colors: [
-                    //           Colors.transparent,
-                    //           Colors.black38,
-                    //           Color.lerp(context.color.background, Colors.black,
-                    //                   0.1) ??
-                    //               context.color.background,
-                    //         ],
-                    //       ),
-                    //     ),
-                    //   ),
-                    // )
-                  ],
+                      Align(
+                        alignment: Alignment.bottomCenter,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: Colors.primaries[
+                                ctrl.playableList.id.hashCode %
+                                    Colors.primaries.length],
+                          ),
+                          child: const SizedBox(
+                            height: 5,
+                            width: double.infinity,
+                          ),
+                        ),
+                      ),
+                      // SizedBox(
+                      //   width: double.maxFinite,
+                      //   height: double.maxFinite,
+                      //   child: DecoratedBox(
+                      //     decoration: BoxDecoration(
+                      //       gradient: LinearGradient(
+                      //         begin: Alignment.topCenter,
+                      //         end: Alignment.bottomCenter,
+                      //         colors: [
+                      //           Colors.transparent,
+                      //           Colors.black38,
+                      //           Color.lerp(context.color.background, Colors.black,
+                      //                   0.1) ??
+                      //               context.color.background,
+                      //         ],
+                      //       ),
+                      //     ),
+                      //   ),
+                      // )
+                    ],
+                  ),
                 ),
-              ),
-              _body,
-            ],
+                _body,
+              ],
+            ),
           ),
         ],
       ),
@@ -86,62 +157,64 @@ class PlaylistDetails extends StatelessWidget
 
   Widget get _body => Builder(builder: (context) {
         final ctrl = controller(context);
-        return Column(
-          children: [
-            Row(
-              children: [
-                Observer(builder: (context) {
-                  return Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: SizedBox(
-                      width: 50,
-                      child: SButton(
-                        style: SButtonStyle.text,
-                        onPressed: () {
-                          if (playerController.currentPlay?.song.id ==
-                              ctrl.firstSong.song.id) {
-                            switch (playerController.playState) {
-                              case PlayState.loading:
-                                break;
-                              case PlayState.pause:
-                                playerController.play();
-                                break;
-                              case PlayState.playing:
-                                playerController.pause();
-                                break;
-                              case PlayState.finish:
-                                ctrl.play();
-                                break;
-                            }
-                          } else {
-                            ctrl.play();
+        return StickyHeader(
+          header: Row(
+            children: [
+              Observer(builder: (context) {
+                return Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: SizedBox(
+                    width: 50,
+                    child: SButton(
+                      style: SButtonStyle.text,
+                      onPressed: () {
+                        if (playerController.playableList?.id ==
+                            ctrl.playableList.id) {
+                          switch (playerController.playState) {
+                            case PlayState.loading:
+                              break;
+                            case PlayState.pause:
+                              playerController.play();
+                              break;
+                            case PlayState.playing:
+                              playerController.pause();
+                              break;
+                            case PlayState.finish:
+                              ctrl.play();
+                              break;
                           }
-                        },
-                        child: Observer(builder: (context) {
-                          final isCurrentPlay = playerController
-                                      .currentPlay?.song.id ==
-                                  ctrl.firstSong.song.id &&
-                              playerController.playState == PlayState.playing;
-                          return Icon(
-                            isCurrentPlay
-                                ? Icons.pause_circle_filled_rounded
-                                : Icons.play_circle_fill_rounded,
-                            size: 50,
-                            color: context.color.primary,
-                          );
-                        }),
-                      ),
+                        } else {
+                          ctrl.play();
+                        }
+                      },
+                      child: Observer(builder: (context) {
+                        final isCurrentPlay =
+                            playerController.playableList?.id ==
+                                    ctrl.playableList.id &&
+                                playerController.playState == PlayState.playing;
+                        return Icon(
+                          isCurrentPlay
+                              ? Icons.pause_circle_filled_rounded
+                              : Icons.play_circle_fill_rounded,
+                          size: 50,
+                          color: context.color.primary,
+                        );
+                      }),
                     ),
-                  );
-                }),
-                const SizedBox(
-                  width: 10,
-                ),
-                Text(ctrl.totalDuration)
-              ],
-            ),
-            _listSong,
-          ],
+                  ),
+                );
+              }),
+              const SizedBox(
+                width: 10,
+              ),
+              Text(ctrl.totalDuration)
+            ],
+          ),
+          content: Column(
+            children: [
+              _listSong,
+            ],
+          ),
         );
       }).animate().fade(duration: 300.ms);
 
@@ -151,7 +224,7 @@ class PlaylistDetails extends StatelessWidget
           padding: const EdgeInsets.all(8.0),
           child: Column(
             children: [
-              for (int i = 0; i < ctrl.data.length; i++)
+              for (int i = 0; i < ctrl.playableList.song.length; i++)
                 Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: SizedBox(
@@ -161,7 +234,8 @@ class PlaylistDetails extends StatelessWidget
                         AspectRatio(
                           aspectRatio: 1,
                           child: SImage(
-                            url: ctrl.data[i].song.cover,
+                            url: ctrl.playableList.song[i].song.cover,
+                            borderRadius: BorderRadius.circular(2),
                           ),
                         ),
                         const SizedBox(
@@ -171,13 +245,27 @@ class PlaylistDetails extends StatelessWidget
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
-                            Text(ctrl.data[i].song.name),
-                            Text(ctrl.data[i].artist.name),
-                            Text(Duration(
-                                    milliseconds: ctrl.data[i].song.duration)
-                                .toHms),
+                            Text(
+                              ctrl.playableList.song[i].song.name,
+                              style: context.textTheme.titleSmall,
+                            ),
+                            Text(
+                              ctrl.playableList.song[i].artist.name,
+                              style: context.textTheme.labelMedium?.copyWith(
+                                color: context.color.onBackground.withOpacity(0.5)
+                              ),
+                            ),
+                            Text(
+                              Duration(
+                                      milliseconds: ctrl
+                                          .playableList.song[i].song.duration)
+                                  .toHms,
+                                  style: context.textTheme.labelMedium?.copyWith(
+                                  color: context.color.onBackground
+                                      .withOpacity(0.5)),
+                            ),
                           ],
-                        )
+                        ),
                       ],
                     ),
                   ),

@@ -3,7 +3,7 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/common/extensions/number_extensions.dart';
-import 'package:kt_course/core/services/model/subscription_plans/subscription_plans.dart';
+import 'package:kt_course/core/model/subscription_plans/subscription_plans.dart';
 import 'package:kt_course/ui/widgets/bouncing_tap_wrapper/bouncing_tap_wrapper.dart';
 import 'package:kt_course/ui/widgets/placeholder/s_placeholder.dart';
 import 'package:kt_course/ui/widgets/subscription_plans_list/controller/subscription_plans_list_controller.dart';

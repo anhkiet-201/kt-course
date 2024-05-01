@@ -10,7 +10,7 @@ import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/core/firebase/fire_storage/fire_storage_query.dart';
 import 'package:kt_course/core/firebase/fire_storage/upload_item.dart';
 import 'package:kt_course/core/firebase/firebase_provider.dart';
-import 'package:kt_course/core/services/model/song/song.dart';
+import 'package:kt_course/core/model/song/song.dart';
 import 'package:kt_course/global/api/api_repository_provider.dart';
 import 'package:kt_course/ui/widgets/tags_input/controller/tags_input_controller.dart';
 import 'package:kt_course/ui/widgets/upload/controller/upload_controller.dart';

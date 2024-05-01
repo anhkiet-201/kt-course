@@ -6,8 +6,7 @@ import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/common/extensions/number_extensions.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
-import 'package:kt_course/core/services/model/subscription_plans/subscription_plans.dart';
-import 'package:kt_course/core/services/model/user_subscription/user_subscription.dart';
+import 'package:kt_course/core/model/subscription_plans/subscription_plans.dart';
 import 'package:kt_course/gen/assets.gen.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/ui/pages/premium/controller/premium_controller.dart';
@@ -26,8 +25,7 @@ class PremiumPage extends StatelessWidget
           alignment: Alignment.topCenter,
           children: [
             _background,
-            if (authController.user?.subscription?.paidStatus !=
-                PaidStatus.paid)
+            if (authController.isPremium)
               SubscriptionPlansList()
             else
               _premiumCard

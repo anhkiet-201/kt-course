@@ -6,7 +6,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/logger/logger.dart';
-import 'package:kt_course/core/services/model/device_fcm_token/device_fcm_token.dart';
+import 'package:kt_course/core/model/device_fcm_token/device_fcm_token.dart';
 
 /// This class handles Firebase Cloud Messaging (FCM) functionalities
 /// for the application. It interacts with Firebase Messaging and Firestore

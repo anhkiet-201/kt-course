@@ -7,9 +7,9 @@ import 'package:just_audio/just_audio.dart';
 import 'package:audio_session/audio_session.dart'
     show AudioSession, AudioSessionConfiguration;
 import 'package:just_audio_background/just_audio_background.dart';
-import 'package:kt_course/core/services/model/native_song/native_song.dart';
+import 'package:kt_course/core/model/native_song/native_song.dart';
+import 'package:kt_course/core/model/playable/playable_list.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
-import 'package:kt_course/global/player/base/player_source.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
 part 'player_controller.g.dart';
@@ -20,25 +20,34 @@ abstract class _PlayerControllerBase extends BaseController
     with Store, AuthControllerProvider {
   final AudioPlayer _player;
 
-  Stream<Duration> get position => _player.positionStream;
+  @readonly
+  int _position = 0;
 
   @observable
   bool _playing = false;
 
+  @observable
+  bool playerPageIsOpen = false;
+
+  @computed
   NativeSong? get currentPlay {
     if (!hasPlayer) return null;
     final data =
-        _player.audioSource?.sequence[_player.currentIndex!].tag as MediaItem;
+        _player.audioSource?.sequence[_currentIndexAudio!].tag as MediaItem;
     return NativeSong.fromJson(data.extras ?? {});
   }
 
-  Stream<Duration?> get duration => _player.durationStream;
+  @readonly
+  int _duration = 0;
 
-  Stream<int?> get currentIndexAudio => _player.currentIndexStream;
+  @readonly
+  int? _currentIndexAudio;
 
-  Stream<LoopMode> get loopMode => _player.loopModeStream;
+  @readonly
+  late LoopMode _loopMode = _player.loopMode;
 
-  Stream<bool> get shuffle => _player.shuffleModeEnabledStream;
+  @readonly
+  late bool _isShuffle = _player.shuffleModeEnabled;
 
   List<AudioSource> get audioSources {
     final data = _player.audioSource;
@@ -49,11 +58,11 @@ abstract class _PlayerControllerBase extends BaseController
   @observable
   ProcessingState _playingState = ProcessingState.idle;
 
-  @readonly
-  late bool _hasNext = _player.hasNext;
+  @computed
+  bool get hasNext => (_currentIndexAudio ?? 0) < (_playableList?.song.length ?? 0) - 1;
 
-  @readonly
-  late bool _hasPrevious = _player.hasPrevious;
+  @computed
+  bool get hasPrevious => (_currentIndexAudio ?? 0) != 0 && (_playableList?.song.length ?? 0) > 1;
 
   @readonly
   int? _sessionId;
@@ -62,7 +71,7 @@ abstract class _PlayerControllerBase extends BaseController
   bool get hasPlayer => _sessionId != null && audioSources.isNotEmpty;
 
   @readonly
-  int? _playlistId;
+  PlayableList? _playableList;
 
   @computed
   PlayState get playState => switch (_playingState) {
@@ -95,9 +104,22 @@ abstract class _PlayerControllerBase extends BaseController
     _player.androidAudioSessionIdStream.listen((event) {
       _sessionId = event;
     });
-    currentIndexAudio.listen((event) {
-      _hasNext = _player.hasNext;
-      _hasPrevious = _player.hasPrevious;
+    _player.currentIndexStream.listen((event) {
+      _currentIndexAudio = event;
+    });
+    _player.positionStream.listen((event) {
+      _position = event.inMilliseconds;
+    });
+    _player.durationStream.listen((event) {
+      if (event != null) {
+        _duration = event.inMilliseconds;
+      }
+    });
+    _player.loopModeStream.listen((event) {
+      _loopMode = event;
+    });
+    _player.shuffleModeEnabledStream.listen((event) {
+      _isShuffle = event;
     });
   }
 
@@ -106,14 +128,16 @@ abstract class _PlayerControllerBase extends BaseController
   }
 
   Future<void> addSource(
-      {bool clear = true, required PlayerSource playerSource}) async {
+      {bool clear = true, required PlayableList playableList}) async {
     if (clear) {
       await _player.stop();
       await sources.clear();
-      _playlistId = playerSource.id;
+      _playableList = playableList;
       await replay();
     }
-    await sources.addAll(playerSource.source
+    // _hasNext = (_player.currentIndex ?? 0) < (playableList.song.length);
+    // _hasPrevious = (_player.currentIndex ?? 0) != 0 && (playableList.song.length) > 1;
+    await sources.addAll(playableList.song
         .map(
           (element) => AudioSource.uri(
             Uri.parse('${element.song.url}&token=${element.song.token}'),
@@ -146,7 +170,7 @@ abstract class _PlayerControllerBase extends BaseController
   }
 
   seekTo({required Duration duration}) {
-    _player.seek(duration);
+    _player.seek(duration, index: _currentIndexAudio);
   }
 
   next() {
@@ -157,13 +181,17 @@ abstract class _PlayerControllerBase extends BaseController
     _player.seekToPrevious();
   }
 
-  playWithSource({required PlayerSource playerSource}) async {
-    await addSource(playerSource: playerSource);
+  playWithSource({required PlayableList playableList}) async {
+    await addSource(playableList: playableList);
     await play();
   }
 
   setShuffle(bool shuffle) {
     _player.setShuffleModeEnabled(shuffle);
+  }
+
+  setLoopMode(LoopMode mode) {
+    _player.setLoopMode(mode);
   }
 
   @override

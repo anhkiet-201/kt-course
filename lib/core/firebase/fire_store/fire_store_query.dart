@@ -10,16 +10,19 @@ import 'package:kt_course/core/firebase/extensions/firebase_call.dart';
 import 'package:kt_course/core/firebase/fire_store/fire_pagination.dart';
 import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/logger/logger.dart';
-import 'package:kt_course/core/services/model/artist/artist.dart';
-import 'package:kt_course/core/services/model/native_search/native_search.dart';
-import 'package:kt_course/core/services/model/native_song/native_song.dart';
-import 'package:kt_course/core/services/model/pay_intent/pay_intent.dart';
-import 'package:kt_course/core/services/model/device_fcm_token/device_fcm_token.dart';
-import 'package:kt_course/core/services/model/song/song.dart';
-import 'package:kt_course/core/services/model/subscription_plans/subscription_plans.dart';
-import 'package:kt_course/core/services/model/user/user.dart';
+import 'package:kt_course/core/model/artist/artist.dart';
+import 'package:kt_course/core/model/native_search/native_search.dart';
+import 'package:kt_course/core/model/native_song/native_song.dart';
+import 'package:kt_course/core/model/pay_intent/pay_intent.dart';
+import 'package:kt_course/core/model/device_fcm_token/device_fcm_token.dart';
+import 'package:kt_course/core/model/playable/playable_list.dart';
+import 'package:kt_course/core/model/song/song.dart';
+import 'package:kt_course/core/model/subscription_plans/subscription_plans.dart';
+import 'package:kt_course/core/model/tags_meta_data/tags_meta_data.dart';
+import 'package:kt_course/core/model/user/user.dart';
 
 part 'fire_store_path.dart';
+part 'song_and_query.dart';
 
 class FirebaseFireStoreQuery
     with FirebaseFireStorageProvider, FirebaseAuthProvider {
@@ -99,33 +102,33 @@ class FirebaseFireStoreQuery
     );
   }
 
-  Future<FirePaginationNativeParse<NativeSong, Song>> getSongByCondition({
-    required SongCondition condition,
-    CursorType<Song>? cursor,
-  }) async {
-    const limit = 20;
-    final query = switch (condition) {
-      SongCondition.latest =>
-        _songCollection.orderBy('uploadTime', descending: true),
-      SongCondition.mostLike =>
-        _songCollection.orderBy('uploadTime', descending: true),
-      SongCondition.mostViews =>
-        _songCollection.orderBy('listenCount', descending: true),
-    };
-    final songData = await query.getPagination(
-      cursor: cursor,
-      limit: limit,
-    );
-    final nativeSongs = <NativeSong>[];
-    for (var element in songData.data) {
-      final nvSong = await _getNativeSong(song: element);
-      if (nvSong != null) {
-        nativeSongs.add(nvSong);
-      }
-    }
-    return FirePaginationNativeParse(
-        cursor: songData.cursor, data: nativeSongs);
-  }
+  // Future<FirePaginationNativeParse<NativeSong, Song>> getSongByCondition({
+  //   required SongCondition condition,
+  //   CursorType<Song>? cursor,
+  // }) async {
+  //   const limit = 20;
+  //   final query = switch (condition) {
+  //     SongCondition.latest =>
+  //       _songCollection.orderBy('uploadTime', descending: true),
+  //     SongCondition.mostLike =>
+  //       _songCollection.orderBy('uploadTime', descending: true),
+  //     SongCondition.mostViews =>
+  //       _songCollection.orderBy('listenCount', descending: true),
+  //   };
+  //   final songData = await query.getPagination(
+  //     cursor: cursor,
+  //     limit: limit,
+  //   );
+  //   final nativeSongs = <NativeSong>[];
+  //   for (var element in songData.data) {
+  //     final nvSong = await _getNativeSong(song: element);
+  //     if (nvSong != null) {
+  //       nativeSongs.add(nvSong);
+  //     }
+  //   }
+  //   return FirePaginationNativeParse(
+  //       cursor: songData.cursor, data: nativeSongs);
+  // }
 
   Future<FirePaginationNativeParse<NativeSong, Song>> searchSong({
     required String keyword,
@@ -283,16 +286,57 @@ class FirebaseFireStoreQuery
           .doc(paymentId)
           .snapshots()
           .asBroadcastStream();
-}
 
-enum SongCondition {
-  latest,
-  mostViews,
-  mostLike;
+  Future<FirePaginationNativeParse<NativeSong, Song>> getListSongByTags({
+    required TagsMetaData tag,
+    CursorType<Song>? cursor,
+    int limit = 20,
+  }) async {
+    final songData = await _songUpdatedByTagsSince(tag).getPagination(
+      cursor: cursor,
+      limit: limit,
+    );
+    final nativeSongs = <NativeSong>[];
+    for (var element in songData.data) {
+      final nvSong = await _getNativeSong(song: element);
+      if (nvSong != null) {
+        nativeSongs.add(nvSong);
+      }
+    }
+    return FirePaginationNativeParse(
+        cursor: songData.cursor, data: nativeSongs);
+  }
 
-  String get label => switch (this) {
-        latest => 'Latest',
-        mostViews => 'Most Views',
-        mostLike => 'Most Like'
-      };
+  Future<FirePagination<TagsMetaData>> getListHotTags({
+    CursorType<TagsMetaData>? curssor,
+    int limit = 20,
+    required int day,
+  }) {
+    return call(
+      () => _tagsUpdatedSince(day: day).getPagination(
+        limit: limit,
+        cursor: curssor,
+      ),
+    );
+  }
+
+  Future<List<PlayableList>> getHotTagsSong({int day = 7}) async {
+    final listTags = (await getListHotTags(day: day)).data;
+    final playableList = <PlayableList>[];
+    for (var tag in listTags) {
+      final data = (await getListSongByTags(tag: tag)).data;
+      playableList.add(
+        PlayableList(
+          id: tag.name,
+          name: '#${tag.name}',
+          song: data,
+          cover: data
+              .firstWhere((element) => element.song.cover != null)
+              .song
+              .cover,
+        ),
+      );
+    }
+    return playableList;
+  }
 }

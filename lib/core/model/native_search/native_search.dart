@@ -1,9 +1,9 @@
 import 'package:kt_course/core/firebase/extensions/firebase_call.dart';
 import 'package:kt_course/core/firebase/fire_store/fire_pagination.dart';
-import 'package:kt_course/core/services/model/artist/artist.dart';
-import 'package:kt_course/core/services/model/native_song/native_song.dart';
-import 'package:kt_course/core/services/model/song/song.dart';
-import 'package:kt_course/core/services/model/user/user.dart';
+import 'package:kt_course/core/model/artist/artist.dart';
+import 'package:kt_course/core/model/native_song/native_song.dart';
+import 'package:kt_course/core/model/song/song.dart';
+import 'package:kt_course/core/model/user/user.dart';
 
 class NativeSearch {
   final FirePaginationNativeParse<NativeSong, Song>? _paginationSong;

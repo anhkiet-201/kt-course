@@ -23,6 +23,13 @@ mixin _$AuthController on _AuthControllerBase, Store {
       (_$isArtistComputed ??= Computed<bool>(() => super.isArtist,
               name: '_AuthControllerBase.isArtist'))
           .value;
+  Computed<bool>? _$isPremiumComputed;
+
+  @override
+  bool get isPremium =>
+      (_$isPremiumComputed ??= Computed<bool>(() => super.isPremium,
+              name: '_AuthControllerBase.isPremium'))
+          .value;
 
   late final _$_userAtom =
       Atom(name: '_AuthControllerBase._user', context: context);
@@ -170,7 +177,8 @@ mixin _$AuthController on _AuthControllerBase, Store {
   String toString() {
     return '''
 isLogined: ${isLogined},
-isArtist: ${isArtist}
+isArtist: ${isArtist},
+isPremium: ${isPremium}
     ''';
   }
 }

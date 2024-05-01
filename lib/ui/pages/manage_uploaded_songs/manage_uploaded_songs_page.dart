@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
-import 'package:kt_course/core/services/model/song/song.dart';
+import 'package:kt_course/core/model/song/song.dart';
 import 'package:kt_course/ui/pages/manage_uploaded_songs/controller/manage_uploaded_songs_controller.dart';
 import 'package:kt_course/ui/widgets/app_bar/app_bar.dart';
 import 'package:kt_course/ui/widgets/card/song_uploaded_card.dart';
