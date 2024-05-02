@@ -102,4 +102,7 @@ abstract interface class ApiRepository extends BaseRepository {
       {required PlayList playlist});
 
   Future<List<PlayableList>> getAddedPlaylistMostSongs();
+
+  Future<PlayableList> createPlayablelistWithSingleSong(
+      {required Song song});
 }

@@ -5,6 +5,7 @@ import 'package:kt_course/core/base/controller/controller_provider.dart';
 import 'package:kt_course/ui/pages/search/controller/search_controller.dart'
     as s;
 import 'package:kt_course/ui/widgets/image/s_image.dart';
+import 'package:kt_course/ui/widgets/search_song_list_item/song_list_item.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 class SearchPage extends StatelessWidget
@@ -42,7 +43,11 @@ class SearchPage extends StatelessWidget
           padding: const EdgeInsets.only(top: 100, bottom: 75),
           child: ctrl.shouldShowResult
               ? _searchResult
-              : Column(
+              : _recommendedContent,
+        );
+      });
+
+  Widget get _recommendedContent => Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _label('Top key word'),
@@ -50,9 +55,7 @@ class SearchPage extends StatelessWidget
                     _label('Browse Categories'),
                     _categories
                   ],
-                ),
-        );
-      });
+                );
 
   Widget get _searchResult => Observer(builder: (context) {
         final ctrl = controller(context);
@@ -66,47 +69,7 @@ class SearchPage extends StatelessWidget
 
   Widget _buildSearchItem(s.SearchListItem item) {
     return switch (item) {
-      s.SearchSongListItem songItem => Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: SizedBox(
-            height: 50,
-            child: Row(
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: AspectRatio(
-                    aspectRatio: 1,
-                    child: SImage(url: songItem.item.song.cover),
-                  ),
-                ),
-                Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        songItem.name,
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Text(
-                        'Bài hát - ${songItem.item.artist.name}',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.white.withOpacity(0.5),
-                        ),
-                      ),
-                    ],
-                  ),
-                )
-              ],
-            ),
-          ),
-        ),
+      s.SearchSongListItem songItem => _buildSongItem(songItem),
       s.SearchArtistListItem artistItem =>
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -193,6 +156,10 @@ class SearchPage extends StatelessWidget
         ),
       _ => const SizedBox.shrink()
     };
+  }
+
+  Widget _buildSongItem(s.SearchSongListItem songListItem) {
+    return SongListItem(nativeSong: songListItem.item,);
   }
 
   Widget _label(String text) {

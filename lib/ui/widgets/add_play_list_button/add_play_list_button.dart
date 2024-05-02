@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/color/color.dart';
@@ -18,7 +17,7 @@ class AddToPlayListButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Provider(
-      create: (_) => AddPlayListButtonController(),
+      create: (_) => AddPlayListButtonController(songId),
       child: _AddToPlayListButton(size: size, songId),
     );
   }

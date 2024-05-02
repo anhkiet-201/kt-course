@@ -40,6 +40,16 @@ class $AssetsImagesGen {
   List<AssetGenImage> get values => [background, splashLogo];
 }
 
+class $AssetsLottiesGen {
+  const $AssetsLottiesGen();
+
+  /// File path: assets/lotties/music-wave.json
+  String get musicWave => 'assets/lotties/music-wave.json';
+
+  /// List of all assets
+  List<String> get values => [musicWave];
+}
+
 class $AssetsRiveGen {
   const $AssetsRiveGen();
 
@@ -68,6 +78,7 @@ class Assets {
 
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
+  static const $AssetsLottiesGen lotties = $AssetsLottiesGen();
   static const $AssetsRiveGen rive = $AssetsRiveGen();
   static const $AssetsTranslationsGen translations = $AssetsTranslationsGen();
 }

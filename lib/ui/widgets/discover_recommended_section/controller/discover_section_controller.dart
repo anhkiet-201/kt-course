@@ -2,6 +2,7 @@
 
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/core/logger/logger.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
@@ -30,12 +31,14 @@ abstract class _DiscoverSectionControllerBase extends BaseController
 
   @action
   Future<void> _initialize() async {
+    final data = await _discoverSectionType.executable();
+    _data.addAll(data);
+    _isLoading = false;
     try {
-      final data = await _discoverSectionType.executable();
-      _data.addAll(data);
-      _isLoading = false;
+      
     } catch(error) {
       log.e(error);
+
       nav.showSnackBar(message: 'Error while loading');
     }
   }

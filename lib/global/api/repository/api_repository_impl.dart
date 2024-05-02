@@ -241,4 +241,8 @@ class ApiRepositoryImpl
   @override
   Future<void> removelaylist(PlayList playList) =>
       fireStore.removelaylist(playList);
+      
+  @override
+  Future<PlayableList> createPlayablelistWithSingleSong({required Song song}) =>
+      fireStore.createPlayablelistWithSingleSong(song: song);
 }

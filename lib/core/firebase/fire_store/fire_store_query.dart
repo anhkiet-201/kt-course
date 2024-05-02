@@ -332,7 +332,7 @@ class FirebaseFireStoreQuery
       }
       playableList.add(
         PlayableList(
-          id: tag.name,
+          id: '${tag.name}_hot_tags',
           name: '#${tag.name}',
           song: data,
           cover: data
@@ -370,7 +370,7 @@ class FirebaseFireStoreQuery
         playableLists.add(
           PlayableList(
             song: nativesongs,
-            id: metaData.songId,
+            id: '${metaData.songId}_added_most',
             cover: nativesongs
                 .firstWhere((element) => element.song.cover != null)
                 .song
@@ -496,7 +496,7 @@ class FirebaseFireStoreQuery
     }
     return PlayableList(
         song: nativeSongs,
-        id: song.id,
+        id: '${song.id}_single_song',
         name: '${song.name} and more...',
         cover: song.cover);
   }

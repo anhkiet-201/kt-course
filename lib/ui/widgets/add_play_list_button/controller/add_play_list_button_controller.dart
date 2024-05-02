@@ -12,12 +12,16 @@ class AddPlayListButtonController = _AddPlayListButtonControllerBase
 
 abstract class _AddPlayListButtonControllerBase extends BaseController
     with Store, ApiControllerProvider, PlayerControllerProvider {
+  final String? _songId;
+
+  _AddPlayListButtonControllerBase(this._songId);
+
   @readonly
   bool _isLoading = false;
 
   @computed
   bool get isExistsInPlaylist {
-    final songId = playerController.currentPlay?.song.id;
+    final songId = _songId ?? playerController.currentPlay?.song.id;
     if (songId == null) {
       return false;
     }
