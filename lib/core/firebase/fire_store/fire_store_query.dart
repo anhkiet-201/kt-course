@@ -327,6 +327,9 @@ class FirebaseFireStoreQuery
     final playableList = <PlayableList>[];
     for (var tag in listTags) {
       final data = (await getListSongByTags(tag: tag)).data;
+      if (data.isEmpty) {
+        continue;
+      }
       playableList.add(
         PlayableList(
           id: tag.name,
@@ -477,5 +480,24 @@ class FirebaseFireStoreQuery
             .cover,
       );
     });
+  }
+
+  Future<PlayableList> createPlayablelistWithSingleSong(
+      {required Song song}) async {
+    final data = await _getRecommendedSongs(song: song);
+    print('Debug 112 ${data.data.map((e) => e.name)}');
+    final songs = <Song>[song, ...data.data];
+    final nativeSongs = <NativeSong>[];
+    for (var song in songs) {
+      final ntSong = await _getNativeSong(song: song);
+      if (ntSong != null) {
+        nativeSongs.add(ntSong);
+      }
+    }
+    return PlayableList(
+        song: nativeSongs,
+        id: song.id,
+        name: '${song.name} and more...',
+        cover: song.cover);
   }
 }

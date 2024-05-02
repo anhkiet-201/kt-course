@@ -49,8 +49,8 @@ extension on FirebaseFireStoreQuery {
     CursorType<Song>? cursor,
   }) async {
     return call(() => _songCollection
-        .where('id', isEqualTo: song.id)
-        .where('tags', whereIn: song.tags)
+        .where('id', isNotEqualTo: song.id)
+        .where('tags', arrayContainsAny: (song.tags?.isEmpty ?? true) ? null : song.tags)
         .orderBy('id')
         .orderBy('tags')
         .orderBy('listenCount', descending: true)
