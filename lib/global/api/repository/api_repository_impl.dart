@@ -221,7 +221,7 @@ class ApiRepositoryImpl
     return fireStore.isExistsInPlaylist(
         songId: songId, user: authRepository.user!);
   }
-  
+
   @override
   Stream<QuerySnapshot<PlayList>> openPlaylistSream() {
     if (authRepository.user == null) {
@@ -229,4 +229,16 @@ class ApiRepositoryImpl
     }
     return fireStore.openPlaylistSream(authRepository.user!.uuid);
   }
+
+  @override
+  Future<PlayableList> getPlayableFromPlaylist({required PlayList playlist}) =>
+      fireStore.getPlayableFromPlaylist(playlist: playlist);
+
+  @override
+  Future<List<PlayableList>> getAddedPlaylistMostSongs() =>
+      fireStore.getAddedPlaylistMostSongs();
+
+  @override
+  Future<void> removelaylist(PlayList playList) =>
+      fireStore.removelaylist(playList);
 }

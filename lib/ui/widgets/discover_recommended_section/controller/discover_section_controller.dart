@@ -3,6 +3,7 @@
 import 'dart:async';
 
 import 'package:kt_course/app/navigation/navigator_define.dart';
+import 'package:kt_course/core/logger/logger.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
 import 'package:kt_course/global/api/api_repository_provider.dart';
 import 'package:mobx/mobx.dart';
@@ -33,7 +34,8 @@ abstract class _DiscoverSectionControllerBase extends BaseController
       final data = await _discoverSectionType.executable();
       _data.addAll(data);
       _isLoading = false;
-    } catch(_) {
+    } catch(error) {
+      log.e(error);
       nav.showSnackBar(message: 'Error while loading');
     }
   }
@@ -50,13 +52,16 @@ abstract class _DiscoverSectionControllerBase extends BaseController
 }
 
 enum DiscoverSectionType with ApiRepositoryProvider {
-  hotWithin7Days;
+  hotWithin7Days,
+  addedPlaylistmost;
 
   String get title => switch(this) {
     hotWithin7Days => 'Playlists based on %/hot tags% within a %/Week%.',
+    addedPlaylistmost => 'Most added to %/playlist% within a %/Week%.'
   };
 
   DiscoverSectionExecutable get executable => switch(this) {
-    hotWithin7Days => apiRepository.getHotTagsSong
+    hotWithin7Days => apiRepository.getHotTagsSong,
+    addedPlaylistmost => apiRepository.getAddedPlaylistMostSongs,
   };
 }

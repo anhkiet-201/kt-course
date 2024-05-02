@@ -11,13 +11,14 @@ Future<T> call<T>(Future<T> Function() function) async =>
 typedef CursorType<T> = QueryDocumentSnapshot<T>;
 Future<FirePagination<T>> paginationCall<T extends Object?>({
   required Query<T> ref,
-  int limit = 20,
+  int? limit = 20,
   CursorType<T>? cursor,
 }) async {
   CursorType<T>? newCursor = cursor;
-  final query = cursor != null ? ref.startAfterDocument(cursor) : ref;
-  final snapshot = await query.limit(limit).get();
-  if (snapshot.size < limit) {
+  final queryBuilder = cursor != null ? ref.startAfterDocument(cursor) : ref;
+  final query = limit != null ? queryBuilder.limit(limit) : queryBuilder;
+  final snapshot = await query.get();
+  if (limit == null || snapshot.size < limit) {
     newCursor = null;
   } else {
     newCursor = snapshot.docs[snapshot.size - 1];

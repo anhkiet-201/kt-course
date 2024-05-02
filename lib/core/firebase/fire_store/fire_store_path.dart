@@ -31,6 +31,13 @@ extension on FirebaseFireStoreQuery {
                 TagsMetaData.fromJson(snapshot.data()!),
             toFirestore: (tag, _) => tag.toJson(),
           );
+  
+  CollectionReference<SongMetaData> get _songsMetaDataCollection =>
+      _fireStore.collection('SongsMetaData').withConverter<SongMetaData>(
+            fromFirestore: (snapshot, _) =>
+                SongMetaData.fromJson(snapshot.data()!),
+            toFirestore: (songMetaData, _) => songMetaData.toJson(),
+          );
 
   CollectionReference<PlayList> get _playlistCollection =>
       _fireStore.collection('Playlist').withConverter<PlayList>(

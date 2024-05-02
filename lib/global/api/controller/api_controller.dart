@@ -28,6 +28,7 @@ abstract class _ApiControllerBase extends BaseController with Store, ApiReposito
         });
       } else {
         _subscription?.cancel();
+        _playList.clear();
       }
     });
   }

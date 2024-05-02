@@ -11,6 +11,7 @@ import 'package:kt_course/core/model/user_subscription/user_subscription.dart';
 import 'package:kt_course/global/api/api_repository_provider.dart';
 import 'package:kt_course/global/auth/auth_repository_provider.dart';
 import 'package:kt_course/global/auth/repository/auth_repository.dart';
+import 'package:kt_course/global/player/player_controller_provider.dart';
 import 'package:kt_course/global/tabbar/tab_bar_controller_provider.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
@@ -25,7 +26,8 @@ abstract class _AuthControllerBase extends BaseController
         AuthRepositoryProvider,
         TabBarControllerProvider,
         ApiRepositoryProvider,
-        LocalStorageProvider {
+        LocalStorageProvider,
+        PlayerControllerProvider {
   final StreamController<User?> onUserChange = StreamController.broadcast();
   StreamSubscription? _cancelable;
   bool _previousNullEvent = false;
@@ -169,6 +171,7 @@ abstract class _AuthControllerBase extends BaseController
       log.d('Start logout');
       await authRepository.signOut();
       tabbarController.reset();
+      playerController.reset();
     } catch (e) {
       log.e(e);
       nav.showSnackBar(error: e);

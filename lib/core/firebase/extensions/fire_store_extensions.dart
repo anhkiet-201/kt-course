@@ -33,7 +33,7 @@ extension FirestoreExtensionList<T extends Object?> on Query<T> {
   }
 
   Future<FirePagination<T>> getPagination(
-      {int limit = 20, CursorType<T>? cursor}) async {
+      {int? limit = 20, CursorType<T>? cursor}) async {
     try {
       final snapshot = await paginationCall<T>(
         ref: this,

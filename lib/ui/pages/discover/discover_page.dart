@@ -44,12 +44,16 @@ class DiscoverPage extends StatelessWidget
                           discoverSectionType:
                               DiscoverSectionType.hotWithin7Days,
                         ),
+                        DiscoverRecommendedSection(
+                          discoverSectionType:
+                              DiscoverSectionType.addedPlaylistmost,
+                        ),
+                        const BottomSpacing(),
                       ],
                     ),
                   );
                 }),
               ),
-              const BottomSpacing(),
             ]),
       ),
     );
@@ -65,9 +69,9 @@ class DiscoverPage extends StatelessWidget
               child: Row(
                 children: [
                   SButton(
-                    style: SButtonStyle.wrapItem, 
-                    expand: false, 
-                    onPressed: controller(context).showAccountSheet, 
+                    style: SButtonStyle.wrapItem,
+                    expand: false,
+                    onPressed: controller(context).showAccountSheet,
                     child: const Avatar().heroTag('avatar'),
                   ),
                   const SizedBox(

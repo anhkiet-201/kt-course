@@ -135,8 +135,6 @@ abstract class _PlayerControllerBase extends BaseController
       _playableList = playableList;
       await replay();
     }
-    // _hasNext = (_player.currentIndex ?? 0) < (playableList.song.length);
-    // _hasPrevious = (_player.currentIndex ?? 0) != 0 && (playableList.song.length) > 1;
     await sources.addAll(playableList.song
         .map(
           (element) => AudioSource.uri(
@@ -193,6 +191,8 @@ abstract class _PlayerControllerBase extends BaseController
   setLoopMode(LoopMode mode) {
     _player.setLoopMode(mode);
   }
+
+  void reset() => _player.stop();
 
   @override
   FutureOr onDispose() {

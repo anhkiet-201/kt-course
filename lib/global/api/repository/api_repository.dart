@@ -70,6 +70,8 @@ abstract interface class ApiRepository extends BaseRepository {
 
   Future<void> createPlaylist(PlayList playList);
 
+  Future<void> removelaylist(PlayList playList);
+
   Future<FirePagination<PlayList>> getPlaylistByOwnerId({
     required String ownerId,
     int limit = 20,
@@ -95,4 +97,9 @@ abstract interface class ApiRepository extends BaseRepository {
   });
 
   Stream<QuerySnapshot<PlayList>> openPlaylistSream();
+
+  Future<PlayableList> getPlayableFromPlaylist(
+      {required PlayList playlist});
+
+  Future<List<PlayableList>> getAddedPlaylistMostSongs();
 }

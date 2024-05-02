@@ -6,21 +6,36 @@ import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/ui/widgets/image/s_image.dart';
 
 class Avatar extends StatelessWidget with AuthControllerProvider {
-  const Avatar({super.key, this.radius = 50}) : _url = null;
+  const Avatar({
+    super.key,
+    this.radius = 50,
+    this.size,
+  }) : _url = null;
 
-  Avatar.user({super.key, this.radius = 50, required User user})
-      : _url = user.avatar ?? '';
+  Avatar.user({
+    super.key,
+    this.radius = 50,
+    this.size,
+    required User user,
+  }) : _url = user.avatar ?? '';
 
-  Avatar.artist({super.key, this.radius = 50, required Artist artist})
-      : _url = artist.thumbnail;
-      
+  Avatar.artist({
+    super.key,
+    this.radius = 50,
+    this.size,
+    required Artist artist,
+  }) : _url = artist.thumbnail;
+
   final double radius;
   final String? _url;
+  final double? size;
   @override
   Widget build(BuildContext context) {
     return Observer(builder: (_) {
       return SImage(
         url: _url ?? authController.user?.avatar,
+        width: size,
+        height: size,
         borderRadius: BorderRadius.circular(radius),
       );
     });

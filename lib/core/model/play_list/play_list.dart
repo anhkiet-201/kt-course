@@ -12,7 +12,6 @@ part 'play_list.g.dart';
 
 @freezed
 class PlayList with _$PlayList {
-
   // ignore: invalid_annotation_target
   @JsonSerializable(explicitToJson: true)
   const factory PlayList({
@@ -24,16 +23,14 @@ class PlayList with _$PlayList {
     required int reactionCount,
     required List<String> songs,
     required PlayListExtraData extraData,
-    @Default(false)
-    bool isPublic,
+    @Default(false) bool isPublic,
   }) = _PlayList;
 
-  static PlayList create({
-    required String name,
-    bool isPublic = false,
-    PlaylistType type = PlaylistType.playlist,
-    String? ownerId
-  }) =>
+  static PlayList create(
+          {required String name,
+          bool isPublic = false,
+          PlaylistType type = PlaylistType.playlist,
+          String? ownerId}) =>
       PlayList(
         id: const UuidV8().generate(),
         name: name,
@@ -49,7 +46,6 @@ class PlayList with _$PlayList {
         ),
       );
 
-  factory PlayList.fromJson(Map<String, dynamic> json)
-      => _$PlayListFromJson(json);
+  factory PlayList.fromJson(Map<String, dynamic> json) =>
+      _$PlayListFromJson(json);
 }
- 
