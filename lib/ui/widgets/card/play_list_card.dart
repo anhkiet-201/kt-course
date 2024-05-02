@@ -62,7 +62,7 @@ class PlayListCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Tuyển tập',
+                            _playableList.type.title,
                             style: context.textTheme.titleMedium
                                 ?.copyWith(fontWeight: FontWeight.bold),
                           ),

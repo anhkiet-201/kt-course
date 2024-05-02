@@ -26,7 +26,7 @@ class TabBar extends StatelessWidget
           child: Observer(builder: (context) {
             return GNav(
               tabs: [
-                ...tabbarController.listTab.map((e) {
+                ...TabBarPredefine.values.map((e) {
                   return GButton(
                     gap: gap,
                     iconActiveColor: context.color.primary,
@@ -47,7 +47,7 @@ class TabBar extends StatelessWidget
                   );
                 })
               ],
-              selectedIndex: tabbarController.currentTab.intValue,
+              selectedIndex: tabbarController.currentTab.index,
               onTabChange: tabbarController.changeTab,
             );
           }),

@@ -3,8 +3,9 @@
 import 'dart:async';
 
 import 'package:kt_course/app/navigation/navigator_define.dart';
-import 'package:kt_course/core/firebase/firebase_provider.dart';
+import 'package:kt_course/core/logger/logger.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
+import 'package:kt_course/global/api/api_repository_provider.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
 part 'discover_section_controller.g.dart';
@@ -14,7 +15,7 @@ class DiscoverSectionController = _DiscoverSectionControllerBase
     with _$DiscoverSectionController;
 
 abstract class _DiscoverSectionControllerBase extends BaseController
-    with Store, FirebaseFireStoreProvider {
+    with Store, ApiRepositoryProvider {
   @readonly
   bool _isLoading = true;
 
@@ -33,7 +34,8 @@ abstract class _DiscoverSectionControllerBase extends BaseController
       final data = await _discoverSectionType.executable();
       _data.addAll(data);
       _isLoading = false;
-    } catch(_) {
+    } catch(error) {
+      log.e(error);
       nav.showSnackBar(message: 'Error while loading');
     }
   }
@@ -49,14 +51,17 @@ abstract class _DiscoverSectionControllerBase extends BaseController
   FutureOr onDispose() {}
 }
 
-enum DiscoverSectionType with FirebaseFireStoreProvider {
-  hotWithin7Days;
+enum DiscoverSectionType with ApiRepositoryProvider {
+  hotWithin7Days,
+  addedPlaylistmost;
 
   String get title => switch(this) {
     hotWithin7Days => 'Playlists based on %/hot tags% within a %/Week%.',
+    addedPlaylistmost => 'Most added to %/playlist% within a %/Week%.'
   };
 
   DiscoverSectionExecutable get executable => switch(this) {
-    hotWithin7Days => fireStore.getHotTagsSong
+    hotWithin7Days => apiRepository.getHotTagsSong,
+    addedPlaylistmost => apiRepository.getAddedPlaylistMostSongs,
   };
 }

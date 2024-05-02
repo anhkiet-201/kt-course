@@ -21,7 +21,7 @@ class AuthRepositoryImpl
             email: loginMethodProvider.email,
             password: loginMethodProvider.password);
       } else if (loginMethodProvider is GoogleLoginProvider) {
-        await auth.signWithGoogle();
+        await auth.signWithGoogle(); 
       }
       await func.createStripeAccIfNeed();
     } catch (e) {

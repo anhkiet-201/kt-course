@@ -12,56 +12,51 @@ class PlayButton extends StatelessWidget with PlayerControllerProvider {
 
   @override
   Widget build(BuildContext context) {
-    return Observer(
-      builder: (context) {
-        final state = playerController.playState;
-        return SButton(
-          expand: false,
-          style: SButtonStyle.text,
-          onPressed: () {
-            switch (state) {
-              case PlayState.playing:
-                playerController.pause();
-                break;
-              case PlayState.pause:
-                playerController.play();
-                break;
-              case PlayState.finish:
-                playerController.replay();
-              default:
-                break;
-            }
-          },
-          child: Observer(builder: (context) {
-            switch (state) {
-              case PlayState.loading:
-                return LoadingAnimationWidget.prograssiveDots(
-                    color: context.color.onBackground, size: 50);
-              case PlayState.playing:
-              case PlayState.pause:
-                return Icon(
-                  state == PlayState.playing
-                      ? Icons.pause_circle_filled_rounded
-                      : Icons.play_circle_fill_rounded,
-                  color: context.color.onBackground,
-                  size: size,
-                );
-              case PlayState.finish:
-                if (playerController.hasNext) {
-                  return LoadingAnimationWidget.prograssiveDots(
-                    color: context.color.onBackground,
-                    size: size,
-                  );
-                }
-                return Icon(
-                  Icons.replay_circle_filled_rounded,
-                  color: context.color.onBackground,
-                  size: size,
-                );
-            }
-          }),
-        );
+    return SButton(
+      expand: false,
+      style: SButtonStyle.text,
+      onPressed: () {
+        switch (playerController.playState) {
+          case PlayState.playing:
+            playerController.pause();
+            break;
+          case PlayState.pause:
+            playerController.play();
+            break;
+          case PlayState.finish:
+            playerController.replay();
+          default:
+            break;
+        }
       },
+      child: Observer(builder: (context) {
+        switch (playerController.playState) {
+          case PlayState.loading:
+            return LoadingAnimationWidget.prograssiveDots(
+                color: context.color.onBackground, size: 50);
+          case PlayState.playing:
+          case PlayState.pause:
+            return Icon(
+              playerController.playState == PlayState.playing
+                  ? Icons.pause_circle_filled_rounded
+                  : Icons.play_circle_fill_rounded,
+              color: context.color.onBackground,
+              size: size,
+            );
+          case PlayState.finish:
+            if (playerController.hasNext) {
+              return LoadingAnimationWidget.prograssiveDots(
+                color: context.color.onBackground,
+                size: size,
+              );
+            }
+            return Icon(
+              Icons.replay_circle_filled_rounded,
+              color: context.color.onBackground,
+              size: size,
+            );
+        }
+      }),
     );
   }
 }

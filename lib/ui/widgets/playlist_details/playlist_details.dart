@@ -86,7 +86,7 @@ class PlaylistDetails extends StatelessWidget
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(
-                                  'Tuyển tập',
+                                  ctrl.playableList.type.title,
                                   style: context.textTheme.titleMedium
                                       ?.copyWith(fontWeight: FontWeight.bold),
                                 ),
@@ -160,50 +160,48 @@ class PlaylistDetails extends StatelessWidget
         return StickyHeader(
           header: Row(
             children: [
-              Observer(builder: (context) {
-                return Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: SizedBox(
-                    width: 50,
-                    child: SButton(
-                      style: SButtonStyle.text,
-                      onPressed: () {
-                        if (playerController.playableList?.id ==
-                            ctrl.playableList.id) {
-                          switch (playerController.playState) {
-                            case PlayState.loading:
-                              break;
-                            case PlayState.pause:
-                              playerController.play();
-                              break;
-                            case PlayState.playing:
-                              playerController.pause();
-                              break;
-                            case PlayState.finish:
-                              ctrl.play();
-                              break;
-                          }
-                        } else {
-                          ctrl.play();
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: SizedBox(
+                  width: 50,
+                  child: SButton(
+                    style: SButtonStyle.wrapItem,
+                    onPressed: () {
+                      if (playerController.playableList?.id ==
+                          ctrl.playableList.id) {
+                        switch (playerController.playState) {
+                          case PlayState.loading:
+                            break;
+                          case PlayState.pause:
+                            playerController.play();
+                            break;
+                          case PlayState.playing:
+                            playerController.pause();
+                            break;
+                          case PlayState.finish:
+                            ctrl.play();
+                            break;
                         }
-                      },
-                      child: Observer(builder: (context) {
-                        final isCurrentPlay =
-                            playerController.playableList?.id ==
-                                    ctrl.playableList.id &&
-                                playerController.playState == PlayState.playing;
-                        return Icon(
-                          isCurrentPlay
-                              ? Icons.pause_circle_filled_rounded
-                              : Icons.play_circle_fill_rounded,
-                          size: 50,
-                          color: context.color.primary,
-                        );
-                      }),
-                    ),
+                      } else {
+                        ctrl.play();
+                      }
+                    },
+                    child: Observer(builder: (context) {
+                      final isCurrentPlay =
+                          playerController.playableList?.id ==
+                                  ctrl.playableList.id &&
+                              playerController.playState == PlayState.playing;
+                      return Icon(
+                        isCurrentPlay
+                            ? Icons.pause_circle_filled_rounded
+                            : Icons.play_circle_fill_rounded,
+                        size: 50,
+                        color: context.color.primary,
+                      );
+                    }),
                   ),
-                );
-              }),
+                ),
+              ),
               const SizedBox(
                 width: 10,
               ),

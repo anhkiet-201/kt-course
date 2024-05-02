@@ -1,9 +1,17 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:kt_course/core/base/repository/base_repository.dart';
 import 'package:kt_course/core/firebase/extensions/firebase_call.dart';
 import 'package:kt_course/core/firebase/fire_store/fire_pagination.dart';
 import 'package:kt_course/core/model/artist/artist.dart';
+import 'package:kt_course/core/model/native_search/native_search.dart';
+import 'package:kt_course/core/model/native_song/native_song.dart';
+import 'package:kt_course/core/model/pay_intent/pay_intent.dart';
+import 'package:kt_course/core/model/play_list/play_list.dart';
+import 'package:kt_course/core/model/playable/playable_list.dart';
 import 'package:kt_course/core/model/song/song.dart';
 import 'package:kt_course/core/model/subscription_plans/subscription_plans.dart';
+import 'package:kt_course/core/model/tags_meta_data/tags_meta_data.dart';
+import 'package:kt_course/core/model/user/user.dart';
 
 abstract interface class ApiRepository extends BaseRepository {
   Future<void> registerAsArtist({required Artist artist});
@@ -20,4 +28,78 @@ abstract interface class ApiRepository extends BaseRepository {
   });
 
   Future<List<SubscriptionPlans>> getSubscriptionPlans();
+
+  Future<void> pushFCMToken(String fcmToken);
+
+  Future<User?> getUserByUID(String uid);
+
+  Stream<DocumentSnapshot<User>> onUserChange();
+
+  Future<void> deleteSong({required Song song});
+
+  Future<FirePagination<Song>> getAllUploadedSongsByUser(
+      {CursorType<Song>? cursor, int limit = 20, required User user});
+
+  Future<NativeSearch> search({
+    required String keyword,
+    int limit = 20,
+    Map<String, CursorType>? nativeSearchCursor,
+  });
+
+  Future<void> removeSubscription({
+    required User user,
+  });
+
+   Future<PayIntent> createPayIntent({
+    required SubscriptionPlans plans,
+  });
+
+   Future<FirePaginationNativeParse<NativeSong, Song>> getListSongByTags({
+    required TagsMetaData tag,
+    CursorType<Song>? cursor,
+    int limit = 20,
+  });
+
+  Future<FirePagination<TagsMetaData>> getListHotTags({
+    CursorType<TagsMetaData>? curssor,
+    int limit = 20,
+    required int day,
+  });
+
+  Future<List<PlayableList>> getHotTagsSong({int day = 7});
+
+  Future<void> createPlaylist(PlayList playList);
+
+  Future<void> removelaylist(PlayList playList);
+
+  Future<FirePagination<PlayList>> getPlaylistByOwnerId({
+    required String ownerId,
+    int limit = 20,
+    CursorType<PlayList>? cursor,
+  });
+
+  Future<PlayList?> getPlaylistById({
+    required String id,
+  });
+
+  Future<void> addSongToPlaylist({
+    required String songId,
+    required PlayList playlist,
+  });
+
+    Future<void> removeSongFromPlaylist({
+    required String songId,
+    required PlayList playlist,
+  });
+
+  Future<bool> isExistsInPlaylist({
+    required String songId,
+  });
+
+  Stream<QuerySnapshot<PlayList>> openPlaylistSream();
+
+  Future<PlayableList> getPlayableFromPlaylist(
+      {required PlayList playlist});
+
+  Future<List<PlayableList>> getAddedPlaylistMostSongs();
 }

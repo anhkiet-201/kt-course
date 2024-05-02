@@ -16,6 +16,7 @@ import 'package:kt_course/core/navigation/navigator.dart';
 import 'package:kt_course/app/navigation/navigator_impl.dart';
 import 'package:kt_course/core/reactive/setting_value/repository/setting_value_repository.dart';
 import 'package:kt_course/core/reactive/setting_value/repository/setting_value_repository_impl.dart';
+import 'package:kt_course/global/api/controller/api_controller.dart';
 import 'package:kt_course/global/api/repository/api_repository.dart';
 import 'package:kt_course/global/api/repository/api_repository_impl.dart';
 import 'package:kt_course/global/app/controller/app_controller.dart';
@@ -98,6 +99,7 @@ class Injector {
     _getIt.registerSingleton<PlayerController>(PlayerController());
     _getIt.registerSingleton<AppLinksController>(AppLinksController());
     _getIt.registerSingleton<PaymentController>(PaymentController());
+    _getIt.registerSingleton<ApiController>(ApiController());
   }
 
   _injectLocalStorage() async {

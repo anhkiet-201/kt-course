@@ -15,8 +15,10 @@ import 'package:kt_course/core/model/native_search/native_search.dart';
 import 'package:kt_course/core/model/native_song/native_song.dart';
 import 'package:kt_course/core/model/pay_intent/pay_intent.dart';
 import 'package:kt_course/core/model/device_fcm_token/device_fcm_token.dart';
+import 'package:kt_course/core/model/play_list/play_list.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
 import 'package:kt_course/core/model/song/song.dart';
+import 'package:kt_course/core/model/song_meta_data/song_meta_data.dart';
 import 'package:kt_course/core/model/subscription_plans/subscription_plans.dart';
 import 'package:kt_course/core/model/tags_meta_data/tags_meta_data.dart';
 import 'package:kt_course/core/model/user/user.dart';
@@ -338,5 +340,142 @@ class FirebaseFireStoreQuery
       );
     }
     return playableList;
+  }
+
+  Future<List<PlayableList>> getAddedPlaylistMostSongs() async {
+    final songMetaDatas =
+        (await _songsMetaDataAddedMostSince(day: 7).getPagination(limit: 20));
+    final playableLists = <PlayableList>[];
+    for (var metaData in songMetaDatas.data) {
+      final song = (await _songFromMetaDat(metaData));
+      final songs = <Song>[];
+      if (song != null) {
+        songs.add(song);
+        final recommended = await _getRecommendedSongs(song: song);
+        if (recommended.data.isNotEmpty) {
+          songs.addAll(recommended.data);
+        }
+      }
+      final nativesongs = <NativeSong>[];
+      for (var parsedSong in songs) {
+        final nativeS = await _getNativeSong(song: parsedSong);
+        if (nativeS != null) {
+          nativesongs.add(nativeS);
+        }
+      }
+      if (nativesongs.isNotEmpty) {
+        playableLists.add(
+          PlayableList(
+            song: nativesongs,
+            id: metaData.songId,
+            cover: nativesongs
+                .firstWhere((element) => element.song.cover != null)
+                .song
+                .cover,
+            name: nativesongs.first.song.name,
+          ),
+        );
+      }
+    }
+    return playableLists;
+  }
+
+  Future<void> createPlaylist(PlayList playList) => call(
+        () => _playlistCollection.doc(playList.id).add(playList),
+      );
+
+  Future<void> removelaylist(PlayList playList) => call(() => _playlistCollection.doc(playList.id).delete());
+
+  Future<FirePagination<PlayList>> getPlaylistByOwnerId({
+    required String ownerId,
+    int limit = 20,
+    CursorType<PlayList>? cursor,
+  }) {
+    return call(
+      () => _playlistCollection
+          .where('extraData.ownerId', isEqualTo: ownerId)
+          .getPagination(
+            limit: limit,
+            cursor: cursor,
+          ),
+    );
+  }
+
+  Future<PlayList?> getPlaylistById({
+    required String id,
+  }) =>
+      call(() => _playlistCollection.doc(id).getOne);
+
+  Future<void> addSongToPlaylist({
+    required String songId,
+    required PlayList playlist,
+  }) =>
+      call(
+        () => _playlistCollection.doc(playlist.id).add(
+              playlist.copyWith(
+                  songs: playlist.songs.map((e) => e).toList()..add(songId),
+                  extraData: playlist.extraData.copyWith(
+                    updatedAt: DateTime.now().millisecondsSinceEpoch,
+                  )),
+            ),
+      );
+
+  Future<void> removeSongFromPlaylist({
+    required String songId,
+    required PlayList playlist,
+  }) =>
+      call(
+        () => _playlistCollection.doc(playlist.id).add(
+              playlist.copyWith(
+                  songs: playlist.songs.map((e) => e).toList()..remove(songId),
+                  extraData: playlist.extraData.copyWith(
+                    updatedAt: DateTime.now().millisecondsSinceEpoch,
+                  )),
+            ),
+      );
+
+  Stream<QuerySnapshot<PlayList>> openPlaylistSream(String uuid) =>
+      _playlistCollection
+          .where('extraData.ownerId', isEqualTo: uuid)
+          .snapshots();
+
+  Future<bool> isExistsInPlaylist({
+    required String songId,
+    required User user,
+  }) async {
+    return call(() async => (await _playlistCollection
+            .where('extraData.ownerId', isEqualTo: user.uuid)
+            .where('songs', arrayContains: songId)
+            .orderBy('songs')
+            .getPagination(limit: 1))
+        .data
+        .isNotEmpty);
+  }
+
+  Future<PlayableList> getPlayableFromPlaylist(
+      {required PlayList playlist}) async {
+    return call(() async {
+      final data = (await _songCollection
+              .where('id', whereIn: playlist.songs)
+              .getPagination(limit: null))
+          .data;
+      final nativeSongs = <NativeSong>[];
+      for (var song in data) {
+        final ntSong = await _getNativeSong(song: song);
+        if (ntSong != null) {
+          nativeSongs.add(ntSong);
+        }
+      }
+      return PlayableList(
+        id: playlist.id,
+        name: playlist.name == auth.currentUser?.uid ? 'Bài hát đã thích' : playlist.name,
+        song: nativeSongs,
+        type: PlayableType.playlist,
+        cover: playlist.avatarPlaylist ?? nativeSongs
+            .firstWhere((element) => element.song.cover != null)
+            .song
+            .cover,
+      );
+    });
   }
 }

@@ -1,17 +1,14 @@
 import 'dart:io';
 
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:kt_course/app/navigation/navigator_define.dart';
-import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/logger/logger.dart';
-import 'package:kt_course/core/model/device_fcm_token/device_fcm_token.dart';
+import 'package:kt_course/global/api/api_repository_provider.dart';
 
 /// This class handles Firebase Cloud Messaging (FCM) functionalities
 /// for the application. It interacts with Firebase Messaging and Firestore
 /// to manage FCM tokens and potentially send notifications.
-class FCMController with FirebaseFireStoreProvider {
+class FCMController with ApiRepositoryProvider {
   FCMController._(); // Private constructor for singleton pattern
 
   /// Singleton instance of the FCMController
@@ -22,7 +19,7 @@ class FCMController with FirebaseFireStoreProvider {
       FlutterLocalNotificationsPlugin();
 
   /// Instance of DeviceInfoPlugin for retrieving device information
-  final DeviceInfoPlugin _deviceInfo = DeviceInfoPlugin();
+  
 
   /// Initializes FCM by retrieving the token and setting up message listening
   Future<void> init() async {
@@ -36,32 +33,7 @@ class FCMController with FirebaseFireStoreProvider {
     /// Get the current FCM token
     final fcmToken = await FirebaseMessaging.instance.getToken();
     if (fcmToken == null) return;
-    await _pushFCM(fcmToken);
-  }
-
-  Future<void> _pushFCM(String fcm) async {
-    DeviceFcmToken? deviceFcmToken;
-
-    /// Handle Android device information
-    if (Platform.isAndroid) {
-      AndroidDeviceInfo androidInfo = await _deviceInfo.androidInfo;
-      deviceFcmToken = DeviceFcmToken(
-          deviceId: androidInfo.id, deviceName: androidInfo.model, token: fcm);
-    }
-
-    /// TODO: Implement for iOS - handle device information retrieval and token storage
-
-    /// Check if deviceFcmToken was created (null for non-Android)
-    if (deviceFcmToken == null) return;
-
-    try {
-      /// Attempt to push the FCM token to Firestore (implementation assumed)
-      await fireStore.pushFCMToken(deviceFcmToken: deviceFcmToken);
-    } catch (error) {
-      /// Log and display an error message if pushing the token fails
-      log.e(error);
-      nav.showSnackBar(error: error);
-    }
+    await apiRepository.pushFCMToken(fcmToken);
   }
 
   /// Listens for incoming messages on Android and shows local notifications
@@ -105,7 +77,7 @@ class FCMController with FirebaseFireStoreProvider {
   void _listenFCMTokenChange() {
     FirebaseMessaging.instance.onTokenRefresh.listen((fcm) async {
       log.d('FCM Token has change: $fcm');
-      await _pushFCM(fcm);
+      await apiRepository.pushFCMToken(fcm);
     });
   }
 }

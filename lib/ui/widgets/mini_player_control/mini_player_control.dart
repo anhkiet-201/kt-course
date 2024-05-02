@@ -7,6 +7,7 @@ import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/common/extensions/hero_animation_extensions.dart';
 import 'package:kt_course/global/player/player_controller_provider.dart';
+import 'package:kt_course/ui/widgets/add_play_list_button/add_play_list_button.dart';
 import 'package:kt_course/ui/widgets/button/play_button.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
 import 'package:kt_course/ui/widgets/image/s_image.dart';
@@ -74,7 +75,7 @@ class MiniPlayerControl extends StatelessWidget with PlayerControllerProvider {
                           children: [
                             _buildAudioCover,
                             _buildSongInfo,
-                            _buildAddButton(context),
+                            const AddToPlayListButton(),
                             _buildPlayButton(),
                           ],
                         ),
@@ -127,18 +128,6 @@ class MiniPlayerControl extends StatelessWidget with PlayerControllerProvider {
         ),
       ),
     );
-
-  GestureDetector _buildAddButton(BuildContext context) {
-    return GestureDetector(
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Icon(
-          Icons.add_circle_outline_rounded,
-          color: context.color.onBackground,
-        ),
-      ),
-    );
-  }
 
   Widget _buildPlayButton() {
     return const PlayButton(size: 24,);

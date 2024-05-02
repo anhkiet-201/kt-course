@@ -1,8 +1,6 @@
 import 'dart:ui';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -15,6 +13,7 @@ import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/global/mobile_ads/ads_type/ads_type.dart';
 import 'package:kt_course/global/player/player_controller_provider.dart';
 import 'package:kt_course/ui/pages/music_player/controller/music_player_controller.dart';
+import 'package:kt_course/ui/widgets/add_play_list_button/add_play_list_button.dart';
 import 'package:kt_course/ui/widgets/ads/s_ads.dart';
 import 'package:kt_course/ui/widgets/button/loop_button.dart';
 import 'package:kt_course/ui/widgets/button/play_button.dart';
@@ -180,11 +179,7 @@ class MusicPlayerPage extends StatelessWidget
                   ],
                 );
               }),
-              Icon(
-                Icons.add_circle_outline_rounded,
-                color: context.color.onBackground,
-                size: 30,
-              )
+              const AddToPlayListButton(size: 30,),
             ],
           ),
         );
@@ -202,7 +197,6 @@ class MusicPlayerPage extends StatelessWidget
             ),
             Expanded(
               child: Slider(
-                divisions: duration.toInt(),
                 label: Duration(milliseconds: position).toHms,
                 value: parsePosition.toDouble(),
                 onChangeStart: ctrl.onStartSeek,

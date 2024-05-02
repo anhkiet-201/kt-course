@@ -4,8 +4,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
-import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/model/song/song.dart';
+import 'package:kt_course/global/api/api_repository_provider.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
 part 'confirm_delete_song_controller.g.dart';
@@ -14,7 +14,7 @@ class ConfirmDeleteSongController = _ConfirmDeleteSongControllerBase
     with _$ConfirmDeleteSongController;
 
 abstract class _ConfirmDeleteSongControllerBase extends BaseController
-    with Store, FirebaseFireStoreProvider {
+    with Store, ApiRepositoryProvider {
   final Song song;
 
   final confirmInput = TextEditingController();
@@ -33,7 +33,7 @@ abstract class _ConfirmDeleteSongControllerBase extends BaseController
     _isLoading = true;
     bool result = false;
     try {
-      await fireStore.deleteSong(song: song);
+      await apiRepository.deleteSong(song: song);
       result = true;
     } catch (error) {
       nav.showSnackBar(error: error);

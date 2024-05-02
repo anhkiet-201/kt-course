@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
 import 'package:kt_course/global/player/player_controller_provider.dart';
+import 'package:kt_course/global/tabbar/controller/tab_bar_controller.dart';
 import 'package:kt_course/global/tabbar/tab_bar_controller_provider.dart';
 import 'package:kt_course/ui/pages/home/controller/home_controller.dart';
 import 'package:kt_course/ui/widgets/mini_player_control/mini_player_control.dart';
@@ -30,7 +31,7 @@ class HomePage extends StatelessWidget
     return PageView(
       physics: const NeverScrollableScrollPhysics(),
       controller: tabbarController.pageController,
-      children: tabbarController.listTab.map((e) => e.page).toList(),
+      children: TabBarPredefine.values.map((e) => e.page).toList(),
     );
   });
 }

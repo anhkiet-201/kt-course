@@ -25,7 +25,7 @@ class PremiumPage extends StatelessWidget
           alignment: Alignment.topCenter,
           children: [
             _background,
-            if (authController.isPremium)
+            if (!authController.isPremium)
               SubscriptionPlansList()
             else
               _premiumCard
