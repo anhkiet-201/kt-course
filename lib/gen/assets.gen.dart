@@ -43,11 +43,14 @@ class $AssetsImagesGen {
 class $AssetsLottiesGen {
   const $AssetsLottiesGen();
 
+  /// File path: assets/lotties/empty-search.json
+  String get emptySearch => 'assets/lotties/empty-search.json';
+
   /// File path: assets/lotties/music-wave.json
   String get musicWave => 'assets/lotties/music-wave.json';
 
   /// List of all assets
-  List<String> get values => [musicWave];
+  List<String> get values => [emptySearch, musicWave];
 }
 
 class $AssetsRiveGen {

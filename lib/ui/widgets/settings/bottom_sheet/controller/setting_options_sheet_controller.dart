@@ -2,7 +2,7 @@
 
 import 'dart:async';
 
-import 'package:kt_course/core/reactive/setting_value/controller/setting_value.dart';
+import 'package:kt_course/core/reactive/storage_value/controller/storage_value.dart';
 import 'package:kt_course/ui/widgets/settings/bottom_sheet/settings_options_sheet_item.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
@@ -13,19 +13,19 @@ class SettingOptionsSheetController<T> = _SettingOptionsSheetControllerBase<T>
 
 abstract class _SettingOptionsSheetControllerBase<T> extends BaseController
     with Store {
-  final SettingValue<T> settingValue;
+  final StorageValue<T> storageValue;
 
   final List<SettingOptionsSelectSheetItem> items;
 
   final Function(T)? onChangeCallBack;
 
   _SettingOptionsSheetControllerBase(
-      {required this.settingValue, required this.items, this.onChangeCallBack});
+      {required this.storageValue, required this.items, this.onChangeCallBack});
 
   @action
   onChangeValue(SettingOptionsSelectSheetItem item) async {
-    await settingValue.updateValue(item.value);
-    onChangeCallBack?.call(settingValue.value);
+    await storageValue.updateValue(item.value);
+    onChangeCallBack?.call(storageValue.value);
   }
 
   @override

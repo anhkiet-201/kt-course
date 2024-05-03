@@ -8,6 +8,7 @@ extension on FirebaseFireStoreQuery {
         DateTime.now().subtract(Duration(days: day)).millisecondsSinceEpoch;
     return _tagsCollection
         .where('lastUpdate', isGreaterThanOrEqualTo: dateAgo)
+        .orderBy('numberOfUses', descending: true)
         .orderBy('lastUpdate', descending: true);
   }
 

@@ -4,10 +4,14 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:kt_course/core/data/local/local_storage_key_predefined.dart';
 import 'package:kt_course/core/firebase/extensions/firebase_call.dart';
+import 'package:kt_course/core/logger/logger.dart';
 import 'package:kt_course/core/model/artist/artist.dart';
 import 'package:kt_course/core/model/native_song/native_song.dart';
+import 'package:kt_course/core/model/tags_meta_data/tags_meta_data.dart';
 import 'package:kt_course/core/model/user/user.dart';
+import 'package:kt_course/core/reactive/storage_value/controller/storage_value.dart';
 import 'package:kt_course/global/api/api_repository_provider.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
@@ -38,9 +42,23 @@ abstract class _SearchControllerBase extends BaseController
   @readonly
   ObserverList<SearchListItem> _data = ObserverList();
 
+  final StorageValue<List<String>> recentlySearchedkeywords = StorageValue(
+      key: LocalStorageKeyPredefined.recentlySearchedkeywords, initValue: []);
+
   Map<String, CursorType>? nativeSearchCursor;
 
+  @readonly
+  ObservableList<TagsMetaData> _tags = ObservableList();
+
+  @readonly
+  bool _isLoadingTags = false;
+
   _SearchControllerBase() {
+    _initalize();
+  }
+
+  @action
+  _initalize() async {
     focusNode = FocusNode();
     scrollController = ScrollController();
     searchController = TextEditingController();
@@ -53,6 +71,30 @@ abstract class _SearchControllerBase extends BaseController
     focusNode.addListener(() {
       _isFocusing = focusNode.hasFocus;
     });
+    reaction((_) => !_isFocusing && _shouldShowResult, (p0) {
+      if (p0) {
+        final keywords = recentlySearchedkeywords.value.reversed.toSet();
+        keywords.remove(searchController.text.trim());
+        keywords.add(searchController.text.trim());
+        if (keywords.length >= 20) {
+          keywords.remove(keywords.last);
+        }
+        recentlySearchedkeywords.updateValue(keywords.toList().reversed.toList());
+        log.i('Saved keywords');
+      }
+    });
+    _isLoadingTags = true;
+    final data = await apiRepository.getListHotTags(day: 7);
+    _tags.addAll(data.data);
+    _isLoadingTags = false;
+  }
+
+  void onTapKeyword(String keyword) => searchController.text = keyword;
+
+  void onRemoveKeyword(String keyword) {
+    final keywords = recentlySearchedkeywords.value.toSet();
+    keywords.remove(keyword);
+    recentlySearchedkeywords.updateValue(keywords.toList());
   }
 
   @action

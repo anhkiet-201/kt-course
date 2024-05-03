@@ -7,22 +7,23 @@ class StaggeredList extends StatelessWidget {
     this.spacing = 8,
     required this.builder,
     this.padding = const EdgeInsets.all(8),
+    this.countColumn = 3,
   });
 
   final int length;
   final double spacing;
   final Widget Function(int index) builder;
   final EdgeInsets padding;
+  final int countColumn;
 
   @override
   Widget build(BuildContext context) {
-    final totalColumn = (length ~/ 3) + (length % 3 > 0 ? 1 : 0);
-    final staggeredMap = List.generate(totalColumn, (columnIndex) {
-      final countRow = columnIndex < (length ~/ 3) ? 3 : (length % 3);
-      return List.generate(countRow, (rowIndex) {
-        final index = rowIndex * 3 + columnIndex;
-        return builder(index);
-      });
+    final totalRow = (length ~/ countColumn) + (length % countColumn > 0 ? 1 : 0);
+    final staggeredMap = List.generate(totalRow, (columnIndex) {
+      return List.generate(countColumn, (rowIndex) {
+        final index = columnIndex * 3 + rowIndex;
+        return index >= length ? null : builder(index);
+      }).where((element) => element != null).toList();
     });
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,

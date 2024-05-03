@@ -2,7 +2,6 @@
 
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/core/logger/logger.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'setting_value.dart';
+part of 'storage_value.dart';
 
 // **************************************************************************
 // StoreGenerator
@@ -8,16 +8,16 @@ part of 'setting_value.dart';
 
 // ignore_for_file: non_constant_identifier_names, unnecessary_brace_in_string_interps, unnecessary_lambdas, prefer_expression_function_bodies, lines_longer_than_80_chars, avoid_as, avoid_annotating_with_dynamic, no_leading_underscores_for_local_identifiers
 
-mixin _$SettingValue<T> on _SettingValueBase<T>, Store {
+mixin _$StorageValue<T> on _StorageValueBase<T>, Store {
   Computed<T>? _$valueComputed;
 
   @override
   T get value => (_$valueComputed ??=
-          Computed<T>(() => super.value, name: '_SettingValueBase.value'))
+          Computed<T>(() => super.value, name: '_StorageValueBase.value'))
       .value;
 
   late final _$_valueAtom =
-      Atom(name: '_SettingValueBase._value', context: context);
+      Atom(name: '_StorageValueBase._value', context: context);
 
   @override
   T get _value {
@@ -33,7 +33,7 @@ mixin _$SettingValue<T> on _SettingValueBase<T>, Store {
   }
 
   late final _$updateValueAsyncAction =
-      AsyncAction('_SettingValueBase.updateValue', context: context);
+      AsyncAction('_StorageValueBase.updateValue', context: context);
 
   @override
   Future<void> updateValue(T? newValue) {

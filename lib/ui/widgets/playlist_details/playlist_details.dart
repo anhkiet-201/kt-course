@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/core/model/native_song/native_song.dart';
 import 'package:kt_course/gen/assets.gen.dart';
+import 'package:kt_course/ui/widgets/add_play_list_button/add_play_list_button.dart';
 import 'package:lottie/lottie.dart';
 import 'package:sticky_headers/sticky_headers.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -296,7 +297,10 @@ class PlaylistDetails extends StatelessWidget
                   }),
                   const SizedBox(
                     width: 16,
-                  )
+                  ),
+                  AddToPlayListButton(
+                    songId: nativeSong.song.id,
+                  ),
                 ],
               ),
             ),

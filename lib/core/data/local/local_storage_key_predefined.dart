@@ -13,4 +13,5 @@ class LocalStorageKeyPredefined {
 
   // App data cache
   static const user = Key<User>('user_data');
+  static const recentlySearchedkeywords = Key<List<String>>('recently_searched_keywords_data');
 }
