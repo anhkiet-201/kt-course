@@ -48,7 +48,7 @@ class SettingOptionsSelectSheet<T> extends StatelessWidget
                               ?.copyWith(fontWeight: FontWeight.w600),
                         ),
                         const Spacer(),
-                        if (e.value == ctrl.settingValue.value)
+                        if (e.value == ctrl.storageValue.value)
                           Icon(
                             Icons.check,
                             color: context.color.onBackground,

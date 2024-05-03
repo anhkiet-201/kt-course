@@ -2,9 +2,9 @@ import 'package:flutter/widgets.dart' as material;
 import 'package:kt_course/core/di/injector.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
 import 'package:kt_course/core/navigation/navigator.dart';
-import 'package:kt_course/core/reactive/setting_value/controller/setting_value.dart';
 import 'package:kt_course/core/model/song/song.dart';
 import 'package:kt_course/core/model/user/user.dart';
+import 'package:kt_course/core/reactive/storage_value/controller/storage_value.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/ui/pages/account/account_page.dart';
 import 'package:kt_course/ui/pages/account/controller/account_controller.dart';
@@ -167,14 +167,14 @@ class NavigationDefine with AuthControllerProvider {
   }
 
   toSettingOptionsSelectSheet<T>(
-      {required SettingValue<T> settingValue,
+      {required StorageValue<T> storageValue,
       required List<SettingOptionsSelectSheetItem> items,
       Function(T)? onChangeCallBack,
       String? title}) {
     _navigator.showConfirmSheet(
         Provider(
           create: (_) => SettingOptionsSheetController<T>(
-              settingValue: settingValue,
+              storageValue: storageValue,
               items: items,
               onChangeCallBack: onChangeCallBack),
           child: SettingOptionsSelectSheet<T>(),

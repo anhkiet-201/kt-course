@@ -1,8 +1,8 @@
 import 'package:kt_course/core/data/local/hive_storage/local_storage.dart';
 import 'package:kt_course/core/data/local/hive_storage/local_storage_provider.dart';
-import 'package:kt_course/core/reactive/setting_value/repository/setting_value_repository.dart';
+import 'package:kt_course/core/reactive/storage_value/repository/storage_value_repository.dart';
 
-class SettingValueRepositoryImpl with LocalStorageProvider implements SettingValueRepository {
+class StorageValueRepositoryImpl with LocalStorageProvider implements StorageValueRepository {
   @override
   T? get<T>(LocalStorageKey<T> key) {
     return localStorage.get(key);

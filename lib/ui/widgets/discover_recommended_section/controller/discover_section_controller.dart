@@ -30,12 +30,14 @@ abstract class _DiscoverSectionControllerBase extends BaseController
 
   @action
   Future<void> _initialize() async {
+    final data = await _discoverSectionType.executable();
+    _data.addAll(data);
+    _isLoading = false;
     try {
-      final data = await _discoverSectionType.executable();
-      _data.addAll(data);
-      _isLoading = false;
+      
     } catch(error) {
       log.e(error);
+
       nav.showSnackBar(message: 'Error while loading');
     }
   }

@@ -86,9 +86,10 @@ class FirebaseFireStoreQuery
   }
 
   Future<FirePagination<Song>> getAllUploadedSongsByUser(
-      {CursorType<Song>? cursor, int limit = 20, required User user}) async {
+      {CursorType<Song>? cursor, int limit = 12, required User user}) async {
     return await _songCollection
         .where('artistId', isEqualTo: user.artistId)
+        .orderBy('uploadTime', descending: true)
         .getPagination(
           cursor: cursor,
           limit: limit,
@@ -159,6 +160,32 @@ class FirebaseFireStoreQuery
     );
   }
 
+  Future<FirePaginationNativeParse<NativeSong, Song>> searchSongWithTags({
+    required List<String> tags,
+    CursorType<Song>? cursor,
+    int limit = 10,
+  }) async {
+    final songs = await call(() => _songCollection
+        .where('tags', arrayContainsAny: tags.isEmpty ? null : tags)
+        .orderBy('name')
+        .orderBy('uploadTime', descending: true)
+        .getPagination(
+          limit: limit,
+          cursor: cursor,
+        ));
+    final parsedNativeSong = <NativeSong>[];
+    for (var song in songs.data) {
+      final nativeSong = await _getNativeSong(song: song);
+      if (nativeSong != null) {
+        parsedNativeSong.add(nativeSong);
+      }
+    }
+    return FirePaginationNativeParse(
+      cursor: songs.cursor,
+      data: parsedNativeSong,
+    );
+  }
+
   Future<FirePagination<Artist>> searchArtist({
     required String keyword,
     CursorType<Artist>? cursor,
@@ -196,25 +223,39 @@ class FirebaseFireStoreQuery
     FirePagination<Artist>? paginationArtist;
     FirePagination<User>? paginationUser;
     if (nativeSearchCursor == null) {
-      paginationSong = await searchSong(keyword: keyword, limit: limit);
-      paginationArtist = await searchArtist(keyword: keyword, limit: limit);
-      paginationUser = await searchUser(keyword: keyword, limit: limit);
+      if (keyword.trim().startsWith('#')) {
+        paginationSong = await searchSongWithTags(
+            tags: keyword.trim().split('#').map((e) => e.trim()).toList());
+      } else {
+        paginationSong = await searchSong(keyword: keyword, limit: limit);
+        paginationArtist = await searchArtist(keyword: keyword, limit: limit);
+        paginationUser = await searchUser(keyword: keyword, limit: limit);
+      }
     } else {
       for (var cursor in nativeSearchCursor.entries) {
         switch (cursor.key) {
           case 'Song':
-            paginationSong = await searchSong(
-                keyword: keyword,
-                limit: limit,
-                cursor: cursor.value as QueryDocumentSnapshot<Song>?);
+            if (keyword.trim().startsWith('#')) {
+              paginationSong = await searchSongWithTags(
+                  tags: keyword.trim().split('#').map((e) => e.trim()).toList(),
+                  limit: limit,
+                  cursor: cursor.value as QueryDocumentSnapshot<Song>?);
+            } else {
+              paginationSong = await searchSong(
+                  keyword: keyword,
+                  limit: limit,
+                  cursor: cursor.value as QueryDocumentSnapshot<Song>?);
+            }
             break;
           case 'Artist':
+            if (keyword.trim().startsWith('#')) break;
             paginationArtist = await searchArtist(
                 keyword: keyword,
                 limit: limit,
                 cursor: cursor.value as QueryDocumentSnapshot<Artist>?);
             break;
           case 'User':
+            if (keyword.trim().startsWith('#')) break;
             paginationUser = await searchUser(
                 keyword: keyword,
                 limit: limit,
@@ -327,9 +368,12 @@ class FirebaseFireStoreQuery
     final playableList = <PlayableList>[];
     for (var tag in listTags) {
       final data = (await getListSongByTags(tag: tag)).data;
+      if (data.isEmpty) {
+        continue;
+      }
       playableList.add(
         PlayableList(
-          id: tag.name,
+          id: '${tag.name}_hot_tags',
           name: '#${tag.name}',
           song: data,
           cover: data
@@ -367,7 +411,7 @@ class FirebaseFireStoreQuery
         playableLists.add(
           PlayableList(
             song: nativesongs,
-            id: metaData.songId,
+            id: '${metaData.songId}_added_most',
             cover: nativesongs
                 .firstWhere((element) => element.song.cover != null)
                 .song
@@ -384,7 +428,8 @@ class FirebaseFireStoreQuery
         () => _playlistCollection.doc(playList.id).add(playList),
       );
 
-  Future<void> removelaylist(PlayList playList) => call(() => _playlistCollection.doc(playList.id).delete());
+  Future<void> removelaylist(PlayList playList) =>
+      call(() => _playlistCollection.doc(playList.id).delete());
 
   Future<FirePagination<PlayList>> getPlaylistByOwnerId({
     required String ownerId,
@@ -468,14 +513,36 @@ class FirebaseFireStoreQuery
       }
       return PlayableList(
         id: playlist.id,
-        name: playlist.name == auth.currentUser?.uid ? 'Bài hát đã thích' : playlist.name,
+        name: playlist.name == auth.currentUser?.uid
+            ? 'Bài hát đã thích'
+            : playlist.name,
         song: nativeSongs,
         type: PlayableType.playlist,
-        cover: playlist.avatarPlaylist ?? nativeSongs
-            .firstWhere((element) => element.song.cover != null)
-            .song
-            .cover,
+        cover: playlist.avatarPlaylist ??
+            nativeSongs
+                .firstWhere((element) => element.song.cover != null)
+                .song
+                .cover,
       );
     });
+  }
+
+  Future<PlayableList> createPlayablelistWithSingleSong(
+      {required Song song}) async {
+    final data = await _getRecommendedSongs(song: song);
+    print('Debug 112 ${data.data.map((e) => e.name)}');
+    final songs = <Song>[song, ...data.data];
+    final nativeSongs = <NativeSong>[];
+    for (var song in songs) {
+      final ntSong = await _getNativeSong(song: song);
+      if (ntSong != null) {
+        nativeSongs.add(ntSong);
+      }
+    }
+    return PlayableList(
+        song: nativeSongs,
+        id: '${song.id}_single_song',
+        name: '${song.name} and more...',
+        cover: song.cover);
   }
 }

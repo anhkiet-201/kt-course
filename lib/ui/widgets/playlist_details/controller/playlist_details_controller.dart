@@ -33,9 +33,10 @@ abstract class _PlaylistDetailsControllerBase extends BaseController
     });
   }
 
-  play() {
+  play({int index = 0}) {
     playerController.playWithSource(
       playableList: playableList,
+      startIndex: index,
     );
   }
 

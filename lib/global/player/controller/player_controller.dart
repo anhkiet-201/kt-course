@@ -172,15 +172,23 @@ abstract class _PlayerControllerBase extends BaseController
   }
 
   next() {
-    _player.seekToNext();
+    if(_currentIndexAudio == null || _currentIndexAudio! >= (_playableList?.song.length ?? 0)) {
+      return;
+    }
+    _player.seek(Duration.zero, index: _currentIndexAudio! + 1);
   }
 
   previous() {
-    _player.seekToPrevious();
+    if (_currentIndexAudio == null ||
+        _currentIndexAudio! <= 0) {
+      return;
+    }
+    _player.seek(Duration.zero, index: _currentIndexAudio! - 1);
   }
 
-  playWithSource({required PlayableList playableList}) async {
+  playWithSource({required PlayableList playableList, int startIndex = 0}) async {
     await addSource(playableList: playableList);
+    await _player.seek(Duration.zero, index: startIndex);
     await play();
   }
 
@@ -192,7 +200,10 @@ abstract class _PlayerControllerBase extends BaseController
     _player.setLoopMode(mode);
   }
 
-  void reset() => _player.stop();
+  void reset() {
+    _player.stop();
+    _player.seek(null);
+  }
 
   @override
   FutureOr onDispose() {

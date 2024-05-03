@@ -39,7 +39,7 @@ class DiscoverPage extends StatelessWidget
                     // physics: ScrollSnappingPhysics(),
                     child: Column(
                       children: [
-                        _listenedRecentlyList,
+                        // _listenedRecentlyList,
                         DiscoverRecommendedSection(
                           discoverSectionType:
                               DiscoverSectionType.hotWithin7Days,
@@ -139,10 +139,10 @@ class DiscoverPage extends StatelessWidget
           'Love Letter ',
           'Original Sin - Sofi Tukker, Felix Jaehn ',
           'Peru - Fireboy DML',
-          'No Choice - Tame Impala',
-          'When you feel like this - Hermitude ft. The Jungle Giants',
-          'jealousy - FKA twigs ft. Rema',
-          'Sweetest Pie - Megan The Stallion, Dua Lipa',
+          // 'No Choice - Tame Impala',
+          // 'When you feel like this - Hermitude ft. The Jungle Giants',
+          // 'jealousy - FKA twigs ft. Rema',
+          // 'Sweetest Pie - Megan The Stallion, Dua Lipa',
         ];
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 16),

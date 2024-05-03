@@ -217,7 +217,6 @@ abstract class _UploadSongControllerBase extends BaseController
     try {
       final parseSong = song.copyWith(
         tags: tagsInputController.values,
-        id: songId,
       );
       await apiRepository.uploadSong(song: parseSong);
       _isSuccess = true;
