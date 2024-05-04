@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/common/color/color.dart';
@@ -36,7 +37,7 @@ class DiscoverRecommendedSection extends StatelessWidget {
                         borderRadius: BorderRadius.circular(5),
                       )
                     : _title(
-                        discoverSectionType.title);
+                        discoverSectionType.title.tr(context: context));
               }),
             ),
             const SizedBox(

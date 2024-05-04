@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -104,7 +105,7 @@ class MusicPlayerPage extends StatelessWidget
                       backgroundColor: Colors.transparent,
                       surfaceTintColor: Colors.transparent,
                       centerTitle: true,
-                      title: Text(playerController.playableList?.name ?? ''),
+                      title: Text(playerController.playableList?.name.tr(context: context) ?? ''),
                       titleTextStyle: context.textTheme.titleMedium,
                     )).animate().fade(
                           duration: 300.ms,
@@ -300,7 +301,7 @@ class MusicPlayerPage extends StatelessWidget
                     crossAxisAlignment: CrossAxisAlignment.start,
                     // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('Artist info',
+                      Text('artist_info'.tr(),
                           style: context.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.bold,
                               color: Colors.white,),),
@@ -328,7 +329,7 @@ class MusicPlayerPage extends StatelessWidget
                               padding: const EdgeInsets.symmetric(horizontal: 20),
                               onPressed: () {},
                               icon: Text(
-                                'Follow',
+                                'follow'.tr(),
                                 style: context.textTheme.titleSmall
                                     ?.copyWith(fontWeight: FontWeight.w600),
                               )),

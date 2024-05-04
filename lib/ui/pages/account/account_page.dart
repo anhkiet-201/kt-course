@@ -85,17 +85,17 @@ class AccountPage extends StatelessWidget
                   icon: const Icon(Icons.settings),
                   onPress: nav.toSettings),
               SettingOptionsButton(
-                title: 'Artist profile',
+                title: 'artist_profile',
                 icon: const Icon(Icons.person_rounded),
                 onPress: controller(context).openArtistManager,
               ),
               SettingOptionsButton(
-                title: 'Social profile',
+                title: 'social_profile',
                 icon: const Icon(CupertinoIcons.person_2_fill),
                 onPress: controller(context).openProfile,
               ),
               SettingOptionsButton(
-                title: 'Change password',
+                title: 'change_password',
                 icon: const Icon(Icons.password_rounded),
                 onPress: controller(context).changePassword,
               ),

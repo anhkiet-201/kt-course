@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/common/color/color.dart';
@@ -79,7 +80,7 @@ class ArtistRegister extends StatelessWidget
                       color: context.color.onBackground.withOpacity(0.3),
                     ),
                     Text(
-                      'Add a photo',
+                      'add_a_photo'.tr(),
                       style: context.textTheme.labelMedium?.copyWith(
                         color: context.color.onBackground.withOpacity(0.3),
                       ),
@@ -121,7 +122,7 @@ class ArtistRegister extends StatelessWidget
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Artist name',
+              'artists_name'.tr(),
               style: context.textTheme.titleMedium
                   ?.copyWith(fontWeight: FontWeight.bold),
             ),
@@ -143,7 +144,7 @@ class ArtistRegister extends StatelessWidget
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Description',
+              'description'.tr(),
               style: context.textTheme.titleMedium
                   ?.copyWith(fontWeight: FontWeight.bold),
             ),
@@ -161,7 +162,7 @@ class ArtistRegister extends StatelessWidget
         final ctrl = controller(context);
         return SButton(
           onPressed: ctrl.isValid ? ctrl.submit : null,
-          child: const Text('Submit'),
+          child: Text('submit'.tr()),
         );
       });
 }

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
@@ -43,7 +44,7 @@ class TabBar extends StatelessWidget
                             child: Avatar(radius: 24),
                           )
                         : null,
-                    text: e.title,
+                    text: e.title.tr(context: context,),
                   );
                 })
               ],

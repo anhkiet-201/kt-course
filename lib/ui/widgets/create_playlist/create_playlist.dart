@@ -1,6 +1,5 @@
-import 'package:flutter/cupertino.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
@@ -22,7 +21,7 @@ class CreatePlaylist extends StatelessWidget
         children: [
           CustomTextField(
             controller: ctrl.editingController,
-            hintText: 'Enter your playlist\'s name',
+            hintText: 'enter_your_playlists_name'.tr(),
           ),
           Observer(builder: (context) {
             return SButton(
@@ -32,9 +31,9 @@ class CreatePlaylist extends StatelessWidget
                       dimension: 12,
                       child: CircularProgressIndicator(),
                     )
-                  : const Text(
-                      'Create',
-                      style: TextStyle(
+                  : Text(
+                      'create'.tr(),
+                      style: const TextStyle(
                         fontWeight: FontWeight.bold,
                       ),
                     ),

@@ -97,28 +97,25 @@ abstract class _SignUpControllerBase extends BaseController
       0 => Constants.emailRegex.hasMatch(emailController.text.trim()) ||
               emailController.text.isEmpty
           ? ''
-          : 'Email không hợp lệ.',
+          : 'Invalid email!',
       1 => Constants.passwordRegex.hasMatch(passwordController.text.trim()) ||
               passwordController.text.isEmpty
           ? (repasswordController.text.isEmpty
               ? ''
               : passwordController.text != repasswordController.text
-                  ? 'Mật khẩu không trùng nhau'
+                  ? 're_type_password_not_match'
                   : '')
-          : '''Mật khẩu phải:
-          1. Có độ dài từ 8 đến 15 ký tự.
-          2. Phải chứa ký tự hoa và ký tự thường.
-          3. Phải chứa ít nhất một số''',
+          : 'password_rule',
       2 => (int.tryParse(ageController.text) ?? 0) >= 15 &&
                   (int.tryParse(ageController.text) ?? 0) <= 100 ||
               ageController.text.isEmpty
           ? ''
-          : 'Bạn không đủ tuổi để sử dụng.',
+          : 'invalid_age',
       3 => '',
       4 => nameController.text.trim().length >= 3 ||
               nameController.text.trim().isEmpty
           ? ''
-          : 'Tên người dùng tối thiểu 3 ký tự',
+          : 'username_min_lenght',
       _ => ''
     };
     completedStep[_step] = switch (_step) {

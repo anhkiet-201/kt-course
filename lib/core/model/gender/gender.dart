@@ -16,10 +16,10 @@ enum Gender {
   preferNotToSay;
 
   String get title => switch (this) {
-        male => 'Male',
-        female => 'Female',
-        nonBinary => 'Non-binary',
-        other => 'Other',
-        preferNotToSay => 'Prefer Not To Say'
+        male => 'male',
+        female => 'female',
+        nonBinary => 'non_binary',
+        other => 'other',
+        preferNotToSay => 'prefer_not_to_say'
       };
 }

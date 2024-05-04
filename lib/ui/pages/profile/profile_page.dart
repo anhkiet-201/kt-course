@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:custom_pop_up_menu/custom_pop_up_menu.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -146,14 +147,14 @@ class ProfilePage extends StatelessWidget
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      '0 Follower',
+                      'num_of_follower'.tr(args: ['0']),
                       style: context.textTheme.labelLarge,
                     ),
                     const SizedBox(
                       width: 10,
                     ),
                     Text(
-                      '0 Following',
+                      'num_of_following'.tr(args: ['0']),
                       style: context.textTheme.labelLarge,
                     ),
                   ],
@@ -172,9 +173,9 @@ class ProfilePage extends StatelessWidget
 
   Widget get _flowButton => Builder(builder: (context) {
         return SButton(
-          child: const Text(
-            'Follow now',
-            style: TextStyle(fontWeight: FontWeight.bold),
+          child: Text(
+            'follow_now'.tr(),
+            style: const TextStyle(fontWeight: FontWeight.bold),
           ),
           onPressed: () {},
         );
@@ -217,7 +218,7 @@ class ProfilePage extends StatelessWidget
                             style: TextButton.styleFrom(
                                 shape: const RoundedRectangleBorder()),
                             child: Text(
-                              e.lable,
+                              e.lable.tr(),
                               style: TextStyle(
                                 color: context.color.onBackground,
                               ),

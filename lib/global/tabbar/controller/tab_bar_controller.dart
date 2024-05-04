@@ -55,11 +55,11 @@ enum TabBarPredefine {
   social;
 
   String get title => switch (this) {
-        discover => 'Discover',
-        search => 'Search',
-        premium => 'Premium',
-        social => 'Social',
-        library => 'Library'
+        discover => 'discover',
+        search => 'search',
+        premium => 'premium',
+        social => 'social',
+        library => 'library'
       };
 
   IconData get icon => switch (this) {

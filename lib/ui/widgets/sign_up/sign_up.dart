@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -20,7 +21,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
       appBar: AppBar(
         centerTitle: true,
         title: Text(
-          'Tạo tài khoản',
+          'create_new_account'.tr(context: context),
           style: context.textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.bold,
           ),
@@ -59,7 +60,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
                 height: 50,
               ),
               Text(
-                'Email của bạn là gì?',
+                'your_email'.tr(),
                 style: context.textTheme.headlineMedium?.copyWith(
                   color: context.color.onBackground,
                   fontWeight: FontWeight.bold,
@@ -99,7 +100,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
                   height: 50,
                 ),
                 Text(
-                  'Tạo một mật khẩu',
+                  'create_new_password'.tr(),
                   style: context.textTheme.headlineMedium?.copyWith(
                     color: context.color.onBackground,
                     fontWeight: FontWeight.bold,
@@ -126,7 +127,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
                   height: 25,
                 ),
                 Text(
-                  'Xác nhận lại mật khẩu.',
+                  'confirm_password'.tr(),
                   style: context.textTheme.headlineSmall?.copyWith(
                     color: context.color.onBackground,
                     fontWeight: FontWeight.bold,
@@ -173,7 +174,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
                 height: 50,
               ),
               Text(
-                'Tuổi của bạn',
+                'your_age'.tr(),
                 style: context.textTheme.headlineMedium?.copyWith(
                   color: context.color.onBackground,
                   fontWeight: FontWeight.bold,
@@ -211,7 +212,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
                 height: 50,
               ),
               Text(
-                'Giới tính của bạn là gì?',
+                'your_gender'.tr(),
                 style: context.textTheme.headlineMedium?.copyWith(
                   color: context.color.onBackground,
                   fontWeight: FontWeight.bold,
@@ -243,7 +244,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
           child: IconButton.outlined(
             onPressed: () => ctrl.selectGender(gender),
             icon: Text(
-              gender.title,
+              gender.title.tr(),
               style: context.textTheme.titleSmall?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: context.color.onBackground
@@ -270,7 +271,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
         return SButton(
           onPressed: ctrl.completedStep[step] ? ctrl.nextPage : null,
           child: Text(
-            'Tiếp',
+            'continue'.tr(),
             style: context.textTheme.labelLarge?.copyWith(
               color: context.color.background,
               fontWeight: FontWeight.bold,
@@ -293,7 +294,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
                     height: 50,
                   ),
                   Text(
-                    'Tên của bạn là gì?',
+                    'your_name'.tr(),
                     style: context.textTheme.headlineMedium?.copyWith(
                       color: context.color.onBackground,
                       fontWeight: FontWeight.bold,
@@ -310,7 +311,8 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
                     height: 10,
                   ),
                   _buildLabel(
-                    'Thông tin này sẽ xuất hiện trong hồ sơ Soundtify của bạn.',
+                    'terms_and_policies_note',
+                    args: ['app_name'.tr(context: context)]
                   ),
                   const SizedBox(
                     height: 10,
@@ -370,36 +372,40 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildLabel(
-              'Bằng việc nhấn vào "Tạo tài khoản", bạn đồng ý với Điều khoản sử dụng của Soundtify.',
+              'create_account_terms',
             ),
             const SizedBox(
               height: 10,
             ),
             _buildLabel(
-              'Điều khoản sử dụng',
+              'terms_of_use',
               color: context.color.primary,
             ),
             const SizedBox(
               height: 20,
             ),
             _buildLabel(
-              'Để tìm hiểu thêm về các thức Soundtify thu thập, sử dụng, chia sẻ và bảo vệ dữ liệu cá nhân của bạn, vui lòng xem Chính sách quyền riêng tư của Soundtify.',
+              'privacy_policy_note',
+              args: [
+                'app_name'.tr(context: context),
+                'app_name'.tr(context: context),
+              ]
             ),
             const SizedBox(
               height: 10,
             ),
             _buildLabel(
-              'Chính sách quyền riêng tư',
+              'privacy_policy',
               color: context.color.primary,
             ),
           ],
         );
       });
 
-  Widget _buildLabel(String label, {Color? color}) =>
+  Widget _buildLabel(String label, {Color? color, List<String>? args,}) =>
       Builder(builder: (context) {
         return Text(
-          label,
+          label.tr(context: context, args: args,),
           style: context.textTheme.labelSmall?.copyWith(
             color: color,
           ),

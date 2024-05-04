@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/widgets.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
@@ -51,11 +52,11 @@ class SongUploadedItem extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  'Upload time: ${song.uploadTime.toDateTimeFormat}',
+                  'upload_time'.tr(args: [song.uploadTime.toDateTimeFormat]),
                   style: context.textTheme.labelSmall,
                 ),
                 Text(
-                  'Listen count: ${song.listenCount}',
+                  'listen_count'.tr(args: ['${song.listenCount}']),
                   style: context.textTheme.labelSmall,
                 ),
               ],

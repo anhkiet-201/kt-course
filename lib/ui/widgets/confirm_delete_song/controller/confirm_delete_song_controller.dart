@@ -27,7 +27,7 @@ abstract class _ConfirmDeleteSongControllerBase extends BaseController
   @action
   Future<void> confim() async {
     if (confirmInput.text.trim() != 'Confirm') {
-      nav.showSnackBar(message: 'Please enter \'Confirm\' to delete!');
+      nav.showSnackBar(message: 'enter_confirm_to_proceed');
       return;
     }
     _isLoading = true;

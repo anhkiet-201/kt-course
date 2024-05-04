@@ -74,7 +74,7 @@ abstract class _EditProfileControllerBase extends BaseController
   @action
   Future<void> pickFile() async {
     if (!await _permissionRequest()) {
-      nav.showSnackBar(message: 'Need permision to access photos');
+      nav.showSnackBar(message: 'need_photo_permission');
       return;
     }
     final filePickerResult =
@@ -137,7 +137,7 @@ abstract class _EditProfileControllerBase extends BaseController
     }
     nav.pop();
     _isLoading = false;
-    nav.showSnackBar(message: 'Updated!');
+    nav.showSnackBar(message: 'updated');
   }
 
   Future<bool> _permissionRequest() async {

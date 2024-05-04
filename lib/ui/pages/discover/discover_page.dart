@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:kt_course/common/extensions/hero_animation_extensions.dart';
 import 'package:kt_course/core/navigation/navigator.dart' as navigator;
 import 'package:flutter/material.dart';
@@ -120,7 +121,7 @@ class DiscoverPage extends StatelessWidget
                         )
                       : null),
               child: Text(
-                option.title,
+                option.title.tr(),
                 style: context.textTheme.labelSmall?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: ctr.selectedOption == option

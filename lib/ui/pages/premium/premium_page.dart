@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/common/color/color.dart';
@@ -81,7 +82,7 @@ class PremiumPage extends StatelessWidget
                     height: 10,
                   ),
                   Text(
-                    'Buy from: ${subPlan.paidDate.toDateTimeFormat}',
+                    'buy_from'.tr(args: [subPlan.paidDate.toDateTimeFormat]),
                     style: context.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: context.color.onBackground,
@@ -91,7 +92,7 @@ class PremiumPage extends StatelessWidget
                     height: 10,
                   ),
                   Text(
-                    'Available to: ${subPlan.expiredDate.toDateTimeFormat}',
+                    'available_to'.tr(args: [subPlan.expiredDate.toDateTimeFormat]),
                     style: context.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: context.color.onBackground,

@@ -80,10 +80,14 @@ class NavigatorImpl implements nav.Navigator {
                       ),
                       const SizedBox(width: 10),
                       Expanded(
-                        child: Text(
-                          parseMessage ?? '',
-                          style: const TextStyle(
-                              color: Colors.white, fontSize: 16),
+                        child: Builder(
+                          builder: (context) {
+                            return Text(
+                              parseMessage?.tr(context: context) ?? '',
+                              style: const TextStyle(
+                                  color: Colors.white, fontSize: 16),
+                            );
+                          }
                         ),
                       ),
                     ],
