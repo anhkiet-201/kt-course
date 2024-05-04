@@ -1,4 +1,5 @@
 import 'package:audioplayers/audioplayers.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/common/color/color.dart';
@@ -59,7 +60,7 @@ class UploadSong extends StatelessWidget
                       color: context.color.onBackground.withOpacity(0.3),
                     ),
                     Text(
-                      'Add a photo',
+                      'add_a_photo'.tr(),
                       style: context.textTheme.labelMedium?.copyWith(
                         color: context.color.onBackground.withOpacity(0.3),
                       ),
@@ -102,7 +103,7 @@ class UploadSong extends StatelessWidget
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Song name',
+                'song_name'.tr(),
                 style: context.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -197,7 +198,7 @@ class UploadSong extends StatelessWidget
                               width: 5,
                             ),
                             Text(
-                              'Add a audio file!',
+                              'add_a_audio_file'.tr(),
                               style: TextStyle(
                                 color:
                                     context.color.onBackground.withOpacity(0.5),
@@ -217,7 +218,7 @@ class UploadSong extends StatelessWidget
         return SButton(
           padding: const EdgeInsets.all(16),
           onPressed: ctrl.isValid ? ctrl.submit : null,
-          child: const Text('Summit'),
+          child: Text('submit'.tr()),
         );
       });
 
@@ -228,7 +229,7 @@ class UploadSong extends StatelessWidget
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Song description',
+                'song_description'.tr(),
                 style: context.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),

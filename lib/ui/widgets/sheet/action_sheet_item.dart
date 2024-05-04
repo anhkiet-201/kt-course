@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
@@ -26,7 +27,7 @@ class ActionSheetItem extends StatelessWidget {
   })  : leftIcon = icon,
         item = Builder(
           builder: (context) => Text(
-            'Edit',
+            'edit'.tr(context: context),
             style: context.textTheme.labelLarge?.copyWith(
               fontWeight: FontWeight.bold,
             ),

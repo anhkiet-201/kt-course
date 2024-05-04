@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -75,7 +76,7 @@ class EditProfile extends StatelessWidget
                 expand: false,
                 style: SButtonStyle.outlined,
                 child: Text(
-                  ctrl.isPickedFile ? 'Remove' : 'Change',
+                  (ctrl.isPickedFile ? 'remove' : 'change').tr(),
                   style: context.textTheme.labelSmall?.copyWith(fontSize: 11),
                 ),
               ),
@@ -92,7 +93,7 @@ class EditProfile extends StatelessWidget
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Tên của bạn',
+                'your_name'.tr(),
                 style: context.textTheme.titleMedium
                     ?.copyWith(fontWeight: FontWeight.bold),
               ),
@@ -114,7 +115,7 @@ class EditProfile extends StatelessWidget
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Giới tính',
+                'gender'.tr(),
                 style: context.textTheme.titleMedium
                     ?.copyWith(fontWeight: FontWeight.bold),
               ),
@@ -140,7 +141,7 @@ class EditProfile extends StatelessWidget
           child: IconButton.outlined(
             onPressed: () => ctrl.selectGender(gender),
             icon: Text(
-              gender.title,
+              gender.title.tr(),
               style: context.textTheme.titleSmall?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: context.color.onBackground
@@ -167,7 +168,7 @@ class EditProfile extends StatelessWidget
         return SButton(
           padding: const EdgeInsets.all(16),
           onPressed: ctrl.isValid ? ctrl.submit : null,
-          child: const Text('Summit'),
+          child: Text('submit'.tr()),
         );
       });
 }

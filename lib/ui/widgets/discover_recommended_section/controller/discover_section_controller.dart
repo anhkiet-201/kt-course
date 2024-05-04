@@ -38,7 +38,7 @@ abstract class _DiscoverSectionControllerBase extends BaseController
     } catch(error) {
       log.e(error);
 
-      nav.showSnackBar(message: 'Error while loading');
+      nav.showSnackBar(message: 'error_while_loading');
     }
   }
 
@@ -58,8 +58,8 @@ enum DiscoverSectionType with ApiRepositoryProvider {
   addedPlaylistmost;
 
   String get title => switch(this) {
-    hotWithin7Days => 'Playlists based on %/hot tags% within a %/Week%.',
-    addedPlaylistmost => 'Most added to %/playlist% within a %/Week%.'
+    hotWithin7Days => 'hot_within_7_days',
+    addedPlaylistmost => 'added_playlist_most'
   };
 
   DiscoverSectionExecutable get executable => switch(this) {

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/common/color/color.dart';
@@ -111,7 +112,7 @@ class SubscriptionPlansList extends StatelessWidget {
               ),
               borderRadius: BorderRadius.circular(25)),
           child: Text(
-            'Mua Premium ${plan.name}',
+            'buy_premium'.tr(args: [(plan.name)]),
             style: context.textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.bold,
             ),
@@ -191,7 +192,14 @@ class SubscriptionPlansList extends StatelessWidget {
               horizontal: 32,
             ),
             child: Text(
-              '${plan.price.pricesFormat} for ${plan.availabilityTime} ${plan.type.label}',
+              'premium_short_des'.tr(
+                context: context,
+                args: [
+                  plan.price.pricesFormat,
+                  '${plan.availabilityTime}',
+                  plan.type.label.tr(context: context),
+                ]
+              ),
               style: context.textTheme.labelMedium?.copyWith(
                 fontWeight: FontWeight.bold,
               ),

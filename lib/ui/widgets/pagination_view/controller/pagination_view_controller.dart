@@ -3,6 +3,7 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/widgets.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/core/firebase/extensions/firebase_call.dart';
@@ -81,7 +82,7 @@ abstract class _PaginationViewControllerBase<T> extends BaseController
       _data.addAll(rdata);
     } catch (error) {
       log.e(error);
-      nav.showSnackBar(message: 'Error while refreshing!');
+      nav.showSnackBar(message: 'refreshing_error');
     }
     log.i('Refresh complete!');
   }
@@ -98,7 +99,7 @@ abstract class _PaginationViewControllerBase<T> extends BaseController
       _data.addAll(rdata);
     } catch (error) {
       log.e(error);
-      nav.showSnackBar(message: 'Error while loading more!');
+      nav.showSnackBar(message: 'load_more_error'.tr());
     }
     _isLoadingMore = false;
     log.i('Load more complete!');

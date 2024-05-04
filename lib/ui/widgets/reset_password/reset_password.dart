@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/common/color/color.dart';
@@ -43,7 +44,7 @@ class ResetPassword extends StatelessWidget
                 child: Text.rich(
                   TextSpan(children: [
                     TextSpan(
-                      text: 'Cập nhật mật khẩu cho ',
+                      text: 'update_password_for'.tr(),
                       style: context.textTheme.titleMedium?.copyWith(
                         color: context.color.onBackground,
                       ),
@@ -61,7 +62,7 @@ class ResetPassword extends StatelessWidget
                 height: 30,
               ),
               Text(
-                'Tạo một mật khẩu mới',
+                'create_new_password'.tr(),
                 style: context.textTheme.headlineMedium?.copyWith(
                   color: context.color.onBackground,
                   fontWeight: FontWeight.bold,
@@ -99,7 +100,7 @@ class ResetPassword extends StatelessWidget
               SButton(
                 onPressed: ctrl.validation.isEmpty ? ctrl.setNewPassword : null,
                 child: Text(
-                  'Xác nhận',
+                  'confirm'.tr(),
                   style: context.textTheme.labelLarge?.copyWith(
                     color: context.color.background,
                     fontWeight: FontWeight.bold,

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
@@ -34,7 +35,7 @@ class AddToPlayList extends StatelessWidget
                       Padding(
                         padding: const EdgeInsets.only(top: 16.0, left: 16),
                         child: Text(
-                          'Đã thêm vào',
+                          'added'.tr(),
                           style: context.textTheme.labelMedium?.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
@@ -54,7 +55,7 @@ class AddToPlayList extends StatelessWidget
                       Padding(
                         padding: const EdgeInsets.only(top: 16.0, left: 16),
                         child: Text(
-                          'Playlist chưa được thêm vào',
+                          'playlist_has_not_been_added_yet'.tr(),
                           style: context.textTheme.labelMedium?.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
@@ -65,7 +66,9 @@ class AddToPlayList extends StatelessWidget
                   ),
                 );
               }),
-              const SizedBox(height: 72,),
+              const SizedBox(
+                height: 72,
+              ),
             ],
           ),
         ),
@@ -75,9 +78,9 @@ class AddToPlayList extends StatelessWidget
           right: 16,
           child: SButton(
             onPressed: nav.pop,
-            child: const Text(
-              'Done',
-              style: TextStyle(
+            child: Text(
+              'done'.tr(),
+              style: const TextStyle(
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -90,9 +93,9 @@ class AddToPlayList extends StatelessWidget
   Widget get _createPlaylist => Padding(
         padding: const EdgeInsets.symmetric(horizontal: 56, vertical: 16),
         child: SButton(
-          child: const Text(
-            'Tạo danh sách phát mới',
-            style: TextStyle(
+          child: Text(
+            'create_new_playlist'.tr(),
+            style: const TextStyle(
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -147,14 +150,19 @@ class AddToPlayList extends StatelessWidget
                   children: [
                     Text(
                       playList.name == authController.user?.uuid
-                          ? 'Bài hát đã thích'
+                          ? 'liked_song'.tr()
                           : playList.name,
                       style: context.textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     Text(
-                      '${playList.songs.length} bài hát',
+                      (playList.songs.length < 2
+                              ? 'num_of_songs'
+                                  .tr(args: ['${playList.songs.length}'])
+                              : 'num_of_song'
+                                  .tr(args: ['${playList.songs.length}']))
+                          .tr(args: ['${playList.songs.length}']),
                       style: context.textTheme.labelMedium?.copyWith(
                         color: context.color.onBackground.withOpacity(0.5),
                       ),

@@ -514,7 +514,7 @@ class FirebaseFireStoreQuery
       return PlayableList(
         id: playlist.id,
         name: playlist.name == auth.currentUser?.uid
-            ? 'Bài hát đã thích'
+            ? 'liked_song'
             : playlist.name,
         song: nativeSongs,
         type: PlayableType.playlist,
@@ -530,7 +530,6 @@ class FirebaseFireStoreQuery
   Future<PlayableList> createPlayablelistWithSingleSong(
       {required Song song}) async {
     final data = await _getRecommendedSongs(song: song);
-    print('Debug 112 ${data.data.map((e) => e.name)}');
     final songs = <Song>[song, ...data.data];
     final nativeSongs = <NativeSong>[];
     for (var song in songs) {
@@ -542,7 +541,7 @@ class FirebaseFireStoreQuery
     return PlayableList(
         song: nativeSongs,
         id: '${song.id}_single_song',
-        name: '${song.name} and more...',
+        name: '${song.name} ...',
         cover: song.cover);
   }
 }

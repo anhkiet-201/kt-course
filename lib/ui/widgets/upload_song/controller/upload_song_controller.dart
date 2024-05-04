@@ -119,7 +119,7 @@ abstract class _UploadSongControllerBase extends BaseController
   @action
   Future<void> pickAudio() async {
     if (!await _permissionAudioRequest()) {
-      nav.showSnackBar(message: 'Need permision to access photos');
+      nav.showSnackBar(message: 'need_audio_permission');
       return;
     }
     final filePickerResult =
@@ -148,7 +148,7 @@ abstract class _UploadSongControllerBase extends BaseController
   @action
   Future<void> pickImage() async {
     if (!await _permissionPhotoRequest()) {
-      nav.showSnackBar(message: 'Need permision to access photos');
+      nav.showSnackBar(message: 'need_photo_permission');
       return;
     }
     final filePickerResult =
@@ -222,7 +222,7 @@ abstract class _UploadSongControllerBase extends BaseController
       _isSuccess = true;
       nav.pop();
       _isLoading = false;
-      nav.showSnackBar(message: 'Uploaded!');
+      nav.showSnackBar(message: 'uploaded');
     } catch (error) {
       nav.showSnackBar(error: error);
     }

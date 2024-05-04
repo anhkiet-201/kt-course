@@ -12,15 +12,20 @@ class CustomAppBar extends AppBar with SettingsControllerProvider {
     super.elevation,
     super.actions,
     super.surfaceTintColor = Colors.transparent,
+    List<String>? titleArgs,
   }) : super(
-            title: Builder(builder: (context) {
-              return Text(
-                titleText.tr(context: context),
-                style: context.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-              );
-            }),
-            centerTitle: true,
-            leading: const CloseButton());
+          title: Builder(builder: (context) {
+            return Text(
+              titleText.tr(
+                context: context,
+                args: titleArgs,
+              ),
+              style: context.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            );
+          }),
+          centerTitle: true,
+          leading: const CloseButton(),
+        );
 }

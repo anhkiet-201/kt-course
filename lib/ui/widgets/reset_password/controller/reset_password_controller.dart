@@ -2,6 +2,7 @@
 
 import 'dart:async';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/widgets.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
@@ -46,7 +47,7 @@ abstract class _ResetPasswordControllerBase extends BaseController
 
       /// Check support email
       if (authController.isLogined && (_email != authController.user?.email)) {
-        nav.showSnackBar(message: 'Invalid email token!');
+        nav.showSnackBar(message: 'invalid_email_token');
         nav.pop();
         return;
       }
@@ -54,7 +55,7 @@ abstract class _ResetPasswordControllerBase extends BaseController
       newPasswordController.addListener(() {
         final text = newPasswordController.text;
         if (text.isNotEmpty && text.length < 8) {
-          _validation = 'Mật khẩu tối thiểu phải 8 ký tự';
+          _validation = 'min_password_lenght'.tr(args: ['8']);
         } else {
           _validation = '';
         }
@@ -73,7 +74,7 @@ abstract class _ResetPasswordControllerBase extends BaseController
       newPassword: newPasswordController.text,
     )
         .then((value) {
-      nav.showSnackBar(message: 'Updated password!');
+      nav.showSnackBar(message: 'updated_password'.tr());
       nav.pop();
     }).whenComplete(() => _isLoading = false);
   }

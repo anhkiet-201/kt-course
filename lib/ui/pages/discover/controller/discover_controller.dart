@@ -27,7 +27,7 @@ abstract class _DiscoverControllerBase extends BaseController with Store {
 
 enum TopbarOption {
   all,
-  category;
+  tags;
 
-  String get title => switch (this) { all => 'Tất cả', category => 'Thể loại' };
+  String get title => switch (this) { all => 'all', tags => 'tags' };
 }

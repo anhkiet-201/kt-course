@@ -103,7 +103,7 @@ class NavigationDefine with AuthControllerProvider {
           create: (_) => SignInController(),
           child: const SignIn(),
         ),
-        title: 'Đăng nhập');
+        title: 'login');
   }
 
   toResetPassword({
@@ -128,7 +128,7 @@ class NavigationDefine with AuthControllerProvider {
           create: (_) => InputEmailResetController(),
           child: const InputEmailReset(),
         ),
-        title: 'Quên mật khẩu');
+        title: 'forget_password');
   }
 
   toArtistRegister() {
@@ -137,7 +137,7 @@ class NavigationDefine with AuthControllerProvider {
         create: (_) => ArtistRegisterController(),
         child: ArtistRegister(),
       ),
-      title: 'Artist Register',
+      title: 'artist_register',
     );
   }
 
@@ -162,7 +162,7 @@ class NavigationDefine with AuthControllerProvider {
         child: const UploadSong(),
         dispose: (_, controller) => controller.onDispose(),
       ),
-      title: '${song == null ? 'Upload' : 'Update'} music',
+      title: song == null ? 'upload_song' : 'update_song',
     );
   }
 
@@ -215,7 +215,7 @@ class NavigationDefine with AuthControllerProvider {
         create: (_) => EditProfileController(),
         child: const EditProfile(),
       ),
-      title: 'Edit profile',
+      title: 'edit_profile',
     );
   }
 
@@ -234,7 +234,7 @@ class NavigationDefine with AuthControllerProvider {
           create: (_) => ConfirmDeleteSongController(song: song),
           child: const ConfirmDeleteSong(),
         ),
-        title: 'Confirm to delete ${song.name}');
+        title: 'confirm_to_delete');
   }
 
   toPlaylistDetails({required PlayableList playableList, int? typeIndex}) {
@@ -262,7 +262,7 @@ class NavigationDefine with AuthControllerProvider {
         create: (_) => CreatePlaylistController(),
         child: const CreatePlaylist(),
       ),
-      title: 'Create new playlist'
+      title: 'create_new_playlist'
     );
   }
 
@@ -272,7 +272,7 @@ class NavigationDefine with AuthControllerProvider {
         create: (_) => AddToPlayListController(songId),
         child: const AddToPlayList(),
       ),
-      title: 'Add to playlist'
+      title: 'add_to_playlist'
     );
   }
 }

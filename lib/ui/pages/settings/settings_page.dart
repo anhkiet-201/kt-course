@@ -22,7 +22,7 @@ class SettingsPage extends StatelessWidget with SettingsControllerProvider {
       appBar: CustomAppBar(titleText: 'settings'),
       body: CustomSettingList(
         sections: [
-          _appearance,
+          // _appearance,
           _languages
           ],
       ),

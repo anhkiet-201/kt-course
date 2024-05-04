@@ -1,5 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/common/extensions/hero_animation_extensions.dart';
@@ -62,7 +62,7 @@ class PlayListCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            _playableList.type.title,
+                            _playableList.type.title.tr(),
                             style: context.textTheme.titleMedium
                                 ?.copyWith(fontWeight: FontWeight.bold),
                           ),

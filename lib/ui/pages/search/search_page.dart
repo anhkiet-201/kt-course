@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/common/color/color.dart';
@@ -190,7 +191,7 @@ class SearchPage extends StatelessWidget
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Text(
-        text,
+        text.tr(),
         style: const TextStyle(
           fontWeight: FontWeight.bold,
           fontSize: 16,
@@ -219,7 +220,7 @@ class SearchPage extends StatelessWidget
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
                 border: InputBorder.none,
-                hintText: 'Search',
+                hintText: 'search'.tr(),
                 hintStyle: TextStyle(
                     color: context.color.onBackground.withOpacity(0.8)),
                 prefixIcon: Observer(builder: (context) {
@@ -264,7 +265,7 @@ class SearchPage extends StatelessWidget
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _label('Recently searched keywords'),
+              _label('recently_searched_keywords'),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Wrap(
@@ -332,7 +333,7 @@ class SearchPage extends StatelessWidget
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _label('Popular tags'),
+                    _label('popular_tags'),
                     Wrap(
                       spacing: 10,
                       children: [

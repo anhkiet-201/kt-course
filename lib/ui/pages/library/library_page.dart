@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -83,7 +84,7 @@ class LibraryPage extends StatelessWidget
               Padding(
                 padding: const EdgeInsets.only(left: 16, top: 8),
                 child: Text(
-                  'Playlists',
+                  'playlists'.tr(),
                   style: context.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -116,7 +117,7 @@ class LibraryPage extends StatelessWidget
         CupertinoContextMenuAction(
           isDestructiveAction: true,
           onPressed: () => ctrl.deletePlaylist(playList),
-          child: const Text('Delete Playlist'),
+          child: Text('delete_playlist'.tr(context: context)),
         )
       ],
       child: Material(
@@ -148,7 +149,7 @@ class LibraryPage extends StatelessWidget
                       children: [
                         Text(
                           playList.name == authController.user?.uuid
-                              ? 'Bài hát đã thích'
+                              ? 'liked_song'.tr()
                               : playList.name,
                           style: context.textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.bold,
@@ -156,9 +157,13 @@ class LibraryPage extends StatelessWidget
                         ),
                         Text(
                           '${switch (playList.extraData.type) {
-                            PlaylistType.playlist => 'Playlist',
-                            PlaylistType.album => 'Album'
-                          }} - ${playList.songs.length} bài hát',
+                            PlaylistType.playlist => 'playlist'.tr(context: context),
+                            PlaylistType.album => 'album'.tr(context: context)
+                          }} - ${playList.songs.length < 2 ? 'num_of_songs'.tr(args: [
+                                  '${playList.songs.length}'
+                                ]) : 'num_of_song'.tr(args: [
+                                  '${playList.songs.length}'
+                                ])}',
                           style: context.textTheme.labelMedium?.copyWith(
                             color: context.color.onBackground.withOpacity(0.5),
                           ),

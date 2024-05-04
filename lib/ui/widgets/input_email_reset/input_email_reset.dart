@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/common/color/color.dart';
@@ -8,9 +9,9 @@ import 'package:kt_course/ui/widgets/custom_textfield/custom_textfield.dart';
 import 'package:kt_course/ui/widgets/input_email_reset/controller/input_email_reset_controller.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
-class InputEmailReset extends StatelessWidget with ControllerProvider<InputEmailResetController> {
+class InputEmailReset extends StatelessWidget
+    with ControllerProvider<InputEmailResetController> {
   const InputEmailReset({super.key});
-
 
   @override
   Widget build(BuildContext context) {
@@ -40,28 +41,37 @@ class InputEmailReset extends StatelessWidget with ControllerProvider<InputEmail
                 height: 50,
               ),
               Center(
-                child: Text.rich(
-                  TextSpan(children: [
-                    TextSpan(
-                      text: 'Chúng tôi sẽ gửi một email chứa ',
-                      style: context.textTheme.titleMedium?.copyWith(
-                        color: context.color.onBackground,
+                child: Builder(builder: (context) {
+                  final text = 'send_reset_password_note'.tr(context: context);
+                  return Text.rich(
+                    TextSpan(children: [
+                      ...text.split('\\').map(
+                        (e) {
+                          if (e.contains('\'')) {
+                            return TextSpan(
+                              text: e.replaceAll('\'', ''),
+                              style: context.textTheme.titleMedium?.copyWith(
+                                color: context.color.primary,
+                              ),
+                            );
+                          }
+                          return TextSpan(
+                            text: e,
+                            style: context.textTheme.titleMedium?.copyWith(
+                              color: context.color.onBackground,
+                            ),
+                          );
+                        },
                       ),
-                    ),
-                    TextSpan(
-                      text: 'liên kết đặt lại mật khẩu.',
-                      style: context.textTheme.titleMedium?.copyWith(
-                        color: context.color.primary,
-                      ),
-                    ),
-                  ]),
-                ),
+                    ]),
+                  );
+                }),
               ),
               const SizedBox(
                 height: 30,
               ),
               Text(
-                'Email của bạn là gì?',
+                'your_email'.tr(),
                 style: context.textTheme.headlineMedium?.copyWith(
                   color: context.color.onBackground,
                   fontWeight: FontWeight.bold,
@@ -88,9 +98,12 @@ class InputEmailReset extends StatelessWidget with ControllerProvider<InputEmail
                 height: 20,
               ),
               SButton(
-                onPressed: ctrl.validation.isEmpty && ctrl.emailController.text.trim().isNotEmpty ? ctrl.sendEmailReset : null,
+                onPressed: ctrl.validation.isEmpty &&
+                        ctrl.emailController.text.trim().isNotEmpty
+                    ? ctrl.sendEmailReset
+                    : null,
                 child: Text(
-                  'Xác nhận',
+                  'confirm'.tr(),
                   style: context.textTheme.labelLarge?.copyWith(
                     color: context.color.background,
                     fontWeight: FontWeight.bold,

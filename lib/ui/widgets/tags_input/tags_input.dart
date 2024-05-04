@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -74,7 +75,7 @@ class TagsInput extends StatelessWidget {
             child: TextFormField(
               controller: controller.tagsController,
               decoration: InputDecoration(
-                hintText: 'Enter your tags ...',
+                hintText: 'enter_your_tags'.tr(),
                 hintStyle: TextStyle(
                     color: context.color.onBackground.withOpacity(0.5)),
                 border: InputBorder.none,

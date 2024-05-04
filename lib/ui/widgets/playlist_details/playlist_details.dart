@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/core/model/native_song/native_song.dart';
@@ -93,7 +94,7 @@ class PlaylistDetails extends StatelessWidget
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(
-                                  ctrl.playableList.type.title,
+                                  ctrl.playableList.type.title.tr(),
                                   style: context.textTheme.titleMedium
                                       ?.copyWith(fontWeight: FontWeight.bold),
                                 ),
@@ -105,7 +106,7 @@ class PlaylistDetails extends StatelessWidget
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 5, vertical: 2),
                                     child: Text(
-                                      ctrl.playableList.name,
+                                      ctrl.playableList.name.tr(),
                                       style: context.textTheme.titleMedium
                                           ?.copyWith(
                                               fontWeight: FontWeight.bold),

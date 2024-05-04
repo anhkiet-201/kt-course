@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/common/color/color.dart';
@@ -78,7 +79,11 @@ class OnboardingPage extends StatelessWidget
   /// Intro text
   Widget get _introText => Builder(builder: (context) {
         return Text(
-          'Hàng triệu bài hát.\nMiễn phí trên Soundtify.',
+          'intro_text'.tr(
+            args: [
+              'app_name'.tr()
+            ]
+          ),
           textAlign: TextAlign.center,
           style: context.textTheme.headlineMedium?.copyWith(
               color: context.color.onBackground, fontWeight: FontWeight.bold),

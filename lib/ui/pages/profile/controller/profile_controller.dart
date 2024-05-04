@@ -87,14 +87,14 @@ enum ProfileViewType {
   List<ProfileMenuOptionsItem> get memuOptions => switch (this) {
         user => [
             ProfileMenuOptionsItem(
-              lable: 'Edit profile',
+              lable: 'edit_profile',
               action: nav.toEditProfile,
               icon: Icons.mode_edit_rounded,
             ),
           ],
         artist => [
             ProfileMenuOptionsItem(
-              lable: 'Manage songs',
+              lable: 'manages_songs',
               action: nav.toManageUploadedSongs,
               icon: Icons.mode_edit_rounded,
             ),

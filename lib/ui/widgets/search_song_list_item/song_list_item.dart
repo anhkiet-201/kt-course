@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/common/color/color.dart';
@@ -70,7 +71,7 @@ class _SongListItem extends StatelessWidget
                             ),
                           ),
                           Text(
-                            'Bài hát - ${ctrl.nativeSong.artist.name}',
+                            '${'song'.tr(context: context)} - ${ctrl.nativeSong.artist.name}',
                             style: TextStyle(
                               fontSize: 12,
                               color: Colors.white.withOpacity(0.5),

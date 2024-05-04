@@ -21,7 +21,7 @@ enum PlayableType {
   playlist;
 
   String get title => switch(this) {
-    recommended => 'Recommended',
-    playlist => 'Playlist'
+    recommended => 'recommended',
+    playlist => 'playlist'
   };
 }
