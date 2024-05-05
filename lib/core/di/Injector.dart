@@ -30,6 +30,8 @@ import 'package:kt_course/global/payment/controller/payment_controller.dart';
 import 'package:kt_course/global/payment/repository/payment_repository.dart';
 import 'package:kt_course/global/payment/repository/payment_repository_impl.dart';
 import 'package:kt_course/global/player/controller/player_controller.dart';
+import 'package:kt_course/global/player/repository/player_repository.dart';
+import 'package:kt_course/global/player/repository/player_repository_impl.dart';
 import 'package:kt_course/global/settings/controller/settings_controller.dart';
 import 'package:kt_course/global/settings/repository/settings_repository.dart';
 import 'package:kt_course/global/settings/repository/settings_repository_impl.dart';
@@ -85,6 +87,7 @@ class Injector {
         .registerLazySingleton<SettingsRepository>(SettingsRepositoryImpl.new);
     _getIt.registerLazySingleton<ApiRepository>(ApiRepositoryImpl.new);
     _getIt.registerLazySingleton<PaymentRepository>(PaymentRepositoryImpl.new);
+    _getIt.registerLazySingleton<PlayerRepository>(PlayerRepositoryImpl.new);
   }
 
   _injectNavigator() {

@@ -6,4 +6,10 @@ class FireFunctionsCall {
   Future<void> createStripeAccIfNeed() async {
     await _createStripeIfNeed.call();
   }
+
+  Future<void> onPlaySongWithId(String songId) async {
+    await _onPlaySongWithId.call({
+      'songId': songId
+    });
+  }
 }

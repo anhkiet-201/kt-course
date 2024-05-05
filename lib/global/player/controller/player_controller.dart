@@ -10,6 +10,7 @@ import 'package:just_audio_background/just_audio_background.dart';
 import 'package:kt_course/core/model/native_song/native_song.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
+import 'package:kt_course/global/player/player_repository_provider.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
 part 'player_controller.g.dart';
@@ -17,7 +18,7 @@ part 'player_controller.g.dart';
 class PlayerController = _PlayerControllerBase with _$PlayerController;
 
 abstract class _PlayerControllerBase extends BaseController
-    with Store, AuthControllerProvider {
+    with Store, AuthControllerProvider, PlayerRepositoryProvider {
   final AudioPlayer _player;
 
   @readonly
@@ -84,6 +85,10 @@ abstract class _PlayerControllerBase extends BaseController
 
   final sources = ConcatenatingAudioSource(children: []);
 
+  Timer? _timer;
+
+  ReactionDisposer? _disposer;
+
   _PlayerControllerBase() : _player = AudioPlayer() {
     _initialize();
   }
@@ -120,6 +125,14 @@ abstract class _PlayerControllerBase extends BaseController
     });
     _player.shuffleModeEnabledStream.listen((event) {
       _isShuffle = event;
+    });
+    _disposer = reaction((p0) => currentPlay != null && _duration > 0, (p0) {
+      if(p0) {
+        _timer?.cancel();
+        _timer = Timer(Duration(milliseconds: _duration ~/ 3), () {
+          playerRepository.countingListen(currentPlay!.song);
+        });
+      }
     });
   }
 
@@ -208,6 +221,7 @@ abstract class _PlayerControllerBase extends BaseController
   @override
   FutureOr onDispose() {
     _player.dispose();
+    _disposer?.call();
   }
 }
 
