@@ -11,8 +11,11 @@ import 'package:kt_course/core/firebase/fire_store/fire_pagination.dart';
 import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/logger/logger.dart';
 import 'package:kt_course/core/model/artist/artist.dart';
+import 'package:kt_course/core/model/follow/follow.dart';
+import 'package:kt_course/core/model/native_follow/native_follow.dart';
 import 'package:kt_course/core/model/native_search/native_search.dart';
 import 'package:kt_course/core/model/native_song/native_song.dart';
+import 'package:kt_course/core/model/notification/notification.dart';
 import 'package:kt_course/core/model/pay_intent/pay_intent.dart';
 import 'package:kt_course/core/model/device_fcm_token/device_fcm_token.dart';
 import 'package:kt_course/core/model/play_list/play_list.dart';
@@ -544,4 +547,106 @@ class FirebaseFireStoreQuery
         name: '${song.name} ...',
         cover: song.cover);
   }
+
+  Future<FirePaginationNativeParse<NativeFollow, Follow>> getFollowerById({
+    required String id,
+    int limit = 20,
+    CursorType<Follow>? cursor,
+  }) async {
+    final follows = await call(
+      () => _followCollection.where('followId', isEqualTo: id).getPagination(
+            limit: limit,
+            cursor: cursor,
+          ),
+    );
+    final nativeFollows = <NativeFollow>[];
+    for (var follow in follows.data) {
+      FollowProfile profile;
+      if (follow.type == FollowType.user) {
+        final user = await getUserByUID(follow.uid);
+        if (user == null) {
+          continue;
+        }
+        profile = UserFollowProfile(data: user);
+      } else {
+        final artist = await getArtistProfileById(id: follow.id);
+        if (artist == null) {
+          continue;
+        }
+        profile = ArtistFollowProfile(data: artist);
+      }
+      nativeFollows.add(NativeFollow(
+        follow: follow,
+        followProfile: profile,
+      ));
+    }
+    return FirePaginationNativeParse(
+      cursor: cursor,
+      data: nativeFollows,
+    );
+  }
+
+  Future<FirePaginationNativeParse<NativeFollow, Follow>> getFollowingById({
+    required String id,
+    int limit = 20,
+    CursorType<Follow>? cursor,
+  }) async {
+    final follows = await call(
+      () => _followCollection.where('uid', isEqualTo: id).getPagination(
+            limit: limit,
+            cursor: cursor,
+          ),
+    );
+    final nativeFollows = <NativeFollow>[];
+    for (var follow in follows.data) {
+      FollowProfile profile;
+      if (follow.type == FollowType.user) {
+        final user = await getUserByUID(follow.uid);
+        if (user == null) {
+          continue;
+        }
+        profile = UserFollowProfile(data: user);
+      } else {
+        final artist = await getArtistProfileById(id: follow.id);
+        if (artist == null) {
+          continue;
+        }
+        profile = ArtistFollowProfile(data: artist);
+      }
+      nativeFollows.add(NativeFollow(
+        follow: follow,
+        followProfile: profile,
+      ));
+    }
+    return FirePaginationNativeParse(
+      cursor: cursor,
+      data: nativeFollows,
+    );
+  }
+
+  Future<Follow?> checkFollowed({
+    required User user,
+    required String followId,
+  }) async {
+    final data = await call(() => _followCollection
+        .where('followId', isEqualTo: followId)
+        .where('uid', isEqualTo: user.uuid)
+        .getList(limit: 1));
+    return data.isEmpty ? null : data.first;
+  }
+
+  Stream<QuerySnapshot<Notification>> openNotificationsSream(String uuid) =>
+      _userCollection
+          .doc(uuid)
+          .collection('notifications')
+          .withConverter<Notification>(
+            fromFirestore: (snapshot, _) =>
+                Notification.fromJson(snapshot.data()!),
+            toFirestore: (notification, _) => notification.toJson(),
+          )
+          .orderBy(
+            'time',
+            descending: true,
+          )
+          .snapshots();
 }

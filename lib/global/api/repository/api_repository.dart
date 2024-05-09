@@ -3,8 +3,11 @@ import 'package:kt_course/core/base/repository/base_repository.dart';
 import 'package:kt_course/core/firebase/extensions/firebase_call.dart';
 import 'package:kt_course/core/firebase/fire_store/fire_pagination.dart';
 import 'package:kt_course/core/model/artist/artist.dart';
+import 'package:kt_course/core/model/follow/follow.dart';
+import 'package:kt_course/core/model/native_follow/native_follow.dart';
 import 'package:kt_course/core/model/native_search/native_search.dart';
 import 'package:kt_course/core/model/native_song/native_song.dart';
+import 'package:kt_course/core/model/notification/notification.dart';
 import 'package:kt_course/core/model/pay_intent/pay_intent.dart';
 import 'package:kt_course/core/model/play_list/play_list.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
@@ -105,4 +108,26 @@ abstract interface class ApiRepository extends BaseRepository {
 
   Future<PlayableList> createPlayablelistWithSingleSong(
       {required Song song});
+  
+  Future<void> followById({required String type, required String id});
+
+  Future<void> unFollowById({required Follow follow});
+
+  Future<FirePaginationNativeParse<NativeFollow, Follow>> getFollowerById({
+    required String id,
+    int limit = 20,
+    CursorType<Follow>? cursor,
+  });
+
+  Future<FirePaginationNativeParse<NativeFollow, Follow>> getFollowingById({
+    required String id,
+    int limit = 20,
+    CursorType<Follow>? cursor,
+  });
+
+  Future<Follow?> checkFollowed({required String id});
+
+  Future<void> markNotificationsAsRead({required Notification notification});
+
+  Stream<QuerySnapshot<Notification>> openNotificationsSream();
 }

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/common/extensions/duration_extensions.dart';
@@ -14,6 +15,7 @@ import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/global/mobile_ads/ads_type/ads_type.dart';
 import 'package:kt_course/global/player/player_controller_provider.dart';
 import 'package:kt_course/ui/pages/music_player/controller/music_player_controller.dart';
+import 'package:kt_course/ui/pages/profile/controller/profile_controller.dart';
 import 'package:kt_course/ui/widgets/add_play_list_button/add_play_list_button.dart';
 import 'package:kt_course/ui/widgets/ads/s_ads.dart';
 import 'package:kt_course/ui/widgets/button/loop_button.dart';
@@ -105,7 +107,9 @@ class MusicPlayerPage extends StatelessWidget
                       backgroundColor: Colors.transparent,
                       surfaceTintColor: Colors.transparent,
                       centerTitle: true,
-                      title: Text(playerController.playableList?.name.tr(context: context) ?? ''),
+                      title: Text(playerController.playableList?.name
+                              .tr(context: context) ??
+                          ''),
                       titleTextStyle: context.textTheme.titleMedium,
                     )).animate().fade(
                           duration: 300.ms,
@@ -180,7 +184,9 @@ class MusicPlayerPage extends StatelessWidget
                   ],
                 );
               }),
-              const AddToPlayListButton(size: 30,),
+              const AddToPlayListButton(
+                size: 30,
+              ),
             ],
           ),
         );
@@ -225,46 +231,44 @@ class MusicPlayerPage extends StatelessWidget
                 children: [
                   const ShuffleButton(),
                   Expanded(
-                    child: Observer(
-                      builder: (context) {
-                        return Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            SButton(
-                              expand: false,
-                              style: SButtonStyle.text,
-                              onPressed: playerController.previous,
-                              child: Observer(builder: (context) {
-                                return Icon(
-                                  Icons.skip_previous_rounded,
-                                  color: context.color.onBackground.withOpacity(
-                                      playerController.hasPrevious ? 1.0 : 0.3),
-                                  size: 40,
-                                );
-                              }),
+                    child: Observer(builder: (context) {
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          SButton(
+                            expand: false,
+                            style: SButtonStyle.text,
+                            onPressed: playerController.previous,
+                            child: Observer(builder: (context) {
+                              return Icon(
+                                Icons.skip_previous_rounded,
+                                color: context.color.onBackground.withOpacity(
+                                    playerController.hasPrevious ? 1.0 : 0.3),
+                                size: 40,
+                              );
+                            }),
+                          ),
+                          const Expanded(
+                            child: Center(
+                              child: PlayButton(),
                             ),
-                            const Expanded(
-                              child: Center(
-                                child: PlayButton(),
-                              ),
-                            ),
-                            SButton(
-                              expand: false,
-                              style: SButtonStyle.text,
-                              onPressed: playerController.next,
-                              child: Observer(builder: (context) {
-                                return Icon(
-                                  Icons.skip_next_rounded,
-                                  color: context.color.onBackground.withOpacity(
-                                      playerController.hasNext ? 1.0 : 0.3),
-                                  size: 40,
-                                );
-                              }),
-                            ),
-                          ],
-                        );
-                      }
-                    ),
+                          ),
+                          SButton(
+                            expand: false,
+                            style: SButtonStyle.text,
+                            onPressed: playerController.next,
+                            child: Observer(builder: (context) {
+                              return Icon(
+                                Icons.skip_next_rounded,
+                                color: context.color.onBackground.withOpacity(
+                                    playerController.hasNext ? 1.0 : 0.3),
+                                size: 40,
+                              );
+                            }),
+                          ),
+                        ],
+                      );
+                    }),
                   ),
                   const LoopButton(),
                 ],
@@ -278,64 +282,86 @@ class MusicPlayerPage extends StatelessWidget
         final artist = playerController.currentPlay?.artist;
         return Visibility(
           visible: artist != null,
-          child: Container(
-            width: context.width * 0.8,
-            height: context.width * 0.8,
-            margin: const EdgeInsets.all(56),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              image: DecorationImage(
-                fit: BoxFit.cover,
-                repeat: ImageRepeat.repeatX,
-                image: NetworkImage(artist?.thumbnail ?? ''),
-              ),
-            ),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: Colors.black45,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text('artist_info'.tr(),
-                          style: context.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,),),
-                              Text(
-                        '${artist?.name}',
-                        style: context.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
+          child: SButton(
+            style: SButtonStyle.wrapItem,
+            onPressed: () {
+              nav.toProfile(profile: ArtistProfile(artist: artist!));
+            },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 56, vertical: 28),
+              child: SizedBox(
+                width: context.width * 0.8,
+                height: context.width * 0.8,
+                child: Stack(
+                  children: [
+                    SImage(
+                      url: artist?.thumbnail ?? '',
+                      width: context.width * 0.8,
+                      height: context.width * 0.8,
+                      borderRadius: BorderRadius.circular(10),
+                    ).heroTag('avatar_artist'),
+                    SizedBox(
+                      width: context.width * 0.8,
+                      height: context.width * 0.8,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: Colors.black45,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  'artist_info'.tr(),
+                                  style:
+                                      context.textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                                Text(
+                                  '${artist?.name}',
+                                  style:
+                                      context.textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                                Text(
+                                  artist?.description ?? '',
+                                  style:
+                                      context.textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.white.withOpacity(0.7),
+                                  ),
+                                ),
+                                const Spacer(),
+                                Align(
+                                  alignment: Alignment.centerRight,
+                                  child: SizedBox(
+                                    width: 90,
+                                    height: 35,
+                                    child: IconButton.outlined(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 20),
+                                        onPressed: () {},
+                                        icon: Text(
+                                          'follow'.tr(),
+                                          style: context.textTheme.titleSmall
+                                              ?.copyWith(
+                                                  fontWeight: FontWeight.w600),
+                                        )),
+                                  ),
+                                )
+                              ]),
                         ),
                       ),
-                      Text(
-                        artist?.description ?? '',
-                        style: context.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white.withOpacity(0.7),
-                        ),
-                      ),
-                      const Spacer(),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: SizedBox(
-                          width: 90,
-                          height: 35,
-                          child: IconButton.outlined(
-                              padding: const EdgeInsets.symmetric(horizontal: 20),
-                              onPressed: () {},
-                              icon: Text(
-                                'follow'.tr(),
-                                style: context.textTheme.titleSmall
-                                    ?.copyWith(fontWeight: FontWeight.w600),
-                              )),
-                        ),
-                      )
-                    ]),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -348,8 +374,28 @@ class MusicPlayerPage extends StatelessWidget
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              _description,
               _artistInfoCard,
             ],
+          ),
+        );
+      });
+
+  Widget get _description => Observer(builder: (context) {
+        return Visibility(
+          visible:
+              (playerController.currentPlay?.song.description ?? '').isNotEmpty,
+          child: Container(
+            width: context.width * 0.8,
+            margin: const EdgeInsets.symmetric(horizontal: 56, vertical: 28),
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: context.color.primary.withOpacity(0.5),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text(
+              playerController.currentPlay?.song.description ?? '',
+            ),
           ),
         );
       });

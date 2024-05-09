@@ -44,4 +44,10 @@ extension on FirebaseFireStoreQuery {
             fromFirestore: (snapshot, _) => PlayList.fromJson(snapshot.data()!),
             toFirestore: (playlist, _) => playlist.toJson(),
           );
+
+  CollectionReference<Follow> get _followCollection =>
+      _fireStore.collection('Follow').withConverter<Follow>(
+            fromFirestore: (snapshot, _) => Follow.fromJson(snapshot.data()!),
+            toFirestore: (follow, _) => follow.toJson(),
+          );
 }

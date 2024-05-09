@@ -13,7 +13,7 @@
     "logout": "Logout",
     "register": "Register",
     "all": "All",
-    "tags": "tags",
+    "tags": "Tags",
     "recommended": "Recommended",
     "discover": "Discover",
     "search": "Search",
@@ -31,8 +31,11 @@
     "popular_tags": "Popular tags",
     "artist_profile": "Artist profile",
     "social_profile": "Social profile",
+    "artist": "Artist",
+    "profile": "Profile",
     "change_password": "Change password",
     "follow_now": "Follow now",
+    "un_follow": "UnFollow",
     "follower": "Follower",
     "following": "Following",
     "follow": "Follow",
@@ -128,5 +131,6 @@
     "buy_from": "Buy from: {}",
     "available_to": "Available to: {}",
     "num_of_follower": "{} Follower",
-    "num_of_following": "{} Following"
+    "num_of_following": "{} Following",
+    "listens": "{} Listens"
 }

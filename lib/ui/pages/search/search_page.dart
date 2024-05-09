@@ -1,15 +1,17 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
 import 'package:kt_course/gen/assets.gen.dart';
 import 'package:kt_course/global/player/player_controller_provider.dart';
+import 'package:kt_course/ui/pages/profile/controller/profile_controller.dart';
 import 'package:kt_course/ui/pages/search/controller/search_controller.dart'
     as s;
+import 'package:kt_course/ui/widgets/avatar/avatar.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
-import 'package:kt_course/ui/widgets/image/s_image.dart';
 import 'package:kt_course/ui/widgets/search_song_list_item/song_list_item.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:lottie/lottie.dart';
@@ -95,19 +97,35 @@ class SearchPage extends StatelessWidget
   Widget _buildSearchItem(s.SearchListItem item) {
     return switch (item) {
       s.SearchSongListItem songItem => _buildSongItem(songItem),
-      s.SearchArtistListItem artistItem => Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      s.SearchArtistListItem artistItem => _buildArtistItem(artistItem),
+      s.SearchUserListItem userItem => _buildProfileItem(userItem),
+      _ => const SizedBox.shrink()
+    };
+  }
+
+  Widget _buildSongItem(s.SearchSongListItem songListItem) {
+    return SongListItem(
+      nativeSong: songListItem.item,
+    );
+  }
+
+  Widget _buildArtistItem(s.SearchArtistListItem artistItem) {
+    return SButton(
+      style: SButtonStyle.wrapItem,
+      onPressed: () {
+        nav.toProfile(profile: ArtistProfile(artist: artistItem.item));
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: DecoratedBox(
+          decoration: const BoxDecoration(
+            color: Colors.transparent,
+          ),
           child: SizedBox(
             height: 50,
             child: Row(
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(25),
-                  child: AspectRatio(
-                    aspectRatio: 1,
-                    child: SImage(url: artistItem.item.thumbnail),
-                  ),
-                ),
+                Avatar.artist(artist: artistItem.item),
                 Padding(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -123,7 +141,7 @@ class SearchPage extends StatelessWidget
                         ),
                       ),
                       Text(
-                        'Nghệ sĩ',
+                        'artist'.tr(),
                         style: TextStyle(
                           fontSize: 12,
                           color: Colors.white.withOpacity(0.5),
@@ -131,24 +149,31 @@ class SearchPage extends StatelessWidget
                       ),
                     ],
                   ),
-                )
+                ),
+                const Spacer(),
               ],
             ),
           ),
         ),
-      s.SearchUserListItem userItem => Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      ),
+    );
+  }
+
+  Widget _buildProfileItem(s.SearchUserListItem userItem) {
+    return SButton(
+      style: SButtonStyle.wrapItem,
+      onPressed: () {
+        nav.toProfile(profile: UserProfile(user: userItem.item));
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: DecoratedBox(
+          decoration: const BoxDecoration(color: Colors.transparent),
           child: SizedBox(
             height: 50,
             child: Row(
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(25),
-                  child: AspectRatio(
-                    aspectRatio: 1,
-                    child: SImage(url: userItem.item.avatar),
-                  ),
-                ),
+                Avatar.user(user: userItem.item),
                 Padding(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -164,7 +189,7 @@ class SearchPage extends StatelessWidget
                         ),
                       ),
                       Text(
-                        'Hồ sơ',
+                        'profile'.tr(),
                         style: TextStyle(
                           fontSize: 12,
                           color: Colors.white.withOpacity(0.5),
@@ -172,18 +197,13 @@ class SearchPage extends StatelessWidget
                       ),
                     ],
                   ),
-                )
+                ),
+                const Spacer(),
               ],
             ),
           ),
         ),
-      _ => const SizedBox.shrink()
-    };
-  }
-
-  Widget _buildSongItem(s.SearchSongListItem songListItem) {
-    return SongListItem(
-      nativeSong: songListItem.item,
+      ),
     );
   }
 

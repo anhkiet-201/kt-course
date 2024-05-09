@@ -7,8 +7,8 @@ import 'package:kt_course/ui/widgets/pagination_view/controller/pagination_view_
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
-class PaginationView<T> extends StatelessWidget {
-  final PaginationViewController<T> controller;
+class PaginationView<T, C> extends StatelessWidget {
+  final PaginationViewController<T, C> controller;
   final Widget Function(
     BuildContext context,
     int index,

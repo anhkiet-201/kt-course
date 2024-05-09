@@ -15,6 +15,45 @@ mixin _$ProfileController on _ProfileControllerBase, Store {
   User? get user => (_$userComputed ??= Computed<User?>(() => super.user,
           name: '_ProfileControllerBase.user'))
       .value;
+  Computed<Artist?>? _$artistComputed;
+
+  @override
+  Artist? get artist =>
+      (_$artistComputed ??= Computed<Artist?>(() => super.artist,
+              name: '_ProfileControllerBase.artist'))
+          .value;
+
+  late final _$_userAtom =
+      Atom(name: '_ProfileControllerBase._user', context: context);
+
+  @override
+  User? get _user {
+    _$_userAtom.reportRead();
+    return super._user;
+  }
+
+  @override
+  set _user(User? value) {
+    _$_userAtom.reportWrite(value, super._user, () {
+      super._user = value;
+    });
+  }
+
+  late final _$_artistAtom =
+      Atom(name: '_ProfileControllerBase._artist', context: context);
+
+  @override
+  Artist? get _artist {
+    _$_artistAtom.reportRead();
+    return super._artist;
+  }
+
+  @override
+  set _artist(Artist? value) {
+    _$_artistAtom.reportWrite(value, super._artist, () {
+      super._artist = value;
+    });
+  }
 
   late final _$_appBarBackgroundProgressAtom = Atom(
       name: '_ProfileControllerBase._appBarBackgroundProgress',
@@ -54,6 +93,14 @@ mixin _$ProfileController on _ProfileControllerBase, Store {
     });
   }
 
+  late final _$_initializeAsyncAction =
+      AsyncAction('_ProfileControllerBase._initialize', context: context);
+
+  @override
+  Future _initialize() {
+    return _$_initializeAsyncAction.run(() => super._initialize());
+  }
+
   late final _$_ProfileControllerBaseActionController =
       ActionController(name: '_ProfileControllerBase', context: context);
 
@@ -71,7 +118,8 @@ mixin _$ProfileController on _ProfileControllerBase, Store {
   @override
   String toString() {
     return '''
-user: ${user}
+user: ${user},
+artist: ${artist}
     ''';
   }
 }

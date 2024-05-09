@@ -3,7 +3,6 @@ import 'package:kt_course/core/di/injector.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
 import 'package:kt_course/core/navigation/navigator.dart';
 import 'package:kt_course/core/model/song/song.dart';
-import 'package:kt_course/core/model/user/user.dart';
 import 'package:kt_course/core/reactive/storage_value/controller/storage_value.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/ui/pages/account/account_page.dart';
@@ -33,6 +32,8 @@ import 'package:kt_course/ui/widgets/custom_video_player/controller/custom_video
 import 'package:kt_course/ui/widgets/custom_video_player/custom_video_player_full_screen.dart';
 import 'package:kt_course/ui/widgets/edit_profile/controller/edit_profile_controller.dart';
 import 'package:kt_course/ui/widgets/edit_profile/edit_profile.dart';
+import 'package:kt_course/ui/widgets/follow_view/controller/follow_view_controller.dart';
+import 'package:kt_course/ui/widgets/follow_view/follow_view.dart';
 import 'package:kt_course/ui/widgets/input_email_reset/controller/input_email_reset_controller.dart';
 import 'package:kt_course/ui/widgets/input_email_reset/input_email_reset.dart';
 import 'package:kt_course/ui/widgets/playlist_details/controller/playlist_details_controller.dart';
@@ -195,19 +196,19 @@ class NavigationDefine with AuthControllerProvider {
     );
   }
 
-  toProfile({User? user}) {
+  toProfile({Profile profile = const CurrentUserProfile()}) {
     _navigator.push(Provider(
-      create: (_) => ProfileController(user: user),
+      create: (_) => ProfileController(profile: profile),
       child: const ProfilePage(),
     ));
   }
 
-  toArtistProfile({User? user}) {
-    _navigator.push(Provider(
-      create: (_) => ProfileController(viewType: ProfileViewType.artist),
-      child: const ProfilePage(),
-    ));
-  }
+  // toArtistProfile() {
+  //   _navigator.push(Provider(
+  //     create: (_) => ProfileController(profile: profile),
+  //     child: const ProfilePage(),
+  //   ));
+  // }
 
   toEditProfile() {
     _navigator.showBottomSheet(
@@ -273,6 +274,16 @@ class NavigationDefine with AuthControllerProvider {
         child: const AddToPlayList(),
       ),
       title: 'add_to_playlist'
+    );
+  }
+
+  toFollowView({required String id, required FollowViewType type}) {
+    _navigator.showBottomSheet(
+      Provider(
+        create: (_) => FollowViewController(id: id, type: type),
+        child: const FollowView(),
+      ),
+      title: type.title
     );
   }
 }

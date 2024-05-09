@@ -27,6 +27,57 @@ mixin _$ApiController on _ApiControllerBase, Store {
     });
   }
 
+  late final _$_notificationsAtom =
+      Atom(name: '_ApiControllerBase._notifications', context: context);
+
+  ObservableList<Notification> get notifications {
+    _$_notificationsAtom.reportRead();
+    return super._notifications;
+  }
+
+  @override
+  ObservableList<Notification> get _notifications => notifications;
+
+  @override
+  set _notifications(ObservableList<Notification> value) {
+    _$_notificationsAtom.reportWrite(value, super._notifications, () {
+      super._notifications = value;
+    });
+  }
+
+  late final _$_totalNewNotificationsAtom =
+      Atom(name: '_ApiControllerBase._totalNewNotifications', context: context);
+
+  int get totalNewNotifications {
+    _$_totalNewNotificationsAtom.reportRead();
+    return super._totalNewNotifications;
+  }
+
+  @override
+  int get _totalNewNotifications => totalNewNotifications;
+
+  @override
+  set _totalNewNotifications(int value) {
+    _$_totalNewNotificationsAtom
+        .reportWrite(value, super._totalNewNotifications, () {
+      super._totalNewNotifications = value;
+    });
+  }
+
+  late final _$_ApiControllerBaseActionController =
+      ActionController(name: '_ApiControllerBase', context: context);
+
+  @override
+  void _subscription() {
+    final _$actionInfo = _$_ApiControllerBaseActionController.startAction(
+        name: '_ApiControllerBase._subscription');
+    try {
+      return super._subscription();
+    } finally {
+      _$_ApiControllerBaseActionController.endAction(_$actionInfo);
+    }
+  }
+
   @override
   String toString() {
     return '''

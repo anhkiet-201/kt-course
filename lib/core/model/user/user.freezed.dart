@@ -23,6 +23,8 @@ mixin _$User {
   String get email => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   String get uuid => throw _privateConstructorUsedError;
+  int get following => throw _privateConstructorUsedError;
+  int get follower => throw _privateConstructorUsedError;
   String? get stripeId => throw _privateConstructorUsedError;
   String? get stripeLink => throw _privateConstructorUsedError;
   String? get avatar => throw _privateConstructorUsedError;
@@ -46,6 +48,8 @@ abstract class $UserCopyWith<$Res> {
       {String email,
       String name,
       String uuid,
+      int following,
+      int follower,
       String? stripeId,
       String? stripeLink,
       String? avatar,
@@ -74,6 +78,8 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
     Object? email = null,
     Object? name = null,
     Object? uuid = null,
+    Object? following = null,
+    Object? follower = null,
     Object? stripeId = freezed,
     Object? stripeLink = freezed,
     Object? avatar = freezed,
@@ -96,6 +102,14 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
           ? _value.uuid
           : uuid // ignore: cast_nullable_to_non_nullable
               as String,
+      following: null == following
+          ? _value.following
+          : following // ignore: cast_nullable_to_non_nullable
+              as int,
+      follower: null == follower
+          ? _value.follower
+          : follower // ignore: cast_nullable_to_non_nullable
+              as int,
       stripeId: freezed == stripeId
           ? _value.stripeId
           : stripeId // ignore: cast_nullable_to_non_nullable
@@ -155,6 +169,8 @@ abstract class _$$UserImplCopyWith<$Res> implements $UserCopyWith<$Res> {
       {String email,
       String name,
       String uuid,
+      int following,
+      int follower,
       String? stripeId,
       String? stripeLink,
       String? avatar,
@@ -181,6 +197,8 @@ class __$$UserImplCopyWithImpl<$Res>
     Object? email = null,
     Object? name = null,
     Object? uuid = null,
+    Object? following = null,
+    Object? follower = null,
     Object? stripeId = freezed,
     Object? stripeLink = freezed,
     Object? avatar = freezed,
@@ -203,6 +221,14 @@ class __$$UserImplCopyWithImpl<$Res>
           ? _value.uuid
           : uuid // ignore: cast_nullable_to_non_nullable
               as String,
+      following: null == following
+          ? _value.following
+          : following // ignore: cast_nullable_to_non_nullable
+              as int,
+      follower: null == follower
+          ? _value.follower
+          : follower // ignore: cast_nullable_to_non_nullable
+              as int,
       stripeId: freezed == stripeId
           ? _value.stripeId
           : stripeId // ignore: cast_nullable_to_non_nullable
@@ -247,6 +273,8 @@ class _$UserImpl with DiagnosticableTreeMixin implements _User {
       {required this.email,
       required this.name,
       required this.uuid,
+      this.following = 0,
+      this.follower = 0,
       this.stripeId,
       this.stripeLink,
       this.avatar,
@@ -266,6 +294,12 @@ class _$UserImpl with DiagnosticableTreeMixin implements _User {
   @override
   final String uuid;
   @override
+  @JsonKey()
+  final int following;
+  @override
+  @JsonKey()
+  final int follower;
+  @override
   final String? stripeId;
   @override
   final String? stripeLink;
@@ -284,7 +318,7 @@ class _$UserImpl with DiagnosticableTreeMixin implements _User {
 
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'User(email: $email, name: $name, uuid: $uuid, stripeId: $stripeId, stripeLink: $stripeLink, avatar: $avatar, phone: $phone, age: $age, artistId: $artistId, gender: $gender, subscription: $subscription)';
+    return 'User(email: $email, name: $name, uuid: $uuid, following: $following, follower: $follower, stripeId: $stripeId, stripeLink: $stripeLink, avatar: $avatar, phone: $phone, age: $age, artistId: $artistId, gender: $gender, subscription: $subscription)';
   }
 
   @override
@@ -295,6 +329,8 @@ class _$UserImpl with DiagnosticableTreeMixin implements _User {
       ..add(DiagnosticsProperty('email', email))
       ..add(DiagnosticsProperty('name', name))
       ..add(DiagnosticsProperty('uuid', uuid))
+      ..add(DiagnosticsProperty('following', following))
+      ..add(DiagnosticsProperty('follower', follower))
       ..add(DiagnosticsProperty('stripeId', stripeId))
       ..add(DiagnosticsProperty('stripeLink', stripeLink))
       ..add(DiagnosticsProperty('avatar', avatar))
@@ -313,6 +349,10 @@ class _$UserImpl with DiagnosticableTreeMixin implements _User {
             (identical(other.email, email) || other.email == email) &&
             (identical(other.name, name) || other.name == name) &&
             (identical(other.uuid, uuid) || other.uuid == uuid) &&
+            (identical(other.following, following) ||
+                other.following == following) &&
+            (identical(other.follower, follower) ||
+                other.follower == follower) &&
             (identical(other.stripeId, stripeId) ||
                 other.stripeId == stripeId) &&
             (identical(other.stripeLink, stripeLink) ||
@@ -329,8 +369,21 @@ class _$UserImpl with DiagnosticableTreeMixin implements _User {
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, email, name, uuid, stripeId,
-      stripeLink, avatar, phone, age, artistId, gender, subscription);
+  int get hashCode => Object.hash(
+      runtimeType,
+      email,
+      name,
+      uuid,
+      following,
+      follower,
+      stripeId,
+      stripeLink,
+      avatar,
+      phone,
+      age,
+      artistId,
+      gender,
+      subscription);
 
   @JsonKey(ignore: true)
   @override
@@ -351,6 +404,8 @@ abstract class _User implements User {
       {required final String email,
       required final String name,
       required final String uuid,
+      final int following,
+      final int follower,
       final String? stripeId,
       final String? stripeLink,
       final String? avatar,
@@ -368,6 +423,10 @@ abstract class _User implements User {
   String get name;
   @override
   String get uuid;
+  @override
+  int get following;
+  @override
+  int get follower;
   @override
   String? get stripeId;
   @override

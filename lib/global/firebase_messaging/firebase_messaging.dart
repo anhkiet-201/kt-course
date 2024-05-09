@@ -80,4 +80,8 @@ class FCMController with ApiRepositoryProvider {
       await apiRepository.pushFCMToken(fcm);
     });
   }
+
+  Future<void> subcribe(String topic) => FirebaseMessaging.instance.subscribeToTopic(topic);
+
+  Future<void> unSubcribe(String topic) => FirebaseMessaging.instance.unsubscribeFromTopic(topic);
 }
