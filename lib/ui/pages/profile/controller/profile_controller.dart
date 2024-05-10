@@ -68,6 +68,8 @@ abstract class _ProfileControllerBase extends BaseController
         artistProfile.artist.id == authController.artist?.id,
       UserProfile userProfile =>
         userProfile.user.uuid == authController.user?.uuid,
+      UserProfileByUID userProfileByUID =>
+        userProfileByUID.uid == authController.user?.uuid,
       _ => false
     };
   }
@@ -99,19 +101,20 @@ abstract class _ProfileControllerBase extends BaseController
           _user = await apiRepository.getUserByUID(artist!.uid!);
           _isLoading = false;
           break;
+        case UserProfileByUID userProfileByUID:
+          if (isCurrent) break;
+          _isLoading = true;
+          _user = await apiRepository.getUserByUID(userProfileByUID.uid);
+          if (_user?.artistId != null) {
+            _artist =
+                await apiRepository.getArtistProfileById(id: _user!.artistId!);
+          }
+          _isLoading = false;
       }
     } catch (error) {
       log.e(error);
       nav.showSnackBar(error: error);
     }
-    // if (user?.artistId != null) {
-    //   _isLoading = true;
-    //   _artist =
-    //       await apiRepository.getArtistProfileById(id: _user?.artistId ?? '');
-    //   _isLoading = false;
-    // } else {
-    //   _artist = authController.artist;
-    // }
   }
 
   @action
@@ -154,6 +157,11 @@ class ArtistProfile extends Profile {
 class UserProfile extends Profile {
   final User user;
   const UserProfile({required this.user}) : super(ProfileType.user);
+}
+
+class UserProfileByUID extends Profile {
+  final String uid;
+  const UserProfileByUID({required this.uid}) : super(ProfileType.user);
 }
 
 enum ProfileType {

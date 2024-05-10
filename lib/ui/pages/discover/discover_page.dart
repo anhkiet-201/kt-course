@@ -7,6 +7,7 @@ import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
+import 'package:kt_course/global/api/api_controller_provider.dart';
 import 'package:kt_course/global/player/player_controller_provider.dart';
 import 'package:kt_course/ui/pages/discover/controller/discover_controller.dart';
 import 'package:kt_course/ui/widgets/avatar/avatar.dart';
@@ -19,7 +20,10 @@ import 'package:kt_course/ui/widgets/discover_recommended_section/discover_recom
 import 'package:kt_course/ui/widgets/staggered_list/staggered_list.dart';
 
 class DiscoverPage extends StatelessWidget
-    with ControllerProvider<DiscoverController>, PlayerControllerProvider {
+    with
+        ControllerProvider<DiscoverController>,
+        PlayerControllerProvider,
+        ApiControllerProvider {
   const DiscoverPage({super.key});
 
   static final maxPageHeight =
@@ -40,7 +44,7 @@ class DiscoverPage extends StatelessWidget
                     // physics: ScrollSnappingPhysics(),
                     child: Column(
                       children: [
-                        // _listenedRecentlyList,
+                        _listenedRecentlyList,
                         DiscoverRecommendedSection(
                           discoverSectionType:
                               DiscoverSectionType.hotWithin7Days,
@@ -91,8 +95,26 @@ class DiscoverPage extends StatelessWidget
                       ),
                     ),
                   ),
+                  _notifications,
                 ],
               ),
+            ),
+          ),
+        );
+      });
+
+  Widget get _notifications => Observer(builder: (context) {
+        return SButton(
+          style: SButtonStyle.text,
+          expand: false,
+          onPressed: nav.toNotifications,
+          child: Badge(
+            isLabelVisible: apiController.totalNewNotifications > 0,
+            label: Text('${apiController.totalNewNotifications}'),
+            child: Icon(
+              Icons.notifications,
+              color: context.color.onBackground,
+              size: 24,
             ),
           ),
         );

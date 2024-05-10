@@ -36,6 +36,8 @@ import 'package:kt_course/ui/widgets/follow_view/controller/follow_view_controll
 import 'package:kt_course/ui/widgets/follow_view/follow_view.dart';
 import 'package:kt_course/ui/widgets/input_email_reset/controller/input_email_reset_controller.dart';
 import 'package:kt_course/ui/widgets/input_email_reset/input_email_reset.dart';
+import 'package:kt_course/ui/widgets/notifications/controller/notifications_controller.dart';
+import 'package:kt_course/ui/widgets/notifications/notifications.dart';
 import 'package:kt_course/ui/widgets/playlist_details/controller/playlist_details_controller.dart';
 import 'package:kt_course/ui/widgets/playlist_details/playlist_details.dart';
 import 'package:kt_course/ui/widgets/reset_password/controller/reset_password_controller.dart';
@@ -82,7 +84,7 @@ class NavigationDefine with AuthControllerProvider {
   toHome() {
     _navigator.push(
       Provider(
-        create: (_) => HomeController(),
+        create: (_) => HomeController()..initalize(),
         child: const HomePage(),
       ),
       type: PushType.replaceAll,
@@ -172,14 +174,13 @@ class NavigationDefine with AuthControllerProvider {
       required List<SettingOptionsSelectSheetItem> items,
       Function(T)? onChangeCallBack,
       String? title}) {
-    _navigator.showConfirmSheet(
-        Provider(
-          create: (_) => SettingOptionsSheetController<T>(
-              storageValue: storageValue,
-              items: items,
-              onChangeCallBack: onChangeCallBack),
-          child: SettingOptionsSelectSheet<T>(),
-        ));
+    _navigator.showConfirmSheet(Provider(
+      create: (_) => SettingOptionsSheetController<T>(
+          storageValue: storageValue,
+          items: items,
+          onChangeCallBack: onChangeCallBack),
+      child: SettingOptionsSelectSheet<T>(),
+    ));
   }
 
   enterVideoPlayerFullScreenMode(CustomVideoPlayerController controller) {
@@ -202,13 +203,6 @@ class NavigationDefine with AuthControllerProvider {
       child: const ProfilePage(),
     ));
   }
-
-  // toArtistProfile() {
-  //   _navigator.push(Provider(
-  //     create: (_) => ProfileController(profile: profile),
-  //     child: const ProfilePage(),
-  //   ));
-  // }
 
   toEditProfile() {
     _navigator.showBottomSheet(
@@ -242,48 +236,55 @@ class NavigationDefine with AuthControllerProvider {
     _navigator.push(
       Provider(
         create: (_) => PlaylistDetailsController(playableList: playableList),
-        child: PlaylistDetails(typeIndex: typeIndex,),
+        child: PlaylistDetails(
+          typeIndex: typeIndex,
+        ),
         dispose: (_, controller) => controller.onDispose(),
       ),
     );
   }
 
   toAccount() {
-    _navigator.showBottomSheet(
-      Provider(
-        create: (_) => AccountController(),
-        child: const AccountPage(),
-      )
-    );
+    _navigator.showBottomSheet(Provider(
+      create: (_) => AccountController(),
+      child: const AccountPage(),
+    ));
   }
 
   toCreatePlaylist() {
     _navigator.showBottomSheet(
-      Provider(
-        create: (_) => CreatePlaylistController(),
-        child: const CreatePlaylist(),
-      ),
-      title: 'create_new_playlist'
-    );
+        Provider(
+          create: (_) => CreatePlaylistController(),
+          child: const CreatePlaylist(),
+        ),
+        title: 'create_new_playlist');
   }
 
   toAddToPlayList({required String songId}) {
     _navigator.showBottomSheet(
-      Provider(
-        create: (_) => AddToPlayListController(songId),
-        child: const AddToPlayList(),
-      ),
-      title: 'add_to_playlist'
-    );
+        Provider(
+          create: (_) => AddToPlayListController(songId),
+          child: const AddToPlayList(),
+        ),
+        title: 'add_to_playlist');
   }
 
   toFollowView({required String id, required FollowViewType type}) {
     _navigator.showBottomSheet(
+        Provider(
+          create: (_) => FollowViewController(id: id, type: type),
+          child: const FollowView(),
+        ),
+        title: type.title);
+  }
+
+  toNotifications() {
+    _navigator.showBottomSheet(
       Provider(
-        create: (_) => FollowViewController(id: id, type: type),
-        child: const FollowView(),
+        create: (_) => NotificationsController(),
+        child: const SNotifications(),
       ),
-      title: type.title
+      title: 'notifications'
     );
   }
 }

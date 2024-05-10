@@ -4,6 +4,7 @@ import 'dart:async';
 
 import 'package:app_links/app_links.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
+import 'package:kt_course/ui/pages/profile/controller/profile_controller.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
 import 'package:rxdart/rxdart.dart';
@@ -37,6 +38,11 @@ abstract class _AppLinksControllerBase extends BaseController with Store {
           apiKey: parameters['apiKey'] ?? '',
           lang: parameters['lang']
         );
+      },
+      'openProfile': () {
+        final uid = parameters['uid'];
+        if(uid == null) return;
+        nav.toProfile(profile: UserProfileByUID(uid: uid));
       }
     };
     final targetLink = linksDefine[mode];
