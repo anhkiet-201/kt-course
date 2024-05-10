@@ -47,12 +47,10 @@ abstract class _ApiControllerBase extends BaseController
     });
     _notificationsSubscription =
         apiRepository.openNotificationsSream().listen((event) {
-      final data = event.docChanges
-          .map((e) => e.doc.data())
-          .where((element) => element != null)
-          .map((e) => e!);
+      final data = event.docs.map((e) => e.data());
       _totalNewNotifications =
           data.where((element) => !element.isReaded).length;
+      _notifications.clear();
       _notifications.addAll(data);
     });
   }
