@@ -57,8 +57,8 @@ class _SongListItem extends StatelessWidget
                       ),
                     ),
                     Padding(
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -88,7 +88,8 @@ class _SongListItem extends StatelessWidget
                           strokeWidth: 2,
                         ),
                       ),
-                    if(playerController.currentPlay?.song.id == ctrl.nativeSong.song.id)
+                    if (playerController.currentPlay?.song.id ==
+                        ctrl.nativeSong.song.id)
                       Lottie.asset(Assets.lotties.musicWave, width: 20),
                     const SizedBox(
                       width: 16,

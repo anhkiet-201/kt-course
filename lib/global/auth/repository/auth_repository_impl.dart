@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/logger/logger.dart';
+import 'package:kt_course/core/model/gender/gender.dart';
 import 'package:kt_course/core/model/user/user.dart';
 import 'package:kt_course/global/auth/repository/auth_repository.dart';
 import 'package:kt_course/global/payment/payment_controller_provider.dart';
@@ -46,17 +47,12 @@ class AuthRepositoryImpl
       required String password,
       required String name,
       required int age,
-      required String gender}) async {
+      required Gender? gender}) async {
     final fUser = await auth.signUp(
-        email: email, password: password, name: name, age: age, gender: gender);
+        email: email, password: password, name: name, age: age, gender: gender,);
     if (fUser == null) return false;
     await fireStore.addUser(
-      User(
-        email: fUser.email ?? '',
-        name: fUser.displayName ?? '',
-        uuid: fUser.uid,
-        avatar: fUser.photoURL,
-      ),
+      fUser
     );
     return true;
   }

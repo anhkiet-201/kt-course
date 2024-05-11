@@ -23,7 +23,10 @@ mixin _$Artist {
   String get id => throw _privateConstructorUsedError;
   String? get uid => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
+  int get following => throw _privateConstructorUsedError;
+  int get follower => throw _privateConstructorUsedError;
   String get thumbnail => throw _privateConstructorUsedError;
+  int get totalListenCount => throw _privateConstructorUsedError;
   String? get description => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -40,7 +43,10 @@ abstract class $ArtistCopyWith<$Res> {
       {String id,
       String? uid,
       String name,
+      int following,
+      int follower,
       String thumbnail,
+      int totalListenCount,
       String? description});
 }
 
@@ -60,7 +66,10 @@ class _$ArtistCopyWithImpl<$Res, $Val extends Artist>
     Object? id = null,
     Object? uid = freezed,
     Object? name = null,
+    Object? following = null,
+    Object? follower = null,
     Object? thumbnail = null,
+    Object? totalListenCount = null,
     Object? description = freezed,
   }) {
     return _then(_value.copyWith(
@@ -76,10 +85,22 @@ class _$ArtistCopyWithImpl<$Res, $Val extends Artist>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
+      following: null == following
+          ? _value.following
+          : following // ignore: cast_nullable_to_non_nullable
+              as int,
+      follower: null == follower
+          ? _value.follower
+          : follower // ignore: cast_nullable_to_non_nullable
+              as int,
       thumbnail: null == thumbnail
           ? _value.thumbnail
           : thumbnail // ignore: cast_nullable_to_non_nullable
               as String,
+      totalListenCount: null == totalListenCount
+          ? _value.totalListenCount
+          : totalListenCount // ignore: cast_nullable_to_non_nullable
+              as int,
       description: freezed == description
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
@@ -99,7 +120,10 @@ abstract class _$$ArtistImplCopyWith<$Res> implements $ArtistCopyWith<$Res> {
       {String id,
       String? uid,
       String name,
+      int following,
+      int follower,
       String thumbnail,
+      int totalListenCount,
       String? description});
 }
 
@@ -117,7 +141,10 @@ class __$$ArtistImplCopyWithImpl<$Res>
     Object? id = null,
     Object? uid = freezed,
     Object? name = null,
+    Object? following = null,
+    Object? follower = null,
     Object? thumbnail = null,
+    Object? totalListenCount = null,
     Object? description = freezed,
   }) {
     return _then(_$ArtistImpl(
@@ -133,10 +160,22 @@ class __$$ArtistImplCopyWithImpl<$Res>
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
+      following: null == following
+          ? _value.following
+          : following // ignore: cast_nullable_to_non_nullable
+              as int,
+      follower: null == follower
+          ? _value.follower
+          : follower // ignore: cast_nullable_to_non_nullable
+              as int,
       thumbnail: null == thumbnail
           ? _value.thumbnail
           : thumbnail // ignore: cast_nullable_to_non_nullable
               as String,
+      totalListenCount: null == totalListenCount
+          ? _value.totalListenCount
+          : totalListenCount // ignore: cast_nullable_to_non_nullable
+              as int,
       description: freezed == description
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
@@ -153,7 +192,10 @@ class _$ArtistImpl with DiagnosticableTreeMixin implements _Artist {
       {required this.id,
       this.uid,
       required this.name,
+      this.following = 0,
+      this.follower = 0,
       required this.thumbnail,
+      this.totalListenCount = 0,
       this.description});
 
   factory _$ArtistImpl.fromJson(Map<String, dynamic> json) =>
@@ -166,13 +208,22 @@ class _$ArtistImpl with DiagnosticableTreeMixin implements _Artist {
   @override
   final String name;
   @override
+  @JsonKey()
+  final int following;
+  @override
+  @JsonKey()
+  final int follower;
+  @override
   final String thumbnail;
+  @override
+  @JsonKey()
+  final int totalListenCount;
   @override
   final String? description;
 
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'Artist(id: $id, uid: $uid, name: $name, thumbnail: $thumbnail, description: $description)';
+    return 'Artist(id: $id, uid: $uid, name: $name, following: $following, follower: $follower, thumbnail: $thumbnail, totalListenCount: $totalListenCount, description: $description)';
   }
 
   @override
@@ -183,7 +234,10 @@ class _$ArtistImpl with DiagnosticableTreeMixin implements _Artist {
       ..add(DiagnosticsProperty('id', id))
       ..add(DiagnosticsProperty('uid', uid))
       ..add(DiagnosticsProperty('name', name))
+      ..add(DiagnosticsProperty('following', following))
+      ..add(DiagnosticsProperty('follower', follower))
       ..add(DiagnosticsProperty('thumbnail', thumbnail))
+      ..add(DiagnosticsProperty('totalListenCount', totalListenCount))
       ..add(DiagnosticsProperty('description', description));
   }
 
@@ -195,16 +249,22 @@ class _$ArtistImpl with DiagnosticableTreeMixin implements _Artist {
             (identical(other.id, id) || other.id == id) &&
             (identical(other.uid, uid) || other.uid == uid) &&
             (identical(other.name, name) || other.name == name) &&
+            (identical(other.following, following) ||
+                other.following == following) &&
+            (identical(other.follower, follower) ||
+                other.follower == follower) &&
             (identical(other.thumbnail, thumbnail) ||
                 other.thumbnail == thumbnail) &&
+            (identical(other.totalListenCount, totalListenCount) ||
+                other.totalListenCount == totalListenCount) &&
             (identical(other.description, description) ||
                 other.description == description));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, uid, name, thumbnail, description);
+  int get hashCode => Object.hash(runtimeType, id, uid, name, following,
+      follower, thumbnail, totalListenCount, description);
 
   @JsonKey(ignore: true)
   @override
@@ -225,7 +285,10 @@ abstract class _Artist implements Artist {
       {required final String id,
       final String? uid,
       required final String name,
+      final int following,
+      final int follower,
       required final String thumbnail,
+      final int totalListenCount,
       final String? description}) = _$ArtistImpl;
 
   factory _Artist.fromJson(Map<String, dynamic> json) = _$ArtistImpl.fromJson;
@@ -237,7 +300,13 @@ abstract class _Artist implements Artist {
   @override
   String get name;
   @override
+  int get following;
+  @override
+  int get follower;
+  @override
   String get thumbnail;
+  @override
+  int get totalListenCount;
   @override
   String? get description;
   @override

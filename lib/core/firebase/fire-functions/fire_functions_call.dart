@@ -12,4 +12,24 @@ class FireFunctionsCall {
       'songId': songId
     });
   }
+
+  Future<void> followById({required String type, required String id}) async {
+    await _followById.call({
+      'type': type,
+      'followId': id
+    });
+  }
+
+  Future<void> unFollowById({required String type, required String id}) async {
+    await _unFollowById.call({
+      'type': type,
+      'id': id
+    });
+  }
+
+  Future<void> markNotificationsAsRead({required String id}) async {
+    await _markNotificationsAsRead.call({
+      'id': id
+    });
+  }
 }

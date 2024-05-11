@@ -32,16 +32,15 @@ class $AssetsImagesGen {
   AssetGenImage get background =>
       const AssetGenImage('assets/images/background.jpg');
 
-  /// File path: assets/images/splash_logo.png
-  AssetGenImage get splashLogo =>
-      const AssetGenImage('assets/images/splash_logo.png');
-
   /// List of all assets
-  List<AssetGenImage> get values => [background, splashLogo];
+  List<AssetGenImage> get values => [background];
 }
 
 class $AssetsLottiesGen {
   const $AssetsLottiesGen();
+
+  /// File path: assets/lotties/avatar-placeholder.json
+  String get avatarPlaceholder => 'assets/lotties/avatar-placeholder.json';
 
   /// File path: assets/lotties/empty-search.json
   String get emptySearch => 'assets/lotties/empty-search.json';
@@ -50,7 +49,7 @@ class $AssetsLottiesGen {
   String get musicWave => 'assets/lotties/music-wave.json';
 
   /// List of all assets
-  List<String> get values => [emptySearch, musicWave];
+  List<String> get values => [avatarPlaceholder, emptySearch, musicWave];
 }
 
 class $AssetsRiveGen {

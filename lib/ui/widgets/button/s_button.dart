@@ -18,16 +18,19 @@ class SButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BouncingTapWaraper(
-      child: Padding(
-        padding: padding,
-        child: switch (style) {
-          SButtonStyle.filled => _buildFilledStyle,
-          SButtonStyle.outlined => _buildOutlinedStyle,
-          SButtonStyle.text => _buildTextStyle,
-          SButtonStyle.normal => _buildNormalStyle,
-          SButtonStyle.wrapItem => _buildWrapItemStyle
-        },
+    return IgnorePointer(
+      ignoring: onPressed == null,
+      child: BouncingTapWaraper(
+        child: Padding(
+          padding: padding,
+          child: switch (style) {
+            SButtonStyle.filled => _buildFilledStyle,
+            SButtonStyle.outlined => _buildOutlinedStyle,
+            SButtonStyle.text => _buildTextStyle,
+            SButtonStyle.normal => _buildNormalStyle,
+            SButtonStyle.wrapItem => _buildWrapItemStyle
+          },
+        ),
       ),
     );
   }
@@ -57,7 +60,8 @@ class SButton extends StatelessWidget {
         onPressed: onPressed,
         style: IconButton.styleFrom(
             minimumSize: Size(expand ? double.infinity : 50, 50)),
-        icon: child,);
+        icon: child,
+      );
   Widget get _buildWrapItemStyle => GestureDetector(
         onTap: onPressed,
         child: child,

@@ -10,13 +10,17 @@ import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/common/extensions/hero_animation_extensions.dart';
 import 'package:kt_course/common/extensions/iterable_extension.dart';
+import 'package:kt_course/common/extensions/number_extensions.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
+import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/ui/pages/profile/controller/profile_controller.dart';
 import 'package:kt_course/ui/widgets/avatar/avatar.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
+import 'package:kt_course/ui/widgets/follow_button/controller/follow_button.dart';
+import 'package:kt_course/ui/widgets/follow_view/controller/follow_view_controller.dart';
 
 class ProfilePage extends StatelessWidget
-    with ControllerProvider<ProfileController> {
+    with ControllerProvider<ProfileController>, AuthControllerProvider {
   const ProfilePage({super.key});
 
   @override
@@ -34,18 +38,17 @@ class ProfilePage extends StatelessWidget
           ],
         ),
       ),
-      floatingActionButton:
-          ctrl.isCurrent && ctrl.viewType == ProfileViewType.artist
-              ? SizedBox.square(
-                  dimension: 60,
-                  child: SButton(
-                    onPressed: nav.toUploadMusic,
-                    child: Icon(
-                      Icons.upload_rounded,
-                      color: context.color.onBackground,
-                    ),
-                  ))
-              : null,
+      floatingActionButton: ctrl.isCurrent && ctrl.type == ProfileType.artist
+          ? SizedBox.square(
+              dimension: 60,
+              child: SButton(
+                onPressed: nav.toUploadMusic,
+                child: Icon(
+                  Icons.upload_rounded,
+                  color: context.color.onBackground,
+                ),
+              ))
+          : null,
     );
   }
 
@@ -75,18 +78,15 @@ class ProfilePage extends StatelessWidget
           child: Stack(
             fit: StackFit.expand,
             children: [
-              switch (ctrl.viewType) {
-                ProfileViewType.user => const Avatar(
+              switch (ctrl.type) {
+                ProfileType.user => Avatar.user(
+                    user: ctrl.user!,
                     radius: 0,
                   ).heroTag('avatar'),
-                ProfileViewType.artist => ctrl.artist == null
-                    ? const Avatar(
-                        radius: 0,
-                      )
-                    : Avatar.artist(
-                        artist: ctrl.artist!,
-                        radius: 0,
-                      )
+                ProfileType.artist => Avatar.artist(
+                    artist: ctrl.artist!,
+                    radius: 0,
+                  ).heroTag('avatar_artist')
               },
               _profileInfo
             ],
@@ -110,9 +110,9 @@ class ProfilePage extends StatelessWidget
               // Name
               Observer(builder: (context) {
                 return Text(
-                  '${switch (ctrl.viewType) {
-                    ProfileViewType.user => ctrl.user?.name,
-                    ProfileViewType.artist => ctrl.artist?.name
+                  '${switch (ctrl.type) {
+                    ProfileType.user => ctrl.user?.name,
+                    ProfileType.artist => ctrl.artist?.name
                   }}',
                   style: context.textTheme.titleLarge
                       ?.copyWith(fontWeight: FontWeight.bold),
@@ -123,20 +123,20 @@ class ProfilePage extends StatelessWidget
               ),
 
               /// Email
-              switch (ctrl.viewType) {
-                ProfileViewType.user => Observer(builder: (context) {
-                    return Text(
+              Observer(builder: (context) {
+                return switch (ctrl.type) {
+                  ProfileType.user => Text(
                       '${ctrl.user?.email}',
                       style: context.textTheme.labelLarge,
-                    );
-                  }),
-                ProfileViewType.artist => Observer(builder: (context) {
-                    return Text(
-                      '(${ctrl.user?.name})',
+                    ),
+                  ProfileType.artist => Text(
+                      'listens'.tr(args: [
+                        (ctrl.artist?.totalListenCount ?? 0).decimalFormat
+                      ]),
                       style: context.textTheme.labelLarge,
-                    );
-                  })
-              },
+                    )
+                };
+              }),
               const SizedBox(
                 height: 10,
               ),
@@ -146,17 +146,48 @@ class ProfilePage extends StatelessWidget
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
-                      'num_of_follower'.tr(args: ['0']),
-                      style: context.textTheme.labelLarge,
+                    SButton(
+                      style: SButtonStyle.wrapItem,
+                      expand: false,
+                      onPressed: (ctrl.type != ProfileType.artist
+                                  ? (ctrl.user?.follower ?? 0)
+                                  : (ctrl.artist?.follower ?? 0)) !=
+                              0
+                          ? () {
+                              nav.toFollowView(
+                                  id: ctrl.type != ProfileType.artist
+                                      ? (ctrl.user?.uuid ?? '')
+                                      : (ctrl.artist?.id ?? ''),
+                                  type: FollowViewType.follower);
+                            }
+                          : null,
+                      child: Text(
+                        'num_of_follower'.tr(args: [
+                          '${ctrl.type != ProfileType.artist ? (ctrl.user?.follower ?? 0) : (ctrl.artist?.follower ?? 0)}'
+                        ]),
+                        style: context.textTheme.labelLarge,
+                      ),
                     ),
-                    const SizedBox(
-                      width: 10,
-                    ),
-                    Text(
-                      'num_of_following'.tr(args: ['0']),
-                      style: context.textTheme.labelLarge,
-                    ),
+                    if (ctrl.type != ProfileType.artist)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 8.0),
+                        child: SButton(
+                          style: SButtonStyle.wrapItem,
+                          expand: false,
+                          onPressed: (ctrl.user?.follower ?? 0) != 0
+                              ? () {
+                                  nav.toFollowView(
+                                      id: ctrl.user?.uuid ?? '',
+                                      type: FollowViewType.following);
+                                }
+                              : null,
+                          child: Text(
+                            'num_of_following'
+                                .tr(args: ['${ctrl.user?.following ?? 0}']),
+                            style: context.textTheme.labelLarge,
+                          ),
+                        ),
+                      ),
                   ],
                 );
               }),
@@ -172,12 +203,15 @@ class ProfilePage extends StatelessWidget
       });
 
   Widget get _flowButton => Builder(builder: (context) {
-        return SButton(
-          child: Text(
-            'follow_now'.tr(),
-            style: const TextStyle(fontWeight: FontWeight.bold),
+        final ctrl = controller(context);
+        return Visibility(
+          visible: !controller(context).isCurrent,
+          child: FollowButton(
+            id: ctrl.profile.type == ProfileType.user
+                ? (ctrl.user?.uuid ?? '')
+                : (ctrl.artist?.id ?? ''),
+            type: ctrl.type.name,
           ),
-          onPressed: () {},
         );
       });
 
@@ -186,8 +220,8 @@ class ProfilePage extends StatelessWidget
       );
 
   Widget get _menuButton => Builder(builder: (context) {
-    final ctrl = controller(context);
-    final customMenuCtrl = CustomPopupMenuController();
+        final ctrl = controller(context);
+        final customMenuCtrl = CustomPopupMenuController();
         return CustomPopupMenu(
           controller: customMenuCtrl,
           arrowColor: context.color.background.withOpacity(0.5),
@@ -208,7 +242,7 @@ class ProfilePage extends StatelessWidget
                     sigmaY: 5,
                   ),
                   child: Column(
-                    children: ctrl.viewType.memuOptions
+                    children: ctrl.type.memuOptions
                         .map((e) {
                           return TextButton(
                             onPressed: () {

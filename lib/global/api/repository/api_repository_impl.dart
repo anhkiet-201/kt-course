@@ -9,8 +9,11 @@ import 'package:kt_course/core/firebase/firebase_provider.dart';
 import 'package:kt_course/core/logger/logger.dart';
 import 'package:kt_course/core/model/artist/artist.dart';
 import 'package:kt_course/core/model/device_fcm_token/device_fcm_token.dart';
+import 'package:kt_course/core/model/follow/follow.dart';
+import 'package:kt_course/core/model/native_follow/native_follow.dart';
 import 'package:kt_course/core/model/native_search/native_search.dart';
 import 'package:kt_course/core/model/native_song/native_song.dart';
+import 'package:kt_course/core/model/notification/notification.dart';
 import 'package:kt_course/core/model/pay_intent/pay_intent.dart';
 import 'package:kt_course/core/model/play_list/play_list.dart';
 import 'package:kt_course/core/model/play_list_extra_data/play_list_extra_data.dart';
@@ -21,12 +24,14 @@ import 'package:kt_course/core/model/tags_meta_data/tags_meta_data.dart';
 import 'package:kt_course/core/model/user/user.dart';
 import 'package:kt_course/global/api/repository/api_repository.dart';
 import 'package:kt_course/global/auth/auth_repository_provider.dart';
+import 'package:kt_course/global/firebase_messaging/firebase_messaging.dart';
 
 class ApiRepositoryImpl
     with
         AuthRepositoryProvider,
         FirebaseFireStorageProvider,
-        FirebaseFireStoreProvider
+        FirebaseFireStoreProvider,
+        FirebaseFireFuncProvider
     implements ApiRepository {
   @override
   Future<void> registerAsArtist({required Artist artist}) async {
@@ -241,8 +246,59 @@ class ApiRepositoryImpl
   @override
   Future<void> removelaylist(PlayList playList) =>
       fireStore.removelaylist(playList);
-      
+
   @override
   Future<PlayableList> createPlayablelistWithSingleSong({required Song song}) =>
       fireStore.createPlayablelistWithSingleSong(song: song);
+
+  @override
+  Future<void> followById({required String type, required String id}) async {
+    await func.followById(type: type, id: id);
+    await FCMController.instance.subcribe(id);
+  }
+
+  @override
+  Future<void> unFollowById({required Follow follow}) async {
+    await func.unFollowById(type: follow.type.name, id: follow.id);
+    await FCMController.instance.unSubcribe(follow.followId);
+  }
+
+  @override
+  Future<FirePaginationNativeParse<NativeFollow, Follow>> getFollowerById({
+    required String id,
+    int limit = 20,
+    CursorType<Follow>? cursor,
+  }) =>
+      fireStore.getFollowerById(id: id);
+
+  @override
+  Future<FirePaginationNativeParse<NativeFollow, Follow>> getFollowingById({
+    required String id,
+    int limit = 20,
+    CursorType<Follow>? cursor,
+  }) =>
+      fireStore.getFollowingById(id: id);
+
+  @override
+  Future<Follow?> checkFollowed({required String id}) async {
+    final user = authRepository.user;
+    if (user == null) return null;
+    try {
+      return fireStore.checkFollowed(user: user, followId: id);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
+  Future<void> markNotificationsAsRead({required Notification notification}) =>
+      func.markNotificationsAsRead(id: notification.id);
+
+  @override
+  Stream<QuerySnapshot<Notification>> openNotificationsSream() {
+    if (authRepository.user == null) {
+      throw APIError(messages: ['Login status errro']);
+    }
+    return fireStore.openNotificationsSream(authRepository.user!.uuid);
+  }
 }

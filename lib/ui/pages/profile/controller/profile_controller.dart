@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/app/navigation/navigator_impl.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
+import 'package:kt_course/core/logger/logger.dart';
 import 'package:kt_course/core/model/artist/artist.dart';
 import 'package:kt_course/core/model/user/user.dart';
 import 'package:kt_course/global/api/api_repository_provider.dart';
@@ -18,18 +19,41 @@ class ProfileController = _ProfileControllerBase with _$ProfileController;
 
 abstract class _ProfileControllerBase extends BaseController
     with Store, AuthControllerProvider, ApiRepositoryProvider {
-  final User? _user;
+  @observable
+  User? _user;
 
-  late final Artist? _artist;
+  @observable
+  Artist? _artist;
 
-  final ProfileViewType viewType;
+  ProfileType get type => profile.type;
 
   final scrollController = ScrollController();
 
   @computed
-  User? get user => _user ?? authController.user;
+  User? get user {
+    if (profile is CurrentUserProfile || isCurrent) {
+      return authController.user;
+    }
+    switch (profile) {
+      case UserProfile userProfile:
+        return userProfile.user;
+      default:
+        return _user;
+    }
+  }
 
-  Artist? get artist => _artist;
+  @computed
+  Artist? get artist {
+    if (profile is CurrentUserProfile || isCurrent) {
+      return authController.artist;
+    }
+    switch (profile) {
+      case ArtistProfile artistProfile:
+        return artistProfile.artist;
+      default:
+        return _artist;
+    }
+  }
 
   @readonly
   double _appBarBackgroundProgress = 0.0;
@@ -37,23 +61,59 @@ abstract class _ProfileControllerBase extends BaseController
   @readonly
   bool _isLoading = false;
 
-  bool get isCurrent => _user == null;
-
-  // ignore: unused_element
-  _ProfileControllerBase({User? user, this.viewType = ProfileViewType.user})
-      : _user = user {
-    _initialize(user);
+  bool get isCurrent {
+    return switch (profile) {
+      CurrentUserProfile _ => true,
+      ArtistProfile artistProfile =>
+        artistProfile.artist.id == authController.artist?.id,
+      UserProfile userProfile =>
+        userProfile.user.uuid == authController.user?.uuid,
+      UserProfileByUID userProfileByUID =>
+        userProfileByUID.uid == authController.user?.uuid,
+      _ => false
+    };
   }
 
-  _initialize(User? user) async {
+  final Profile profile;
+
+  // ignore: unused_element
+  _ProfileControllerBase({this.profile = const CurrentUserProfile()}) {
+    _initialize();
+  }
+
+  @action
+  _initialize() async {
     _listenScroll();
-    if (user?.artistId != null) {
-      _isLoading = true;
-      _artist =
-          await apiRepository.getArtistProfileById(id: _user?.artistId ?? '');
-      _isLoading = false;
-    } else {
-      _artist = authController.artist;
+    try {
+      switch (profile) {
+        case CurrentUserProfile _:
+          break;
+        case UserProfile _:
+          if (isCurrent || user?.artistId == null) break;
+          _isLoading = true;
+          _artist =
+              await apiRepository.getArtistProfileById(id: user!.artistId!);
+          _isLoading = false;
+          break;
+        case ArtistProfile _:
+          if (isCurrent || artist?.uid == null) break;
+          _isLoading = true;
+          _user = await apiRepository.getUserByUID(artist!.uid!);
+          _isLoading = false;
+          break;
+        case UserProfileByUID userProfileByUID:
+          if (isCurrent) break;
+          _isLoading = true;
+          _user = await apiRepository.getUserByUID(userProfileByUID.uid);
+          if (_user?.artistId != null) {
+            _artist =
+                await apiRepository.getArtistProfileById(id: _user!.artistId!);
+          }
+          _isLoading = false;
+      }
+    } catch (error) {
+      log.e(error);
+      nav.showSnackBar(error: error);
     }
   }
 
@@ -80,7 +140,31 @@ abstract class _ProfileControllerBase extends BaseController
   FutureOr onDispose() {}
 }
 
-enum ProfileViewType {
+abstract class Profile {
+  final ProfileType type;
+  const Profile(this.type);
+}
+
+class CurrentUserProfile extends Profile {
+  const CurrentUserProfile({ProfileType type = ProfileType.user}) : super(type);
+}
+
+class ArtistProfile extends Profile {
+  final Artist artist;
+  const ArtistProfile({required this.artist}) : super(ProfileType.artist);
+}
+
+class UserProfile extends Profile {
+  final User user;
+  const UserProfile({required this.user}) : super(ProfileType.user);
+}
+
+class UserProfileByUID extends Profile {
+  final String uid;
+  const UserProfileByUID({required this.uid}) : super(ProfileType.user);
+}
+
+enum ProfileType {
   user,
   artist;
 

@@ -1,14 +1,17 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
+import 'package:kt_course/gen/assets.gen.dart';
 import 'package:kt_course/ui/widgets/pagination_view/controller/pagination_view_controller.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:lottie/lottie.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
-class PaginationView<T> extends StatelessWidget {
-  final PaginationViewController<T> controller;
+class PaginationView<T, C> extends StatelessWidget {
+  final PaginationViewController<T, C> controller;
   final Widget Function(
     BuildContext context,
     int index,
@@ -137,8 +140,20 @@ class PaginationView<T> extends StatelessWidget {
         child: Builder(builder: (context) {
           return SizedBox(
             height: context.height * 0.8,
-            child: const Center(
-              child: Text('Empty'),
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Lottie.asset(Assets.lotties.emptySearch),
+                  Text(
+                    'empty'.tr(),
+                    style: context.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: context.color.onBackground.withOpacity(0.5),
+                    ),
+                  )
+                ],
+              ),
             ),
           );
         }),

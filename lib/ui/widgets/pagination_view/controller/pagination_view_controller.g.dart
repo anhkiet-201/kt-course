@@ -8,7 +8,8 @@ part of 'pagination_view_controller.dart';
 
 // ignore_for_file: non_constant_identifier_names, unnecessary_brace_in_string_interps, unnecessary_lambdas, prefer_expression_function_bodies, lines_longer_than_80_chars, avoid_as, avoid_annotating_with_dynamic, no_leading_underscores_for_local_identifiers
 
-mixin _$PaginationViewController<T> on _PaginationViewControllerBase<T>, Store {
+mixin _$PaginationViewController<T, C>
+    on _PaginationViewControllerBase<T, C>, Store {
   Computed<bool>? _$shouldShowLoadmoreComputed;
 
   @override
@@ -20,16 +21,16 @@ mixin _$PaginationViewController<T> on _PaginationViewControllerBase<T>, Store {
   late final _$_cursorAtom =
       Atom(name: '_PaginationViewControllerBase._cursor', context: context);
 
-  QueryDocumentSnapshot<T>? get cursor {
+  QueryDocumentSnapshot<C>? get cursor {
     _$_cursorAtom.reportRead();
     return super._cursor;
   }
 
   @override
-  QueryDocumentSnapshot<T>? get _cursor => cursor;
+  QueryDocumentSnapshot<C>? get _cursor => cursor;
 
   @override
-  set _cursor(QueryDocumentSnapshot<T>? value) {
+  set _cursor(QueryDocumentSnapshot<C>? value) {
     _$_cursorAtom.reportWrite(value, super._cursor, () {
       super._cursor = value;
     });

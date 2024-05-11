@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/core/model/artist/artist.dart';
 import 'package:kt_course/core/model/user/user.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
@@ -36,8 +37,21 @@ class Avatar extends StatelessWidget with AuthControllerProvider {
         url: _url ?? authController.user?.avatar,
         width: size,
         height: size,
+        errorView: _error,
         borderRadius: BorderRadius.circular(radius),
       );
     });
   }
+
+  Widget get _error => Builder(builder: (context) {
+        return SizedBox(
+          width: size,
+          height: size,
+          child: Icon(
+            Icons.person,
+            size: size ?? 50,
+            color: context.color.primary,
+          ),
+        );
+      });
 }

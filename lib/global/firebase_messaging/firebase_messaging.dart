@@ -19,7 +19,6 @@ class FCMController with ApiRepositoryProvider {
       FlutterLocalNotificationsPlugin();
 
   /// Instance of DeviceInfoPlugin for retrieving device information
-  
 
   /// Initializes FCM by retrieving the token and setting up message listening
   Future<void> init() async {
@@ -30,6 +29,11 @@ class FCMController with ApiRepositoryProvider {
 
   /// Fetches the FCM token and potentially stores it in Firestore
   Future<void> _initFCMToken() async {
+    _flutterLocalNotificationsPlugin
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
+        ?.requestNotificationsPermission();
+
     /// Get the current FCM token
     final fcmToken = await FirebaseMessaging.instance.getToken();
     if (fcmToken == null) return;
@@ -80,4 +84,10 @@ class FCMController with ApiRepositoryProvider {
       await apiRepository.pushFCMToken(fcm);
     });
   }
+
+  Future<void> subcribe(String topic) =>
+      FirebaseMessaging.instance.subscribeToTopic(topic);
+
+  Future<void> unSubcribe(String topic) =>
+      FirebaseMessaging.instance.unsubscribeFromTopic(topic);
 }

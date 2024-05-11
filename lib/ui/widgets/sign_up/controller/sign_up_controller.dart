@@ -170,7 +170,7 @@ abstract class _SignUpControllerBase extends BaseController
       password: passwordController.text,
       name: nameController.text,
       age: ageController.text,
-      gender: _selectedGender?.title ?? '',
+      gender: _selectedGender,
     );
     _isLoading = false;
   }

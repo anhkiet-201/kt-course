@@ -13,23 +13,23 @@ part 'user.g.dart';
 
 @freezed
 class User with _$User {
-
   // ignore: invalid_annotation_target
   @JsonSerializable(explicitToJson: true)
   const factory User({
-      required String email,
-      required String name,
-      required String uuid,
-      String? stripeId,
-      String? stripeLink,
-      String? avatar,
-      String? phone,
-      int? age,
-      String? artistId,
-      Gender? gender,
-      UserSubscription? subscription,
+    required String email,
+    required String name,
+    required String uuid,
+    @Default(0) int following,
+    @Default(0) int follower,
+    String? stripeId,
+    String? stripeLink,
+    String? avatar,
+    String? phone,
+    int? age,
+    String? artistId,
+    Gender? gender,
+    UserSubscription? subscription,
   }) = _User;
 
-  factory User.fromJson(Map<String, dynamic> json)
-      => _$UserFromJson(json);
+  factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
 }

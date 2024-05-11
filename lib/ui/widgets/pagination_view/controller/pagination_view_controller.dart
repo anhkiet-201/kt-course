@@ -13,18 +13,18 @@ import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
 part 'pagination_view_controller.g.dart';
 
-class PaginationViewController<T> = _PaginationViewControllerBase<T>
+class PaginationViewController<T, C> = _PaginationViewControllerBase<T, C>
     with _$PaginationViewController;
 
-abstract class _PaginationViewControllerBase<T> extends BaseController
+abstract class _PaginationViewControllerBase<T, C> extends BaseController
     with Store {
-  final Future<FirePagination<T>> Function(CursorType<T>? cursor) dataCallable;
+  final PaginationDataCallable<T, C> paginationDataCallable;
   late final ScrollController scrollController;
   final bool enablePullDown;
   final bool enablePullUp;
 
   @readonly
-  CursorType<T>? _cursor;
+  CursorType<C>? _cursor;
 
   @readonly
   ObservableList<T> _data = ObservableList();
@@ -39,12 +39,10 @@ abstract class _PaginationViewControllerBase<T> extends BaseController
   bool get shouldShowLoadmore => _cursor != null || _isLoadingMore;
 
   _PaginationViewControllerBase({
-    required Future<FirePagination<T>> Function(
-      CursorType<T>? cursor,
-    ) callableFunc,
+    required this.paginationDataCallable,
     this.enablePullDown = true,
     this.enablePullUp = true,
-  }) : dataCallable = callableFunc {
+  }) {
     _initialize();
   }
 
@@ -60,9 +58,9 @@ abstract class _PaginationViewControllerBase<T> extends BaseController
   @action
   Future<void> _scrollListen() async {}
 
-  Future<List<T>> _onLoadData({CursorType<T>? cursor}) async {
+  Future<List<T>> _onLoadData({CursorType<C>? cursor}) async {
     try {
-      final response = await dataCallable(cursor);
+      final response = await paginationDataCallable.execute(cursor: cursor);
       _cursor = response.cursor;
       return response.data;
     } catch (error) {
@@ -119,4 +117,43 @@ abstract class _PaginationViewControllerBase<T> extends BaseController
 
   @override
   FutureOr onDispose() {}
+}
+
+abstract interface class PaginationDataCallable<T, C> {
+  const PaginationDataCallable();
+  Future<_PaginationData<T, C>> execute({required CursorType<C>? cursor});
+}
+
+class FirePaginationData<T> extends PaginationDataCallable<T, T> {
+  final Future<FirePagination<T>> Function(CursorType<T>? cursor) dataCallable;
+
+  const FirePaginationData({required this.dataCallable});
+
+  @override
+  Future<_PaginationData<T, T>> execute({required CursorType? cursor}) async {
+    final x = await dataCallable(cursor as CursorType<T>?);
+    return _PaginationData(data: x.data, cursor: cursor);
+  }
+}
+
+class FireNativePaginationData<T, C> extends PaginationDataCallable<T, C> {
+  final Future<FirePaginationNativeParse<T, C>> Function(CursorType<C>? cursor)
+      dataCallable;
+
+  const FireNativePaginationData({required this.dataCallable});
+
+  @override
+  Future<_PaginationData<T, C>> execute({required CursorType? cursor}) async {
+    final x = await dataCallable(cursor as CursorType<C>?);
+    return _PaginationData(data: x.data, cursor: cursor);
+  }
+}
+
+class _PaginationData<T, C> {
+  final List<T> data;
+  final CursorType<C>? cursor;
+  const _PaginationData({
+    required this.data,
+    required this.cursor,
+  });
 }

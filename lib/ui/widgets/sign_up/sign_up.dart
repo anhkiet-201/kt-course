@@ -354,7 +354,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
                           ),
                         )
                       : Text(
-                          'Tạo tài khoản',
+                          'create_new_account'.tr(),
                           style: context.textTheme.labelLarge?.copyWith(
                             color: context.color.background,
                             fontWeight: FontWeight.bold,

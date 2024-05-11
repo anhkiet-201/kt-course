@@ -23,14 +23,18 @@ class ManageUploadedSongsController = _ManageUploadedSongsControllerBase
 
 abstract class _ManageUploadedSongsControllerBase extends BaseController
     with Store, ApiRepositoryProvider {
-  late final PaginationViewController<Song> paginationController;
+  late final PaginationViewController<Song, Song> paginationController;
 
   _ManageUploadedSongsControllerBase() {
     _initialize();
   }
 
   _initialize() {
-    paginationController = PaginationViewController(callableFunc: _loadData);
+    paginationController = PaginationViewController(
+      paginationDataCallable: FirePaginationData(
+        dataCallable: _loadData,
+      ),
+    );
   }
 
   Future<FirePagination<Song>> _loadData(CursorType<Song>? cursor) {

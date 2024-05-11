@@ -4,6 +4,7 @@ import 'dart:async';
 
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
+import 'package:kt_course/ui/pages/profile/controller/profile_controller.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
 part 'account_controller.g.dart';
@@ -17,7 +18,7 @@ abstract class _AccountControllerBase extends BaseController
       nav.toArtistRegister();
       return;
     }
-    nav.toArtistProfile();
+    nav.toProfile(profile: const CurrentUserProfile(type: ProfileType.artist));
   }
 
   void openProfile() => nav.toProfile();

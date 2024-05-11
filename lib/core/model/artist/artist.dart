@@ -18,7 +18,11 @@ class Artist with _$Artist {
     required String id,
     String? uid,
     required String name,
+    @Default(0) int following,
+    @Default(0) int follower,
     required String thumbnail,
+    @Default(0)
+    int totalListenCount,
     String? description,
   }) = _Artist;
 

@@ -125,7 +125,7 @@ mixin _$AuthController on _AuthControllerBase, Store {
       required String password,
       required String name,
       required String age,
-      required String gender}) {
+      required Gender? gender}) {
     return _$signUpAsyncAction.run(() => super.signUp(
         email: email,
         password: password,
