@@ -84,7 +84,7 @@ class NavigationDefine with AuthControllerProvider {
   toHome() {
     _navigator.push(
       Provider(
-        create: (_) => HomeController()..initalize(),
+        create: (_) => HomeController(),
         child: const HomePage(),
       ),
       type: PushType.replaceAll,

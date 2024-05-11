@@ -133,5 +133,7 @@
     "available_to": "Available to: {}",
     "num_of_follower": "{} Follower",
     "num_of_following": "{} Following",
-    "listens": "{} Listens"
+    "listens": "{} Listens",
+    "no_notifications": "No Notifications.",
+    "empty": "Empty!"
 }

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:jiffy/jiffy.dart';
@@ -41,7 +42,7 @@ class SNotifications extends StatelessWidget
               children: [
                 Lottie.asset(Assets.lotties.emptySearch),
                 Text(
-                  'No Notifications.',
+                  'no_notifications'.tr(),
                   style: context.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: context.color.onBackground.withOpacity(0.5),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
 import 'package:kt_course/core/model/native_follow/native_follow.dart';
 import 'package:kt_course/ui/widgets/avatar/avatar.dart';
+import 'package:kt_course/ui/widgets/follow_button/controller/follow_button.dart';
 import 'package:kt_course/ui/widgets/follow_view/controller/follow_view_controller.dart';
 import 'package:kt_course/ui/widgets/pagination_view/pagination_view.dart';
 
@@ -11,11 +12,14 @@ class FollowView extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
-    return PaginationView(
-      controller: controller(context).paginationController,
-      listItemBuilder: (_, __, follow) {
-        return _buildFollowItem(follow);
-      },
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: PaginationView(
+        controller: controller(context).paginationController,
+        listItemBuilder: (_, __, follow) {
+          return _buildFollowItem(follow);
+        },
+      ),
     );
   }
 
@@ -33,9 +37,26 @@ class FollowView extends StatelessWidget
       _ => ''
     };
     return SizedBox(
-      height: 60,
+      height: 50,
       child: Row(
-        children: [avatar, Text(name), const Spacer()],
+        children: [
+          avatar,
+          const SizedBox(
+            width: 8,
+          ),
+          Text(
+            name,
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const Spacer(),
+          FollowButton(
+            id: followId,
+            type: follow.type.name,
+            style: FollowButonStyle.small,
+          )
+        ],
       ),
     );
   }
