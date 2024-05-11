@@ -1,4 +1,5 @@
 import 'package:kt_course/core/base/repository/base_repository.dart';
+import 'package:kt_course/core/model/gender/gender.dart';
 import 'package:kt_course/core/model/user/user.dart';
 
 abstract class LoginMethodProvider {}
@@ -32,7 +33,7 @@ abstract interface class AuthRepository extends BaseRepository {
     required String password,
     required String name,
     required int age,
-    required String gender
+    required Gender? gender
   });
 
   Future<void> sync();

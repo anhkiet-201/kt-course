@@ -2,6 +2,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:kt_course/core/base/exception/api_error.dart';
 import 'package:kt_course/core/firebase/extensions/firebase_call.dart';
+import 'package:kt_course/core/model/gender/gender.dart';
+import 'package:kt_course/core/model/user/user.dart' as model;
 
 class FirebaseFireAuth {
   final _auth = FirebaseAuth.instance;
@@ -36,17 +38,26 @@ class FirebaseFireAuth {
     }
   }
 
-  Future<User?> signUp(
+  Future<model.User?> signUp(
       {required String email,
       required String password,
       required String name,
       required int age,
-      required String gender}) async {
+      required Gender? gender}) async {
     return await call(() async {
       final credential = await _auth.createUserWithEmailAndPassword(
           email: email, password: password);
-      await credential.user?.updateDisplayName(name);
-      return credential.user;
+      if (credential.user == null) {
+        return null;
+      }
+      await credential.user!.updateDisplayName(name);
+      return model.User(
+        email: credential.user!.email!,
+        name: credential.user!.displayName!,
+        uuid: credential.user!.uid,
+        age: age,
+        gender: gender,
+      );
     });
   }
 

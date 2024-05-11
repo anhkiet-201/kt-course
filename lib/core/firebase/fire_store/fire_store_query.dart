@@ -40,7 +40,7 @@ class FirebaseFireStoreQuery
 
   /// Use for add new or update user data
   Future<void> addUser(User user) async {
-    await call(() => _userCollection.doc(user.uuid).set(user, SetOptions()));
+    await call(() => _userCollection.doc(user.uuid).set(user, SetOptions(merge: true)));
   }
 
   Future<void> pushFCMToken({required DeviceFcmToken deviceFcmToken}) async {

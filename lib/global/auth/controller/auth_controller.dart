@@ -6,6 +6,7 @@ import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/core/data/local/hive_storage/local_storage_provider.dart';
 import 'package:kt_course/core/logger/logger.dart';
 import 'package:kt_course/core/model/artist/artist.dart';
+import 'package:kt_course/core/model/gender/gender.dart';
 import 'package:kt_course/core/model/user/user.dart';
 import 'package:kt_course/core/model/user_subscription/user_subscription.dart';
 import 'package:kt_course/global/api/api_repository_provider.dart';
@@ -131,7 +132,7 @@ abstract class _AuthControllerBase extends BaseController
       required String password,
       required String name,
       required String age,
-      required String gender}) async {
+      required Gender? gender}) async {
     try {
       await authRepository.signUp(
           email: email,
