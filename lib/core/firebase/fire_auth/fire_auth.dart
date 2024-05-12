@@ -52,8 +52,8 @@ class FirebaseFireAuth {
       }
       await credential.user!.updateDisplayName(name);
       return model.User(
-        email: credential.user!.email!,
-        name: credential.user!.displayName!,
+        email: email,
+        name: name,
         uuid: credential.user!.uid,
         age: age,
         gender: gender,
