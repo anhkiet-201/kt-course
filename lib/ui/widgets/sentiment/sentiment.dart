@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:insta_image_viewer/insta_image_viewer.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:kt_course/common/color/color.dart';
@@ -8,21 +9,45 @@ import 'package:kt_course/common/extensions/iterable_extension.dart';
 import 'package:kt_course/core/model/native_profile/native_profile.dart';
 import 'package:kt_course/core/model/native_sentiment/native_sentiment.dart';
 import 'package:kt_course/core/model/sentiment_media/sentiment_media.dart';
+import 'package:kt_course/core/model/sentiment_profile_data/sentiment_profile_data.dart';
 import 'package:kt_course/global/api/api_repository_provider.dart';
 import 'package:kt_course/global/demo_player/demo_player_controller_provider.dart';
 import 'package:kt_course/ui/widgets/avatar/avatar.dart';
+import 'package:kt_course/ui/widgets/button/s_button.dart';
 import 'package:kt_course/ui/widgets/makeup_text/makeup_text.dart';
 import 'package:kt_course/ui/widgets/placeholder/s_placeholder.dart';
+import 'package:kt_course/ui/widgets/sentiment/controller/sentiment_controller.dart';
 import 'package:kt_course/ui/widgets/sentiment_song_media/sentiment_song_media.dart';
+import 'package:provider/provider.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
-class Sentiment extends StatelessWidget
-    with ApiRepositoryProvider, DemoPlayerControllerProvider {
-  const Sentiment({
+class SentimentWidget extends StatelessWidget {
+  const SentimentWidget({
     super.key,
     required this.nativeSentiment,
+    required this.profile,
   });
   final NativeSentiment nativeSentiment;
+  final SentimentProfileData profile;
+
+  @override
+  Widget build(BuildContext context) {
+    final ctrl =
+        SentimentController(nativeSentiment: nativeSentiment, profile: profile);
+    return Provider(
+      create: (_) => ctrl,
+      child: _Sentiment(ctrl),
+    );
+  }
+}
+
+class _Sentiment extends StatelessWidget
+    with ApiRepositoryProvider, DemoPlayerControllerProvider {
+  final SentimentController ctrl;
+  const _Sentiment(this.ctrl);
+
+  NativeSentiment get nativeSentiment => ctrl.nativeSentiment;
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -217,23 +242,47 @@ class Sentiment extends StatelessWidget
         padding: const EdgeInsets.only(left: 88, right: 16, top: 8, bottom: 8),
         child: Row(
           children: [
-            _buildReactionButton(
-                text: '${nativeSentiment.metaData.totalReaction}',
-                icon: CupertinoIcons.suit_heart),
+            Observer(
+              builder: (context) {
+                return _buildReactionButton(
+                  text: '${ctrl.reactionCount}',
+                  icon: ctrl.isReacted ? CupertinoIcons.heart_fill : CupertinoIcons.suit_heart,
+                  iconColor: ctrl.isReacted ? Colors.redAccent : null,
+                  onPressed: () {
+                    if (ctrl.isReacted) {
+                      ctrl.removeReaction();
+                    } else {
+                      ctrl.addReaction();
+                    }
+                  },
+                );
+              }
+            ),
             _buildReactionButton(
                 text: '${nativeSentiment.metaData.totalComment}',
-                icon: CupertinoIcons.chat_bubble)
+                icon: CupertinoIcons.chat_bubble,
+                onPressed: () {})
           ],
         ),
       );
 
-  Widget _buildReactionButton({required String text, required IconData icon}) {
+  Widget _buildReactionButton({
+    required String text,
+    required IconData icon,
+    required Function()? onPressed,
+    Color? iconColor,
+  }) {
     return Builder(builder: (context) {
       return Row(
         children: [
-          Icon(
-            icon,
-            color: context.color.onBackground,
+          SButton(
+            expand: false,
+            style: SButtonStyle.wrapItem,
+            onPressed: onPressed,
+            child: Icon(
+              icon,
+              color: iconColor ?? context.color.onBackground,
+            ),
           ),
           const SizedBox(
             width: 4,

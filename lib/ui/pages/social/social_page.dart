@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
+import 'package:kt_course/core/model/sentiment_profile_data/sentiment_profile_data.dart';
+import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/ui/pages/social/controller/social_controller.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
 import 'package:kt_course/ui/widgets/pagination_view/pagination_view.dart';
@@ -11,7 +13,7 @@ import 'package:kt_course/ui/widgets/sentiment/sentiment.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 class SocialPage extends StatelessWidget
-    with ControllerProvider<SocialController> {
+    with ControllerProvider<SocialController>, AuthControllerProvider {
   const SocialPage({super.key});
 
   @override
@@ -32,8 +34,11 @@ class SocialPage extends StatelessWidget
         child: PaginationView(
           controller: ctrl.paginationController,
           listItemBuilder: (_, __, data) {
-            return Sentiment(
+            return SentimentWidget(
               nativeSentiment: data,
+              profile: SentimentProfileData(
+                profileId: authController.user!.uuid
+              ),
             );
           },
         ),

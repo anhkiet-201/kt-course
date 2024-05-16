@@ -24,11 +24,13 @@ import 'package:kt_course/core/model/play_list/play_list.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
 import 'package:kt_course/core/model/sentiment/sentiment.dart';
 import 'package:kt_course/core/model/sentiment_profile_data/sentiment_profile_data.dart';
+import 'package:kt_course/core/model/sentiment_reaction/sentiment_reaction.dart';
 import 'package:kt_course/core/model/song/song.dart';
 import 'package:kt_course/core/model/song_meta_data/song_meta_data.dart';
 import 'package:kt_course/core/model/subscription_plans/subscription_plans.dart';
 import 'package:kt_course/core/model/tags_meta_data/tags_meta_data.dart';
 import 'package:kt_course/core/model/user/user.dart';
+import 'package:uuid/v8.dart';
 
 part 'fire_store_path.dart';
 part 'song_and_query.dart';
@@ -687,6 +689,7 @@ class FirebaseFireStoreQuery
   Future<FirePaginationNativeParse<NativeSentiment, Sentiment>> getSentiments({
     CursorType<Sentiment>? cursor,
     int limit = 20,
+    required SentimentProfileData profileData,
   }) async {
     final sentiments = await call(() => _sentimentCollection
         .orderBy(
@@ -700,6 +703,10 @@ class FirebaseFireStoreQuery
     final nativeSentiment = <NativeSentiment>[];
     for (var sentiment in sentiments.data) {
       NativeProfile profile;
+      final reaction = await getSentimentReaction(
+        profile: profileData,
+        sentiment: sentiment,
+      );
       if (sentiment.profile.type == SentimentProfileType.user) {
         final user = await getUserByUID(sentiment.profile.profileId);
         if (user == null) {
@@ -714,8 +721,11 @@ class FirebaseFireStoreQuery
         }
         profile = ArtistNativeProfile(data: artist);
       }
-      nativeSentiment
-          .add(NativeSentiment(sentiment: sentiment, profile: profile));
+      nativeSentiment.add(NativeSentiment(
+        sentiment: sentiment,
+        profile: profile,
+        reaction: reaction,
+      ));
     }
     return FirePaginationNativeParse(
         cursor: sentiments.cursor, data: nativeSentiment);
@@ -728,6 +738,50 @@ class FirebaseFireStoreQuery
         return null;
       }
       return await _getNativeSong(song: song);
+    });
+  }
+
+  Future<SentimentReaction> addReaction({
+    required SentimentProfileData profile,
+    required Sentiment sentiment,
+  }) async {
+    final reaction = SentimentReaction(
+      id: const UuidV8().generate(),
+      profile: profile,
+      createAt: DateTime.now().millisecondsSinceEpoch,
+      updatedAt: DateTime.now().millisecondsSinceEpoch,
+    );
+    await call(() async {
+      final ref = _sentimentCollection.doc(sentiment.id);
+      await ref.collection('reactions').doc(reaction.id).add(
+            reaction.toJson(),
+          );
+    });
+    return reaction;
+  }
+
+  Future<void> removeReaction({
+    required SentimentReaction reaction,
+    required Sentiment sentiment,
+  }) async {
+    return await call(() async {
+      final ref = _sentimentCollection.doc(sentiment.id);
+      await ref.collection('reactions').doc(reaction.id).delete();
+    });
+  }
+
+  Future<SentimentReaction?> getSentimentReaction({
+    required SentimentProfileData profile,
+    required Sentiment sentiment,
+  }) {
+    return call(() async {
+      final data = await _sentimentCollection
+          .doc(sentiment.id)
+          .collection('reactions')
+          .where('profile.profileId', isEqualTo: profile.profileId)
+          .getPagination(limit: 1);
+      if (data.data.isEmpty) return null;
+      return SentimentReaction.fromJson(data.data.first);
     });
   }
 }

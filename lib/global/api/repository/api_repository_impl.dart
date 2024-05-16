@@ -20,6 +20,8 @@ import 'package:kt_course/core/model/play_list/play_list.dart';
 import 'package:kt_course/core/model/play_list_extra_data/play_list_extra_data.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
 import 'package:kt_course/core/model/sentiment/sentiment.dart';
+import 'package:kt_course/core/model/sentiment_profile_data/sentiment_profile_data.dart';
+import 'package:kt_course/core/model/sentiment_reaction/sentiment_reaction.dart';
 import 'package:kt_course/core/model/song/song.dart';
 import 'package:kt_course/core/model/subscription_plans/subscription_plans.dart';
 import 'package:kt_course/core/model/tags_meta_data/tags_meta_data.dart';
@@ -317,12 +319,43 @@ class ApiRepositoryImpl
   Future<FirePaginationNativeParse<NativeSentiment, Sentiment>> getSentiments({
     CursorType<Sentiment>? cursor,
     int limit = 20,
+    required SentimentProfileData profile,
   }) =>
       fireStore.getSentiments(
         cursor: cursor,
         limit: limit,
+        profileData: profile,
       );
 
   @override
-  Future<NativeSong?> getNativeSongById(String id) => fireStore.getNativeSongById(id);
+  Future<NativeSong?> getNativeSongById(String id) =>
+      fireStore.getNativeSongById(id);
+
+  @override
+  Future<SentimentReaction> addReaction({
+    required SentimentProfileData profile,
+    required Sentiment sentiment,
+  }) {
+    return fireStore.addReaction(profile: profile, sentiment: sentiment);
+  }
+
+  @override
+  Future<SentimentReaction?> getSentimentReaction({
+    required SentimentProfileData profile,
+    required Sentiment sentiment,
+  }) =>
+      fireStore.getSentimentReaction(
+        profile: profile,
+        sentiment: sentiment,
+      );
+
+  @override
+  Future<void> removeReaction({
+    required SentimentReaction reaction,
+    required Sentiment sentiment,
+  }) =>
+      fireStore.removeReaction(
+        reaction: reaction,
+        sentiment: sentiment,
+      );
 }
