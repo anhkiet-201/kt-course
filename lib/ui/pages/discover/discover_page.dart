@@ -14,9 +14,6 @@ import 'package:kt_course/ui/widgets/avatar/avatar.dart';
 import 'package:kt_course/ui/widgets/bouncing_tap_wrapper/bouncing_tap_wrapper.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
 import 'package:kt_course/ui/widgets/card/listened_recently.dart';
-import 'package:kt_course/ui/widgets/common/bottom_spacing.dart';
-import 'package:kt_course/ui/widgets/discover_recommended_section/controller/discover_section_controller.dart';
-import 'package:kt_course/ui/widgets/discover_recommended_section/discover_recommended_section.dart';
 import 'package:kt_course/ui/widgets/staggered_list/staggered_list.dart';
 
 class DiscoverPage extends StatelessWidget
@@ -45,15 +42,15 @@ class DiscoverPage extends StatelessWidget
                     child: Column(
                       children: [
                         _listenedRecentlyList,
-                        DiscoverRecommendedSection(
-                          discoverSectionType:
-                              DiscoverSectionType.hotWithin7Days,
-                        ),
-                        DiscoverRecommendedSection(
-                          discoverSectionType:
-                              DiscoverSectionType.addedPlaylistmost,
-                        ),
-                        const BottomSpacing(),
+                        // DiscoverRecommendedSection(
+                        //   discoverSectionType:
+                        //       DiscoverSectionType.hotWithin7Days,
+                        // ),
+                        // DiscoverRecommendedSection(
+                        //   discoverSectionType:
+                        //       DiscoverSectionType.addedPlaylistmost,
+                        // ),
+                        // const BottomSpacing(),
                       ],
                     ),
                   );
@@ -77,7 +74,7 @@ class DiscoverPage extends StatelessWidget
                     style: SButtonStyle.wrapItem,
                     expand: false,
                     onPressed: controller(context).showAccountSheet,
-                    child: const Avatar().heroTag('avatar'),
+                    child: const Avatar(size: 46,).heroTag('avatar'),
                   ),
                   const SizedBox(
                     width: 4,

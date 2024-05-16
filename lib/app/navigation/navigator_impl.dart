@@ -80,15 +80,13 @@ class NavigatorImpl implements nav.Navigator {
                       ),
                       const SizedBox(width: 10),
                       Expanded(
-                        child: Builder(
-                          builder: (context) {
-                            return Text(
-                              parseMessage?.tr(context: context) ?? '',
-                              style: const TextStyle(
-                                  color: Colors.white, fontSize: 16),
-                            );
-                          }
-                        ),
+                        child: Builder(builder: (context) {
+                          return Text(
+                            parseMessage?.tr(context: context) ?? '',
+                            style: const TextStyle(
+                                color: Colors.white, fontSize: 16),
+                          );
+                        }),
                       ),
                     ],
                   ),
@@ -194,5 +192,44 @@ class NavigatorImpl implements nav.Navigator {
         );
       },
     );
+  }
+
+  @override
+  Future<T?>? showCustomDialog<T>({required Widget content}) {
+    final context = nav.Navigator.globalContext;
+    if (context == null) return null;
+    return showDialog<T>(
+        context: context,
+        builder: (_) {
+          return AlertDialog(
+            backgroundColor: Colors.transparent,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+            shadowColor: Colors.transparent,
+            elevation: 0,
+            contentPadding: EdgeInsets.zero,
+            insetPadding: EdgeInsets.zero,
+            content: DecoratedBox(
+              decoration: BoxDecoration(
+                color: Colors.black38,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: Colors.transparent,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: content,
+                  ),
+                ),
+              ),
+            ),
+          );
+        });
   }
 }

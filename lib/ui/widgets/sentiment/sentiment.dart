@@ -1,184 +1,245 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
+import 'package:insta_image_viewer/insta_image_viewer.dart';
+import 'package:jiffy/jiffy.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
+import 'package:kt_course/common/extensions/iterable_extension.dart';
+import 'package:kt_course/core/model/native_profile/native_profile.dart';
+import 'package:kt_course/core/model/native_sentiment/native_sentiment.dart';
+import 'package:kt_course/core/model/sentiment_media/sentiment_media.dart';
+import 'package:kt_course/global/api/api_repository_provider.dart';
+import 'package:kt_course/global/demo_player/demo_player_controller_provider.dart';
 import 'package:kt_course/ui/widgets/avatar/avatar.dart';
-import 'package:kt_course/ui/widgets/button/s_button.dart';
+import 'package:kt_course/ui/widgets/common/keep_alive_page.dart';
 import 'package:kt_course/ui/widgets/image/s_image.dart';
 import 'package:kt_course/ui/widgets/makeup_text/makeup_text.dart';
+import 'package:kt_course/ui/widgets/placeholder/s_placeholder.dart';
+import 'package:kt_course/ui/widgets/sentiment_song_media/sentiment_song_media.dart';
+import 'package:visibility_detector/visibility_detector.dart';
 
-class Sentiment extends StatelessWidget {
-  const Sentiment({super.key});
-
+class Sentiment extends StatelessWidget
+    with ApiRepositoryProvider, DemoPlayerControllerProvider {
+  const Sentiment({
+    super.key,
+    required this.nativeSentiment,
+  });
+  final NativeSentiment nativeSentiment;
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(left: 16, right: 16, top: 16),
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(
-            color: context.color.onBackground.withOpacity(0.3)
-          )
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _avatar,
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _name,
+                    _content,
+                  ],
+                ),
+              )
+            ],
+          ),
+        ),
+        _images,
+        _sentimentPlayer,
+        _reactionBar,
+        const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16),
+          child: Divider(),
         )
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SizedBox.square(dimension: 50, child: Avatar()),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(left: 16, top: 8, bottom: 16),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _name,
-                  _content,
-                  _sentimentPlayer,
-                  _reactionBar,
-                ],
-              ),
-            ),
-          )
-        ],
-      ),
+      ],
     );
   }
 
-  Widget get _name => Builder(builder: (context) {
-        return Row(
-          children: [
-            Text(
-              'kimchi.a',
-              style: context.textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(
-              width: 8,
-            ),
-            Text(
-              '8 giờ',
-              style: context.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: context.color.onBackground.withOpacity(0.5)),
-            )
-          ],
+  Widget get _avatar => Builder(builder: (context) {
+        final avatar = switch (nativeSentiment.profile) {
+          UserNativeProfile user => Avatar.user(user: user.data),
+          ArtistNativeProfile artist => Avatar.artist(artist: artist.data),
+          _ => null
+        };
+        return SizedBox.square(
+          dimension: 50,
+          child: avatar,
         );
       });
 
-
-  Widget get _content => Builder(
-    builder: (context) {
-        var texts = 
-'''【脂肪燃焼！無限酢キャベツ】
-【材料】(2〜3人前)
-キャベツ　1/2玉
-わかめ　大さじ2
-めんつゆ、お酢　大さじ2ずつ
-砂糖、ごま油　小さじ1ずつ
-ごま　お好みの量
-※塩昆布やノンオイルツナ缶、ラー油を足すのもおすすめ！
-【作り方】 #hello
-https://chat.zalo.me/
-①キャベツをざく切りにし、わかめと水を入れ、ラップして600W3分チン（500Wなら3分40秒）して水気を切る
-②①に調味料、ごまを入れて軽く混ぜたら完成
-⭐️一晩漬けるとより痩せ効果UP＆味も染みて美味しい🙆‍♂️
-酢キャベツには
-内臓脂肪の燃焼や
-血糖値の急上昇を抑える働きがあります😳
-#c #sfds #fsf_dfs
-''';
-            // print(texts);
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Column(
-          children: [
-          MakeupText(text: texts),
-          SImage(
-            url: 'https://images.squarespace-cdn.com/content/v1/5fd56e513c1f6275809ed7d1/1633502681708-2N00GGCCYRTPVONA8KBF/Cranky+cat.PNG',
-            borderRadius: BorderRadius.circular(5),
-          )
-          ],
-        ),
-      );
-    }
-  );
-
-  Widget get _sentimentPlayer => Builder(builder: (context) {
-        return Container(
-          margin: const EdgeInsets.symmetric(vertical: 16),
-          height: 66,
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: Color.lerp(context.color.background, SColors.cardContainer, 0.5),
-            borderRadius: BorderRadius.circular(5)
-          ),
+  Widget get _name => Builder(builder: (context) {
+        final name = switch (nativeSentiment.profile) {
+          UserNativeProfile user => user.data.name,
+          ArtistNativeProfile artist => artist.data.name,
+          _ => ''
+        };
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
-              SizedBox.square(
-                dimension: 50,
-                child: SImage(
-                  url:
-                      'https://images.squarespace-cdn.com/content/v1/5fd56e513c1f6275809ed7d1/1633502681708-2N00GGCCYRTPVONA8KBF/Cranky+cat.PNG',
-                  borderRadius: BorderRadius.circular(5),
-                )
-                    .animate(onPlay: (controller) => controller.repeat())
-                    .shake(duration: 1.seconds, delay: 3.seconds),
+              Text(
+                name,
+                style: context.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(
                 width: 8,
               ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    Text(
-                      'kimchi.a',
-                      style: context.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Text(
-                      '8 giờ',
-                      style: context.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: context.color.onBackground.withOpacity(0.5)),
-                    )
-                  ],
-                ),
-              ),
-              SButton(
-                style: SButtonStyle.wrapItem,
-                expand: false,
-                child: Icon(Icons.play_circle_fill_rounded, color: context.color.primary,),
+              Text(
+                Jiffy.parseFromMillisecondsSinceEpoch(
+                        nativeSentiment.metaData.createdAt)
+                    .fromNow(),
+                style: context.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: context.color.onBackground.withOpacity(0.5)),
               )
             ],
           ),
         );
       });
 
-  Widget get _reactionBar => Row(
-    children: [
-      _buildReactionButton(
-        text: '3424',
-        icon: CupertinoIcons.suit_heart
-      ),
-      _buildReactionButton(
-        text: '235',
-        icon: CupertinoIcons.chat_bubble
-      )
-    ],
-  );
+  Widget get _content => Builder(builder: (context) {
+        return Visibility(
+          visible: (nativeSentiment.content ?? '').isNotEmpty,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: MakeupText(text: nativeSentiment.content ?? ''),
+          ),
+        );
+      });
+
+  Widget get _images => Builder(builder: (context) {
+        final images = nativeSentiment.sentimentMedia
+            ?.where((element) => element.type == SentimentMediaType.images)
+            .map((e) => e.media)
+            .expand((element) => element)
+            .cast<SourceMediaItem>()
+            .toList();
+        return Visibility(
+          visible: images?.isNotEmpty ?? false,
+          child: SizedBox(
+            height: 250,
+            child: SingleChildScrollView(
+              padding:
+                  const EdgeInsets.only(left: 88, right: 16, top: 8, bottom: 8),
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: images
+                        ?.map((e) {
+                          return InstaImageViewer(
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(10),
+                              child: Image.network(
+                                e.url,
+                                loadingBuilder: (_, child, event) {
+                                  if (event == null) {
+                                    return child;
+                                  }
+                                  return const SPlaceholder(
+                                    height: 250,
+                                    width: 250,
+                                  );
+                                },
+                              ),
+                            ),
+                          );
+                        })
+                        .cast<Widget>()
+                        .interleavedInsert(const SizedBox(
+                          width: 8,
+                        ))
+                        .toList() ??
+                    [],
+              ),
+            ),
+          ),
+        );
+      });
+
+  Widget get _sentimentPlayer => Builder(builder: (context) {
+        final songs = nativeSentiment.sentimentMedia
+            ?.where((element) => element.type == SentimentMediaType.song)
+            .map((e) => e.media)
+            .expand((element) => element)
+            .cast<SongMediaItem>()
+            .toList();
+        return Visibility(
+          visible: songs?.isNotEmpty ?? false,
+          child: Column(
+            children: songs?.map((e) {
+                  return Padding(
+                    padding: const EdgeInsets.only(
+                        left: 88, right: 16, top: 8, bottom: 8),
+                    child: SizedBox(
+                      height: 66,
+                      child: FutureBuilder(
+                        future: apiRepository.getNativeSongById(e.songId),
+                        builder: (_, snapshot) {
+                          if (snapshot.connectionState ==
+                              ConnectionState.waiting) {
+                            return SPlaceholder(
+                              borderRadius: BorderRadius.circular(10),
+                            );
+                          }
+                          final data = snapshot.data;
+                          if (data == null) {
+                            return const SizedBox.shrink();
+                          }
+                          return VisibilityDetector(
+                            key: Key('song-media${data.song.id}'),
+                            onVisibilityChanged: (VisibilityInfo info) {
+                              if (info.visibleFraction <= 0 &&
+                                  demoPlayerController.song?.id ==
+                                      data.song.id) {
+                                demoPlayerController.stop();
+                              }
+                            },
+                            child: SentimentSongMediaWidget(
+                              nativeSong: data,
+                              start: e.start,
+                              end: e.end,
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  );
+                }).toList() ??
+                [],
+          ),
+        );
+      });
+
+  Widget get _reactionBar => Padding(
+        padding: const EdgeInsets.only(left: 88, right: 16, top: 8, bottom: 8),
+        child: Row(
+          children: [
+            _buildReactionButton(
+                text: '${nativeSentiment.metaData.totalReaction}',
+                icon: CupertinoIcons.suit_heart),
+            _buildReactionButton(
+                text: '${nativeSentiment.metaData.totalComment}',
+                icon: CupertinoIcons.chat_bubble)
+          ],
+        ),
+      );
 
   Widget _buildReactionButton({required String text, required IconData icon}) {
     return Builder(builder: (context) {
       return Row(
         children: [
-          Icon(icon, color: context.color.onBackground,),
-          const SizedBox(width: 4,),
+          Icon(
+            icon,
+            color: context.color.onBackground,
+          ),
+          const SizedBox(
+            width: 4,
+          ),
           Text(
             text,
             style: context.textTheme.labelSmall?.copyWith(

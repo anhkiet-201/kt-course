@@ -77,6 +77,10 @@ abstract interface class Navigator {
   Future<T?>? showConfirmSheet<T>(
     Widget page,
   );
+
+  Future<T?>? showCustomDialog<T>({
+    required Widget content,
+  });
 }
 
 

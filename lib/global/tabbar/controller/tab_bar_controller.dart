@@ -70,6 +70,11 @@ enum TabBarPredefine {
         library => Icons.library_music_rounded
       };
 
+  bool get shouldHidePlayer => switch (this) {
+    social => true,
+    _ => false,
+  };
+
   Widget get page => switch (this) {
         discover => KeepAlivePage(
             child: Provider(

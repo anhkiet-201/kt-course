@@ -30,7 +30,7 @@ abstract class _PaginationViewControllerBase<T, C> extends BaseController
   ObservableList<T> _data = ObservableList();
 
   @readonly
-  bool _isLoading = false;
+  bool _isLoading = true;
 
   @readonly
   bool _isLoadingMore = false;
@@ -42,13 +42,20 @@ abstract class _PaginationViewControllerBase<T, C> extends BaseController
     required this.paginationDataCallable,
     this.enablePullDown = true,
     this.enablePullUp = true,
+    ScrollController? scrollController,
+    bool isLazyInit = false,
   }) {
-    _initialize();
+    this.scrollController = scrollController ?? ScrollController();
+    if(!isLazyInit) {
+      _initialize();
+    }
   }
 
   @action
+  void lazyInit() => _initialize();
+
+  @action
   Future<void> _initialize() async {
-    scrollController = ScrollController();
     _isLoading = true;
     final rdata = await _onLoadData();
     _data.addAll(rdata);

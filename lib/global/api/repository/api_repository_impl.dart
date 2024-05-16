@@ -12,12 +12,14 @@ import 'package:kt_course/core/model/device_fcm_token/device_fcm_token.dart';
 import 'package:kt_course/core/model/follow/follow.dart';
 import 'package:kt_course/core/model/native_follow/native_follow.dart';
 import 'package:kt_course/core/model/native_search/native_search.dart';
+import 'package:kt_course/core/model/native_sentiment/native_sentiment.dart';
 import 'package:kt_course/core/model/native_song/native_song.dart';
 import 'package:kt_course/core/model/notification/notification.dart';
 import 'package:kt_course/core/model/pay_intent/pay_intent.dart';
 import 'package:kt_course/core/model/play_list/play_list.dart';
 import 'package:kt_course/core/model/play_list_extra_data/play_list_extra_data.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
+import 'package:kt_course/core/model/sentiment/sentiment.dart';
 import 'package:kt_course/core/model/song/song.dart';
 import 'package:kt_course/core/model/subscription_plans/subscription_plans.dart';
 import 'package:kt_course/core/model/tags_meta_data/tags_meta_data.dart';
@@ -301,4 +303,26 @@ class ApiRepositoryImpl
     }
     return fireStore.openNotificationsSream(authRepository.user!.uuid);
   }
+
+  @override
+  Future<FirePaginationNativeParse<NativeSong, Song>> getSongForPicker(
+          {String? keyword, CursorType<Song>? cursor}) =>
+      fireStore.getSongForPicker(keyword: keyword, cursor: cursor);
+
+  @override
+  Future<void> createSentiment({required Sentiment sentiment}) =>
+      fireStore.createSentiment(sentiment: sentiment);
+
+  @override
+  Future<FirePaginationNativeParse<NativeSentiment, Sentiment>> getSentiments({
+    CursorType<Sentiment>? cursor,
+    int limit = 20,
+  }) =>
+      fireStore.getSentiments(
+        cursor: cursor,
+        limit: limit,
+      );
+
+  @override
+  Future<NativeSong?> getNativeSongById(String id) => fireStore.getNativeSongById(id);
 }

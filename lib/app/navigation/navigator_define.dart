@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart' as material;
 import 'package:kt_course/core/di/injector.dart';
+import 'package:kt_course/core/model/native_song/native_song.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
 import 'package:kt_course/core/navigation/navigator.dart';
 import 'package:kt_course/core/model/song/song.dart';
@@ -24,10 +27,14 @@ import 'package:kt_course/ui/widgets/add_to_play_list/add_to_play_list.dart';
 import 'package:kt_course/ui/widgets/add_to_play_list/controller/add_to_play_list_controller.dart';
 import 'package:kt_course/ui/widgets/artist_register/artist_register.dart';
 import 'package:kt_course/ui/widgets/artist_register/controller/artist_register_controller.dart';
+import 'package:kt_course/ui/widgets/audio_editor/audio_editor.dart';
+import 'package:kt_course/ui/widgets/audio_editor/controller/audio_editor_controller.dart';
 import 'package:kt_course/ui/widgets/confirm_delete_song/confirm_delete_song.dart';
 import 'package:kt_course/ui/widgets/confirm_delete_song/controller/confirm_delete_song_controller.dart';
 import 'package:kt_course/ui/widgets/create_playlist/controller/create_playlist_controller.dart';
 import 'package:kt_course/ui/widgets/create_playlist/create_playlist.dart';
+import 'package:kt_course/ui/widgets/create_sentiment/controller/create_sentiment_controller.dart';
+import 'package:kt_course/ui/widgets/create_sentiment/create_sentiment.dart';
 import 'package:kt_course/ui/widgets/custom_video_player/controller/custom_video_player_controller.dart';
 import 'package:kt_course/ui/widgets/custom_video_player/custom_video_player_full_screen.dart';
 import 'package:kt_course/ui/widgets/edit_profile/controller/edit_profile_controller.dart';
@@ -49,6 +56,8 @@ import 'package:kt_course/ui/widgets/sign_in/controller/sign_in_controller.dart'
 import 'package:kt_course/ui/widgets/sign_in/sign_in.dart';
 import 'package:kt_course/ui/widgets/sign_up/controller/sign_up_controller.dart';
 import 'package:kt_course/ui/widgets/sign_up/sign_up.dart';
+import 'package:kt_course/ui/widgets/song_picker/controller/song_picker_controller.dart';
+import 'package:kt_course/ui/widgets/song_picker/song_picker.dart';
 import 'package:kt_course/ui/widgets/upload_song/controller/upload_song_controller.dart';
 import 'package:kt_course/ui/widgets/upload_song/upload_song.dart';
 import 'package:provider/provider.dart';
@@ -66,6 +75,9 @@ class NavigationDefine with AuthControllerProvider {
       _navigator.showSnackBar(message: message, error: error);
 
   showConfirm(material.Widget page) => _navigator.showConfirmSheet(page);
+
+  Future<T?>? showDialog<T>(material.Widget content) =>
+      _navigator.showCustomDialog<T>(content: content);
 
   pop({Object? result}) {
     return _navigator.pop(result: result);
@@ -280,11 +292,55 @@ class NavigationDefine with AuthControllerProvider {
 
   toNotifications() {
     _navigator.showBottomSheet(
+        Provider(
+          create: (_) => NotificationsController(),
+          child: const SNotifications(),
+        ),
+        title: 'notifications');
+  }
+
+  toCreateSentiment() {
+    _navigator.showBottomSheet(
       Provider(
-        create: (_) => NotificationsController(),
-        child: const SNotifications(),
+        create: (_) => CreateSentimentController(),
+        child: const CreateSentiment(),
+        dispose: (_, controller) => controller.onDispose(),
       ),
-      title: 'notifications'
+      title: 'create_new_sentiment',
     );
+  }
+
+  Future<AudioEditResult?>? toAudioEditor({
+    required AudioEditSource source,
+    double start = 0,
+    double end = 100,
+  }) async {
+    final ctrl = AudioEditorController(
+      source: source,
+      start: start,
+      end: end,
+    );
+    await _navigator.showBottomSheet<AudioEditResult>(
+      Provider(
+        create: (_) => ctrl,
+        child: const AudioEditor(),
+        dispose: (_, controller) => controller.onDispose(),
+      ),
+      title: 'edit_audio',
+    );
+    return ctrl.result;
+  }
+
+  Future<NativeSong?>? toSongPicker() async {
+    final controller = SongPickerController();
+    await _navigator.showBottomSheet<Song>(
+      Provider(
+        create: (_) => controller,
+        child: const SongPicker(),
+        dispose: (_, controller) => controller.onDispose(),
+      ),
+      title: 'choose_a_song',
+    );
+    return controller.pickedSong;
   }
 }

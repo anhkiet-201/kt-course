@@ -50,4 +50,10 @@ extension on FirebaseFireStoreQuery {
             fromFirestore: (snapshot, _) => Follow.fromJson(snapshot.data()!),
             toFirestore: (follow, _) => follow.toJson(),
           );
+
+  CollectionReference<Sentiment> get _sentimentCollection =>
+      _fireStore.collection('Sentiment').withConverter<Sentiment>(
+            fromFirestore: (snapshot, _) => Sentiment.fromJson(snapshot.data()!),
+            toFirestore: (sentiment, _) => sentiment.toJson(),
+          );
 }

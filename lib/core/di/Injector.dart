@@ -26,6 +26,7 @@ import 'package:kt_course/global/app_links/controller/app_links_controller.dart'
 import 'package:kt_course/global/auth/controller/auth_controller.dart';
 import 'package:kt_course/global/auth/repository/auth_repository.dart';
 import 'package:kt_course/global/auth/repository/auth_repository_impl.dart';
+import 'package:kt_course/global/demo_player/controller/demo_player_controller.dart';
 import 'package:kt_course/global/payment/controller/payment_controller.dart';
 import 'package:kt_course/global/payment/repository/payment_repository.dart';
 import 'package:kt_course/global/payment/repository/payment_repository_impl.dart';
@@ -99,6 +100,7 @@ class Injector {
     _getIt.registerLazySingleton<AuthController>(AuthController.new);
     _getIt.registerLazySingleton<TabBarController>(TabBarController.new);
     _getIt.registerLazySingleton<SettingsController>(SettingsController.new);
+    _getIt.registerLazySingleton<DemoPlayerController>(DemoPlayerController.new);
     _getIt.registerSingleton<PlayerController>(PlayerController());
     _getIt.registerSingleton<AppLinksController>(AppLinksController());
     _getIt.registerSingleton<PaymentController>(PaymentController());

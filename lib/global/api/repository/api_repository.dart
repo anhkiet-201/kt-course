@@ -6,11 +6,13 @@ import 'package:kt_course/core/model/artist/artist.dart';
 import 'package:kt_course/core/model/follow/follow.dart';
 import 'package:kt_course/core/model/native_follow/native_follow.dart';
 import 'package:kt_course/core/model/native_search/native_search.dart';
+import 'package:kt_course/core/model/native_sentiment/native_sentiment.dart';
 import 'package:kt_course/core/model/native_song/native_song.dart';
 import 'package:kt_course/core/model/notification/notification.dart';
 import 'package:kt_course/core/model/pay_intent/pay_intent.dart';
 import 'package:kt_course/core/model/play_list/play_list.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
+import 'package:kt_course/core/model/sentiment/sentiment.dart';
 import 'package:kt_course/core/model/song/song.dart';
 import 'package:kt_course/core/model/subscription_plans/subscription_plans.dart';
 import 'package:kt_course/core/model/tags_meta_data/tags_meta_data.dart';
@@ -130,4 +132,18 @@ abstract interface class ApiRepository extends BaseRepository {
   Future<void> markNotificationsAsRead({required Notification notification});
 
   Stream<QuerySnapshot<Notification>> openNotificationsSream();
+
+  Future<FirePaginationNativeParse<NativeSong, Song>> getSongForPicker({
+    String? keyword,
+    CursorType<Song>? cursor,
+  });
+
+  Future<void> createSentiment({required Sentiment sentiment,});
+
+  Future<FirePaginationNativeParse<NativeSentiment, Sentiment>> getSentiments({
+    CursorType<Sentiment>? cursor,
+    int limit = 20,
+  });
+
+  Future<NativeSong?> getNativeSongById(String id);
 }

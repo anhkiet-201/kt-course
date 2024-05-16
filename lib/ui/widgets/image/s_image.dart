@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:kt_course/common/color/color.dart';
+import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/ui/widgets/placeholder/s_placeholder.dart';
 
 class SImage extends StatelessWidget {
@@ -53,19 +54,18 @@ class SImage extends StatelessWidget {
             fit: fit,
           );
         }
-        if(isFromAsset) {
+        if (isFromAsset) {
           return Image.asset(
             url!,
             width: width,
-              height: height,
-              fit: fit,
+            height: height,
+            fit: fit,
           );
         }
         return CachedNetworkImage(
           imageUrl: url!,
           width: width,
           height: height,
-
           fit: fit,
           placeholder: (context, url) => placeholder ?? _placeholder,
           errorWidget: (context, url, error) => _buildError,
@@ -85,7 +85,11 @@ class SImage extends StatelessWidget {
         },
       );
 
-  Widget get _placeholder => SPlaceholder(
-        borderRadius: borderRadius ?? BorderRadius.zero,
-      );
+  Widget get _placeholder => Builder(builder: (context) {
+        return SPlaceholder(
+          width: width ?? (context.width) * 0.5,
+          height: height ?? context.height,
+          borderRadius: borderRadius ?? BorderRadius.zero,
+        );
+      });
 }
