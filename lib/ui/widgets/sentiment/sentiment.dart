@@ -11,8 +11,6 @@ import 'package:kt_course/core/model/sentiment_media/sentiment_media.dart';
 import 'package:kt_course/global/api/api_repository_provider.dart';
 import 'package:kt_course/global/demo_player/demo_player_controller_provider.dart';
 import 'package:kt_course/ui/widgets/avatar/avatar.dart';
-import 'package:kt_course/ui/widgets/common/keep_alive_page.dart';
-import 'package:kt_course/ui/widgets/image/s_image.dart';
 import 'package:kt_course/ui/widgets/makeup_text/makeup_text.dart';
 import 'package:kt_course/ui/widgets/placeholder/s_placeholder.dart';
 import 'package:kt_course/ui/widgets/sentiment_song_media/sentiment_song_media.dart';

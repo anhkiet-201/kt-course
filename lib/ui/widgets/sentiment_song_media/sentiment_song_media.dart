@@ -79,7 +79,10 @@ class SentimentSongMediaWidget extends StatelessWidget
                 return WaveProgress(
                   height: 25,
                   waveRate: 3,
-                  endProgress: demoPlayerController.progress,
+                  endProgress:
+                      demoPlayerController.song?.id == nativeSong.song.id
+                          ? demoPlayerController.progress
+                          : 0,
                 );
               }),
             ),
@@ -99,7 +102,8 @@ class SentimentSongMediaWidget extends StatelessWidget
               }
             },
             child: Observer(builder: (context) {
-              return demoPlayerController.isLoading
+              return demoPlayerController.isLoading &&
+                      demoPlayerController.song?.id == nativeSong.song.id
                   ? const Padding(
                       padding: EdgeInsets.all(6.0),
                       child: SizedBox.square(
@@ -108,7 +112,9 @@ class SentimentSongMediaWidget extends StatelessWidget
                       ),
                     )
                   : Icon(
-                      demoPlayerController.isPlaying
+                      demoPlayerController.isPlaying &&
+                              demoPlayerController.song?.id ==
+                                  nativeSong.song.id
                           ? Icons.pause_circle_filled_rounded
                           : Icons.play_circle_fill_rounded,
                       color: context.color.primary,
