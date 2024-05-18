@@ -62,6 +62,14 @@ class SNotifications extends StatelessWidget
         child: Container(
           height: 68,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          margin: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 2,
+          ),
+          decoration: BoxDecoration(
+            color: context.color.onBackground.withOpacity(0.1),
+            borderRadius: BorderRadius.circular(10),
+          ),
           child: Row(
             children: [
               SImage(
@@ -102,7 +110,18 @@ class SNotifications extends StatelessWidget
                     overflow: TextOverflow.ellipsis,
                   ),
                 ],
-              )
+              ),
+              const Spacer(),
+              if (!notification.isReaded)
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Colors.redAccent,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const SizedBox.square(
+                    dimension: 10,
+                  ),
+                )
             ],
           ),
         ),
