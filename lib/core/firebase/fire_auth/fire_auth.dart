@@ -52,8 +52,8 @@ class FirebaseFireAuth {
       }
       await credential.user!.updateDisplayName(name);
       return model.User(
-        email: credential.user!.email!,
-        name: credential.user!.displayName!,
+        email: email,
+        name: name,
         uuid: credential.user!.uid,
         age: age,
         gender: gender,
@@ -74,8 +74,10 @@ class FirebaseFireAuth {
     });
   }
 
-  Future<void> confirmNewPassword(
-      {required String oobCode, required String newPassword}) async {
+  Future<void> confirmNewPassword({
+    required String oobCode,
+    required String newPassword,
+  }) async {
     await call(() async {
       await _auth.confirmPasswordReset(code: oobCode, newPassword: newPassword);
     });

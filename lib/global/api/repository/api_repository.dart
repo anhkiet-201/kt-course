@@ -6,11 +6,17 @@ import 'package:kt_course/core/model/artist/artist.dart';
 import 'package:kt_course/core/model/follow/follow.dart';
 import 'package:kt_course/core/model/native_follow/native_follow.dart';
 import 'package:kt_course/core/model/native_search/native_search.dart';
+import 'package:kt_course/core/model/native_sentiment/native_sentiment.dart';
+import 'package:kt_course/core/model/native_sentiment_comment/native_sentiment_comment.dart';
 import 'package:kt_course/core/model/native_song/native_song.dart';
 import 'package:kt_course/core/model/notification/notification.dart';
 import 'package:kt_course/core/model/pay_intent/pay_intent.dart';
 import 'package:kt_course/core/model/play_list/play_list.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
+import 'package:kt_course/core/model/sentiment/sentiment.dart';
+import 'package:kt_course/core/model/sentiment_comment/sentiment_comment.dart';
+import 'package:kt_course/core/model/sentiment_profile_data/sentiment_profile_data.dart';
+import 'package:kt_course/core/model/sentiment_reaction/sentiment_reaction.dart';
 import 'package:kt_course/core/model/song/song.dart';
 import 'package:kt_course/core/model/subscription_plans/subscription_plans.dart';
 import 'package:kt_course/core/model/tags_meta_data/tags_meta_data.dart';
@@ -53,11 +59,11 @@ abstract interface class ApiRepository extends BaseRepository {
     required User user,
   });
 
-   Future<PayIntent> createPayIntent({
+  Future<PayIntent> createPayIntent({
     required SubscriptionPlans plans,
   });
 
-   Future<FirePaginationNativeParse<NativeSong, Song>> getListSongByTags({
+  Future<FirePaginationNativeParse<NativeSong, Song>> getListSongByTags({
     required TagsMetaData tag,
     CursorType<Song>? cursor,
     int limit = 20,
@@ -90,7 +96,7 @@ abstract interface class ApiRepository extends BaseRepository {
     required PlayList playlist,
   });
 
-    Future<void> removeSongFromPlaylist({
+  Future<void> removeSongFromPlaylist({
     required String songId,
     required PlayList playlist,
   });
@@ -101,14 +107,12 @@ abstract interface class ApiRepository extends BaseRepository {
 
   Stream<QuerySnapshot<PlayList>> openPlaylistSream();
 
-  Future<PlayableList> getPlayableFromPlaylist(
-      {required PlayList playlist});
+  Future<PlayableList> getPlayableFromPlaylist({required PlayList playlist});
 
   Future<List<PlayableList>> getAddedPlaylistMostSongs();
 
-  Future<PlayableList> createPlayablelistWithSingleSong(
-      {required Song song});
-  
+  Future<PlayableList> createPlayablelistWithSingleSong({required Song song});
+
   Future<void> followById({required String type, required String id});
 
   Future<void> unFollowById({required Follow follow});
@@ -130,4 +134,54 @@ abstract interface class ApiRepository extends BaseRepository {
   Future<void> markNotificationsAsRead({required Notification notification});
 
   Stream<QuerySnapshot<Notification>> openNotificationsSream();
+
+  Future<FirePaginationNativeParse<NativeSong, Song>> getSongForPicker({
+    String? keyword,
+    CursorType<Song>? cursor,
+  });
+
+  Future<void> createSentiment({
+    required Sentiment sentiment,
+  });
+
+  Future<FirePaginationNativeParse<NativeSentiment, Sentiment>> getSentiments({
+    CursorType<Sentiment>? cursor,
+    int limit = 20,
+    required SentimentProfileData profile,
+  });
+
+  Future<NativeSong?> getNativeSongById(String id);
+
+  Future<SentimentReaction> addReaction({
+    required SentimentProfileData profile,
+    required Sentiment sentiment,
+  });
+
+  Future<void> removeReaction({
+    required SentimentReaction reaction,
+    required Sentiment sentiment,
+  });
+
+  Future<SentimentReaction?> getSentimentReaction({
+    required SentimentProfileData profile,
+    required Sentiment sentiment,
+  });
+
+  Future<void> addSentimentComment({
+    required Sentiment sentiment,
+    required SentimentComment comment,
+  });
+
+  Future<void> removeSentimentComment({
+    required Sentiment sentiment,
+    required SentimentComment comment,
+  });
+
+  Stream<QuerySnapshot<SentimentComment>> openCommentsStream({
+    required Sentiment sentiment,
+  });
+
+  Future<NativeSentimentComment> getSentimentComment({
+    required SentimentComment comment,
+  });
 }

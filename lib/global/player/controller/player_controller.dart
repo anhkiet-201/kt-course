@@ -10,6 +10,7 @@ import 'package:just_audio_background/just_audio_background.dart';
 import 'package:kt_course/core/model/native_song/native_song.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
+import 'package:kt_course/global/demo_player/demo_player_controller_provider.dart';
 import 'package:kt_course/global/player/player_repository_provider.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
@@ -18,7 +19,11 @@ part 'player_controller.g.dart';
 class PlayerController = _PlayerControllerBase with _$PlayerController;
 
 abstract class _PlayerControllerBase extends BaseController
-    with Store, AuthControllerProvider, PlayerRepositoryProvider {
+    with
+        Store,
+        AuthControllerProvider,
+        PlayerRepositoryProvider,
+        DemoPlayerControllerProvider {
   final AudioPlayer _player;
 
   @readonly
@@ -60,10 +65,12 @@ abstract class _PlayerControllerBase extends BaseController
   ProcessingState _playingState = ProcessingState.idle;
 
   @computed
-  bool get hasNext => (_currentIndexAudio ?? 0) < (_playableList?.song.length ?? 0) - 1;
+  bool get hasNext =>
+      (_currentIndexAudio ?? 0) < (_playableList?.song.length ?? 0) - 1;
 
   @computed
-  bool get hasPrevious => (_currentIndexAudio ?? 0) != 0 && (_playableList?.song.length ?? 0) > 1;
+  bool get hasPrevious =>
+      (_currentIndexAudio ?? 0) != 0 && (_playableList?.song.length ?? 0) > 1;
 
   @readonly
   int? _sessionId;
@@ -127,7 +134,7 @@ abstract class _PlayerControllerBase extends BaseController
       _isShuffle = event;
     });
     _disposer = reaction((p0) => currentPlay != null && _duration > 0, (p0) {
-      if(p0) {
+      if (p0) {
         _timer?.cancel();
         _timer = Timer(Duration(milliseconds: _duration ~/ 3), () {
           playerRepository.countingListen(currentPlay!.song);
@@ -170,10 +177,12 @@ abstract class _PlayerControllerBase extends BaseController
 
   play() async {
     await _player.play();
+    demoPlayerController.stop();
   }
 
   replay() async {
     await _player.seek(Duration.zero, index: 0);
+    play();
   }
 
   pause() async {
@@ -182,24 +191,28 @@ abstract class _PlayerControllerBase extends BaseController
 
   seekTo({required Duration duration}) {
     _player.seek(duration, index: _currentIndexAudio);
+    demoPlayerController.stop();
   }
 
   next() {
-    if(_currentIndexAudio == null || _currentIndexAudio! >= (_playableList?.song.length ?? 0)) {
+    if (_currentIndexAudio == null ||
+        _currentIndexAudio! >= (_playableList?.song.length ?? 0)) {
       return;
     }
     _player.seek(Duration.zero, index: _currentIndexAudio! + 1);
+    demoPlayerController.stop();
   }
 
   previous() {
-    if (_currentIndexAudio == null ||
-        _currentIndexAudio! <= 0) {
+    if (_currentIndexAudio == null || _currentIndexAudio! <= 0) {
       return;
     }
     _player.seek(Duration.zero, index: _currentIndexAudio! - 1);
+    demoPlayerController.stop();
   }
 
-  playWithSource({required PlayableList playableList, int startIndex = 0}) async {
+  playWithSource(
+      {required PlayableList playableList, int startIndex = 0}) async {
     await addSource(playableList: playableList);
     await _player.seek(Duration.zero, index: startIndex);
     await play();

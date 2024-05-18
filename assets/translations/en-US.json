@@ -135,5 +135,17 @@
     "num_of_following": "{} Following",
     "listens": "{} Listens",
     "no_notifications": "No Notifications.",
-    "empty": "Empty!"
+    "empty": "Empty!",
+    "create_new_sentiment": "Create new Sentiment",
+    "your_sentiment": "Your Sentiment?",
+    "cancel_sentiment": "Cancel Sentiment?",
+    "title_social": "{} Social",
+    "edit_audio": "Edit audio",
+    "choose_a_song": "Choose a song",
+    "search_a_song": "Search a song",
+    "ok": "OK",
+    "sentiment_posted_successfully": "Sentiment posted successfully!",
+    "comments": "Comments",
+    "no_comments": "No comments.",
+    "your_comment": "Your comment..."
 }

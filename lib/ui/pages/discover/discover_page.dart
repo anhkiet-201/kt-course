@@ -77,7 +77,7 @@ class DiscoverPage extends StatelessWidget
                     style: SButtonStyle.wrapItem,
                     expand: false,
                     onPressed: controller(context).showAccountSheet,
-                    child: const Avatar().heroTag('avatar'),
+                    child: const Avatar(size: 46,).heroTag('avatar'),
                   ),
                   const SizedBox(
                     width: 4,

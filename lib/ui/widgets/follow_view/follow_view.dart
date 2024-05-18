@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
 import 'package:kt_course/core/model/native_follow/native_follow.dart';
+import 'package:kt_course/core/model/native_profile/native_profile.dart';
 import 'package:kt_course/ui/widgets/avatar/avatar.dart';
 import 'package:kt_course/ui/widgets/follow_button/controller/follow_button.dart';
 import 'package:kt_course/ui/widgets/follow_view/controller/follow_view_controller.dart';
@@ -26,14 +27,14 @@ class FollowView extends StatelessWidget
   Widget _buildFollowItem(NativeFollow follow) {
     final followId = follow.followId;
     final avatar = switch (follow.profile) {
-      UserFollowProfile userProfile => Avatar.user(user: userProfile.data),
-      ArtistFollowProfile artistProfile =>
+      UserNativeProfile userProfile => Avatar.user(user: userProfile.data),
+      ArtistNativeProfile artistProfile =>
         Avatar.artist(artist: artistProfile.data),
       _ => const SizedBox()
     };
     final name = switch (follow.profile) {
-      UserFollowProfile userProfile => userProfile.data.name,
-      ArtistFollowProfile artistProfile => artistProfile.data.name,
+      UserNativeProfile userProfile => userProfile.data.name,
+      ArtistNativeProfile artistProfile => artistProfile.data.name,
       _ => ''
     };
     return SizedBox(

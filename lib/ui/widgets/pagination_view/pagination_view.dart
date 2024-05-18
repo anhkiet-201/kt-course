@@ -39,7 +39,7 @@ class PaginationView<T, C> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Observer(builder: (context) {
-      return controller.isLoading ? (loadingWidget ?? _loading) : _pagination;
+      return (controller.isLoading) ? (loadingWidget ?? _loading) : _pagination;
     });
   }
 
@@ -54,9 +54,11 @@ class PaginationView<T, C> extends StatelessWidget {
   Widget get _pagination => Builder(builder: (context) {
         return CustomScrollView(
           controller: controller.scrollController,
-          physics: const BouncingScrollPhysics(
-            parent: AlwaysScrollableScrollPhysics(),
-          ),
+          physics: controller.enablePullDown
+              ? const BouncingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                )
+              : const ClampingScrollPhysics(),
           slivers: [
             SliverPadding(
               padding: EdgeInsets.only(

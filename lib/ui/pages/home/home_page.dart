@@ -9,8 +9,10 @@ import 'package:kt_course/ui/widgets/mini_player_control/mini_player_control.dar
 import 'package:kt_course/ui/widgets/tab_bar/tab_bar.dart' as tab;
 
 class HomePage extends StatelessWidget
-  with ControllerProvider<HomeController>,
-  TabBarControllerProvider, PlayerControllerProvider {
+    with
+        ControllerProvider<HomeController>,
+        TabBarControllerProvider,
+        PlayerControllerProvider {
   const HomePage({super.key});
 
   @override
@@ -18,20 +20,21 @@ class HomePage extends StatelessWidget
     return Scaffold(
       body: _pageView,
       bottomNavigationBar: const tab.TabBar(),
-      floatingActionButton: Observer(
-        builder: (context) {
-          return playerController.hasPlayer ? const MiniPlayerControl() : const SizedBox.shrink();
-        }
-      ),
+      floatingActionButton: Observer(builder: (context) {
+        return (playerController.hasPlayer &&
+                !tabbarController.currentTab.shouldHidePlayer)
+            ? const MiniPlayerControl()
+            : const SizedBox.shrink();
+      }),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
 
   Widget get _pageView => Builder(builder: (context) {
-    return PageView(
-      physics: const NeverScrollableScrollPhysics(),
-      controller: tabbarController.pageController,
-      children: TabBarPredefine.values.map((e) => e.page).toList(),
-    );
-  });
+        return PageView(
+          physics: const NeverScrollableScrollPhysics(),
+          controller: tabbarController.pageController,
+          children: TabBarPredefine.values.map((e) => e.page).toList(),
+        );
+      });
 }

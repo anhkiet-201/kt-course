@@ -49,7 +49,7 @@ class Avatar extends StatelessWidget with AuthControllerProvider {
           height: size,
           child: Icon(
             Icons.person,
-            size: size ?? 50,
+            size: size ?? 30,
             color: context.color.primary,
           ),
         );

@@ -9,4 +9,6 @@ extension FirebaseFireStoragePath on FirebaseFireStorageQuery {
   Reference get userAvatarPath => userPath.child('avatar');
 
   Reference get userArtistPath => userPath.child('artist');
+
+  Reference get sentimentPath => _storage.ref('Sentiment');
 }

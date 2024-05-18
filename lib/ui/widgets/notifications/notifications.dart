@@ -68,6 +68,8 @@ class SNotifications extends StatelessWidget
                 borderRadius: BorderRadius.circular(50),
                 url: notification.image,
                 errorView: _errorImage,
+                width: 52,
+                height: 52,
               ),
               const SizedBox(
                 width: 10,

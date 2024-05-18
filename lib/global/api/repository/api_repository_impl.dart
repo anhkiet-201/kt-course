@@ -12,12 +12,18 @@ import 'package:kt_course/core/model/device_fcm_token/device_fcm_token.dart';
 import 'package:kt_course/core/model/follow/follow.dart';
 import 'package:kt_course/core/model/native_follow/native_follow.dart';
 import 'package:kt_course/core/model/native_search/native_search.dart';
+import 'package:kt_course/core/model/native_sentiment/native_sentiment.dart';
+import 'package:kt_course/core/model/native_sentiment_comment/native_sentiment_comment.dart';
 import 'package:kt_course/core/model/native_song/native_song.dart';
 import 'package:kt_course/core/model/notification/notification.dart';
 import 'package:kt_course/core/model/pay_intent/pay_intent.dart';
 import 'package:kt_course/core/model/play_list/play_list.dart';
 import 'package:kt_course/core/model/play_list_extra_data/play_list_extra_data.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
+import 'package:kt_course/core/model/sentiment/sentiment.dart';
+import 'package:kt_course/core/model/sentiment_comment/sentiment_comment.dart';
+import 'package:kt_course/core/model/sentiment_profile_data/sentiment_profile_data.dart';
+import 'package:kt_course/core/model/sentiment_reaction/sentiment_reaction.dart';
 import 'package:kt_course/core/model/song/song.dart';
 import 'package:kt_course/core/model/subscription_plans/subscription_plans.dart';
 import 'package:kt_course/core/model/tags_meta_data/tags_meta_data.dart';
@@ -301,4 +307,89 @@ class ApiRepositoryImpl
     }
     return fireStore.openNotificationsSream(authRepository.user!.uuid);
   }
+
+  @override
+  Future<FirePaginationNativeParse<NativeSong, Song>> getSongForPicker(
+          {String? keyword, CursorType<Song>? cursor}) =>
+      fireStore.getSongForPicker(keyword: keyword, cursor: cursor);
+
+  @override
+  Future<void> createSentiment({required Sentiment sentiment}) =>
+      fireStore.createSentiment(sentiment: sentiment);
+
+  @override
+  Future<FirePaginationNativeParse<NativeSentiment, Sentiment>> getSentiments({
+    CursorType<Sentiment>? cursor,
+    int limit = 20,
+    required SentimentProfileData profile,
+  }) =>
+      fireStore.getSentiments(
+        cursor: cursor,
+        limit: limit,
+        profileData: profile,
+      );
+
+  @override
+  Future<NativeSong?> getNativeSongById(String id) =>
+      fireStore.getNativeSongById(id);
+
+  @override
+  Future<SentimentReaction> addReaction({
+    required SentimentProfileData profile,
+    required Sentiment sentiment,
+  }) {
+    return fireStore.addReaction(profile: profile, sentiment: sentiment);
+  }
+
+  @override
+  Future<SentimentReaction?> getSentimentReaction({
+    required SentimentProfileData profile,
+    required Sentiment sentiment,
+  }) =>
+      fireStore.getSentimentReaction(
+        profile: profile,
+        sentiment: sentiment,
+      );
+
+  @override
+  Future<void> removeReaction({
+    required SentimentReaction reaction,
+    required Sentiment sentiment,
+  }) =>
+      fireStore.removeReaction(
+        reaction: reaction,
+        sentiment: sentiment,
+      );
+
+  @override
+  Future<void> addSentimentComment({
+    required Sentiment sentiment,
+    required SentimentComment comment,
+  }) =>
+      fireStore.addSentimentComment(
+        sentiment: sentiment,
+        comment: comment,
+      );
+
+  @override
+  Future<NativeSentimentComment> getSentimentComment({
+    required SentimentComment comment,
+  }) =>
+      fireStore.getSentimentComment(comment: comment);
+
+  @override
+  Stream<QuerySnapshot<SentimentComment>> openCommentsStream({
+    required Sentiment sentiment,
+  }) =>
+      fireStore.openCommentsStream(sentiment: sentiment);
+
+  @override
+  Future<void> removeSentimentComment({
+    required Sentiment sentiment,
+    required SentimentComment comment,
+  }) =>
+      fireStore.removeSentimentComment(
+        sentiment: sentiment,
+        comment: comment,
+      );
 }

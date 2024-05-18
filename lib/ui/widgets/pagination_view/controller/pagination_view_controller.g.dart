@@ -128,6 +128,17 @@ mixin _$PaginationViewController<T, C>
       ActionController(name: '_PaginationViewControllerBase', context: context);
 
   @override
+  void lazyInit() {
+    final _$actionInfo = _$_PaginationViewControllerBaseActionController
+        .startAction(name: '_PaginationViewControllerBase.lazyInit');
+    try {
+      return super.lazyInit();
+    } finally {
+      _$_PaginationViewControllerBaseActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
   T removeElementByIndex(int index) {
     final _$actionInfo =
         _$_PaginationViewControllerBaseActionController.startAction(
