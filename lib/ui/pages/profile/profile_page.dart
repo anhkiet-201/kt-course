@@ -70,28 +70,30 @@ class ProfilePage extends StatelessWidget
         }),
       );
 
-  Widget get _profile => Builder(builder: (context) {
+  Widget get _profile => Observer(builder: (context) {
         final ctrl = controller(context);
-        return SizedBox(
-          width: double.infinity,
-          height: context.height * 0.8,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              switch (ctrl.type) {
-                ProfileType.user => Avatar.user(
-                    user: ctrl.user!,
-                    radius: 0,
-                  ).heroTag('avatar'),
-                ProfileType.artist => Avatar.artist(
-                    artist: ctrl.artist!,
-                    radius: 0,
-                  ).heroTag('avatar_artist')
-              },
-              _profileInfo
-            ],
-          ),
-        );
+        return (ctrl.user != null || ctrl.artist != null)
+            ? SizedBox(
+                width: double.infinity,
+                height: context.height * 0.8,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    switch (ctrl.type) {
+                      ProfileType.user => Avatar.user(
+                          user: ctrl.user!,
+                          radius: 0,
+                        ).heroTag('avatar'),
+                      ProfileType.artist => Avatar.artist(
+                          artist: ctrl.artist!,
+                          radius: 0,
+                        ).heroTag('avatar_artist')
+                    },
+                    _profileInfo
+                  ],
+                ),
+              )
+            : const SizedBox.shrink();
       });
 
   Widget get _profileInfo => Builder(builder: (context) {
