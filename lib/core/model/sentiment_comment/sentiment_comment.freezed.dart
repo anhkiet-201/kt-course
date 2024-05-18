@@ -23,15 +23,10 @@ mixin _$SentimentComment {
   String get id => throw _privateConstructorUsedError;
   SentimentProfileData get profile => throw _privateConstructorUsedError;
   String get content => throw _privateConstructorUsedError;
-  @JsonKey(name: 'total_reaction')
-  int get totalReaction => throw _privateConstructorUsedError;
-  @JsonKey(name: 'total_replay')
-  int get totalReply => throw _privateConstructorUsedError;
-  @JsonKey(name: 'reply_comments')
-  List<SentimentComment>? get replyComments =>
-      throw _privateConstructorUsedError;
-  @JsonKey(name: 'reactions')
-  List<SentimentReaction>? get reactions => throw _privateConstructorUsedError;
+  @JsonKey(name: 'meta_data')
+  SentimentMetaData get metaData => throw _privateConstructorUsedError;
+  @JsonKey(name: 'reply_comment')
+  String? get replyCommentId => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -49,12 +44,11 @@ abstract class $SentimentCommentCopyWith<$Res> {
       {String id,
       SentimentProfileData profile,
       String content,
-      @JsonKey(name: 'total_reaction') int totalReaction,
-      @JsonKey(name: 'total_replay') int totalReply,
-      @JsonKey(name: 'reply_comments') List<SentimentComment>? replyComments,
-      @JsonKey(name: 'reactions') List<SentimentReaction>? reactions});
+      @JsonKey(name: 'meta_data') SentimentMetaData metaData,
+      @JsonKey(name: 'reply_comment') String? replyCommentId});
 
   $SentimentProfileDataCopyWith<$Res> get profile;
+  $SentimentMetaDataCopyWith<$Res> get metaData;
 }
 
 /// @nodoc
@@ -73,10 +67,8 @@ class _$SentimentCommentCopyWithImpl<$Res, $Val extends SentimentComment>
     Object? id = null,
     Object? profile = null,
     Object? content = null,
-    Object? totalReaction = null,
-    Object? totalReply = null,
-    Object? replyComments = freezed,
-    Object? reactions = freezed,
+    Object? metaData = null,
+    Object? replyCommentId = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -91,22 +83,14 @@ class _$SentimentCommentCopyWithImpl<$Res, $Val extends SentimentComment>
           ? _value.content
           : content // ignore: cast_nullable_to_non_nullable
               as String,
-      totalReaction: null == totalReaction
-          ? _value.totalReaction
-          : totalReaction // ignore: cast_nullable_to_non_nullable
-              as int,
-      totalReply: null == totalReply
-          ? _value.totalReply
-          : totalReply // ignore: cast_nullable_to_non_nullable
-              as int,
-      replyComments: freezed == replyComments
-          ? _value.replyComments
-          : replyComments // ignore: cast_nullable_to_non_nullable
-              as List<SentimentComment>?,
-      reactions: freezed == reactions
-          ? _value.reactions
-          : reactions // ignore: cast_nullable_to_non_nullable
-              as List<SentimentReaction>?,
+      metaData: null == metaData
+          ? _value.metaData
+          : metaData // ignore: cast_nullable_to_non_nullable
+              as SentimentMetaData,
+      replyCommentId: freezed == replyCommentId
+          ? _value.replyCommentId
+          : replyCommentId // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 
@@ -115,6 +99,14 @@ class _$SentimentCommentCopyWithImpl<$Res, $Val extends SentimentComment>
   $SentimentProfileDataCopyWith<$Res> get profile {
     return $SentimentProfileDataCopyWith<$Res>(_value.profile, (value) {
       return _then(_value.copyWith(profile: value) as $Val);
+    });
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $SentimentMetaDataCopyWith<$Res> get metaData {
+    return $SentimentMetaDataCopyWith<$Res>(_value.metaData, (value) {
+      return _then(_value.copyWith(metaData: value) as $Val);
     });
   }
 }
@@ -131,13 +123,13 @@ abstract class _$$SentimentCommentImplCopyWith<$Res>
       {String id,
       SentimentProfileData profile,
       String content,
-      @JsonKey(name: 'total_reaction') int totalReaction,
-      @JsonKey(name: 'total_replay') int totalReply,
-      @JsonKey(name: 'reply_comments') List<SentimentComment>? replyComments,
-      @JsonKey(name: 'reactions') List<SentimentReaction>? reactions});
+      @JsonKey(name: 'meta_data') SentimentMetaData metaData,
+      @JsonKey(name: 'reply_comment') String? replyCommentId});
 
   @override
   $SentimentProfileDataCopyWith<$Res> get profile;
+  @override
+  $SentimentMetaDataCopyWith<$Res> get metaData;
 }
 
 /// @nodoc
@@ -154,10 +146,8 @@ class __$$SentimentCommentImplCopyWithImpl<$Res>
     Object? id = null,
     Object? profile = null,
     Object? content = null,
-    Object? totalReaction = null,
-    Object? totalReply = null,
-    Object? replyComments = freezed,
-    Object? reactions = freezed,
+    Object? metaData = null,
+    Object? replyCommentId = freezed,
   }) {
     return _then(_$SentimentCommentImpl(
       id: null == id
@@ -172,22 +162,14 @@ class __$$SentimentCommentImplCopyWithImpl<$Res>
           ? _value.content
           : content // ignore: cast_nullable_to_non_nullable
               as String,
-      totalReaction: null == totalReaction
-          ? _value.totalReaction
-          : totalReaction // ignore: cast_nullable_to_non_nullable
-              as int,
-      totalReply: null == totalReply
-          ? _value.totalReply
-          : totalReply // ignore: cast_nullable_to_non_nullable
-              as int,
-      replyComments: freezed == replyComments
-          ? _value._replyComments
-          : replyComments // ignore: cast_nullable_to_non_nullable
-              as List<SentimentComment>?,
-      reactions: freezed == reactions
-          ? _value._reactions
-          : reactions // ignore: cast_nullable_to_non_nullable
-              as List<SentimentReaction>?,
+      metaData: null == metaData
+          ? _value.metaData
+          : metaData // ignore: cast_nullable_to_non_nullable
+              as SentimentMetaData,
+      replyCommentId: freezed == replyCommentId
+          ? _value.replyCommentId
+          : replyCommentId // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -202,13 +184,8 @@ class _$SentimentCommentImpl
       {required this.id,
       required this.profile,
       required this.content,
-      @JsonKey(name: 'total_reaction') this.totalReaction = 0,
-      @JsonKey(name: 'total_replay') this.totalReply = 0,
-      @JsonKey(name: 'reply_comments')
-      final List<SentimentComment>? replyComments,
-      @JsonKey(name: 'reactions') final List<SentimentReaction>? reactions})
-      : _replyComments = replyComments,
-        _reactions = reactions;
+      @JsonKey(name: 'meta_data') required this.metaData,
+      @JsonKey(name: 'reply_comment') this.replyCommentId});
 
   factory _$SentimentCommentImpl.fromJson(Map<String, dynamic> json) =>
       _$$SentimentCommentImplFromJson(json);
@@ -220,36 +197,15 @@ class _$SentimentCommentImpl
   @override
   final String content;
   @override
-  @JsonKey(name: 'total_reaction')
-  final int totalReaction;
+  @JsonKey(name: 'meta_data')
+  final SentimentMetaData metaData;
   @override
-  @JsonKey(name: 'total_replay')
-  final int totalReply;
-  final List<SentimentComment>? _replyComments;
-  @override
-  @JsonKey(name: 'reply_comments')
-  List<SentimentComment>? get replyComments {
-    final value = _replyComments;
-    if (value == null) return null;
-    if (_replyComments is EqualUnmodifiableListView) return _replyComments;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
-
-  final List<SentimentReaction>? _reactions;
-  @override
-  @JsonKey(name: 'reactions')
-  List<SentimentReaction>? get reactions {
-    final value = _reactions;
-    if (value == null) return null;
-    if (_reactions is EqualUnmodifiableListView) return _reactions;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
+  @JsonKey(name: 'reply_comment')
+  final String? replyCommentId;
 
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'SentimentComment(id: $id, profile: $profile, content: $content, totalReaction: $totalReaction, totalReply: $totalReply, replyComments: $replyComments, reactions: $reactions)';
+    return 'SentimentComment(id: $id, profile: $profile, content: $content, metaData: $metaData, replyCommentId: $replyCommentId)';
   }
 
   @override
@@ -260,10 +216,8 @@ class _$SentimentCommentImpl
       ..add(DiagnosticsProperty('id', id))
       ..add(DiagnosticsProperty('profile', profile))
       ..add(DiagnosticsProperty('content', content))
-      ..add(DiagnosticsProperty('totalReaction', totalReaction))
-      ..add(DiagnosticsProperty('totalReply', totalReply))
-      ..add(DiagnosticsProperty('replyComments', replyComments))
-      ..add(DiagnosticsProperty('reactions', reactions));
+      ..add(DiagnosticsProperty('metaData', metaData))
+      ..add(DiagnosticsProperty('replyCommentId', replyCommentId));
   }
 
   @override
@@ -274,27 +228,16 @@ class _$SentimentCommentImpl
             (identical(other.id, id) || other.id == id) &&
             (identical(other.profile, profile) || other.profile == profile) &&
             (identical(other.content, content) || other.content == content) &&
-            (identical(other.totalReaction, totalReaction) ||
-                other.totalReaction == totalReaction) &&
-            (identical(other.totalReply, totalReply) ||
-                other.totalReply == totalReply) &&
-            const DeepCollectionEquality()
-                .equals(other._replyComments, _replyComments) &&
-            const DeepCollectionEquality()
-                .equals(other._reactions, _reactions));
+            (identical(other.metaData, metaData) ||
+                other.metaData == metaData) &&
+            (identical(other.replyCommentId, replyCommentId) ||
+                other.replyCommentId == replyCommentId));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      id,
-      profile,
-      content,
-      totalReaction,
-      totalReply,
-      const DeepCollectionEquality().hash(_replyComments),
-      const DeepCollectionEquality().hash(_reactions));
+  int get hashCode =>
+      Object.hash(runtimeType, id, profile, content, metaData, replyCommentId);
 
   @JsonKey(ignore: true)
   @override
@@ -313,15 +256,12 @@ class _$SentimentCommentImpl
 
 abstract class _SentimentComment implements SentimentComment {
   const factory _SentimentComment(
-      {required final String id,
-      required final SentimentProfileData profile,
-      required final String content,
-      @JsonKey(name: 'total_reaction') final int totalReaction,
-      @JsonKey(name: 'total_replay') final int totalReply,
-      @JsonKey(name: 'reply_comments')
-      final List<SentimentComment>? replyComments,
-      @JsonKey(name: 'reactions')
-      final List<SentimentReaction>? reactions}) = _$SentimentCommentImpl;
+          {required final String id,
+          required final SentimentProfileData profile,
+          required final String content,
+          @JsonKey(name: 'meta_data') required final SentimentMetaData metaData,
+          @JsonKey(name: 'reply_comment') final String? replyCommentId}) =
+      _$SentimentCommentImpl;
 
   factory _SentimentComment.fromJson(Map<String, dynamic> json) =
       _$SentimentCommentImpl.fromJson;
@@ -333,17 +273,11 @@ abstract class _SentimentComment implements SentimentComment {
   @override
   String get content;
   @override
-  @JsonKey(name: 'total_reaction')
-  int get totalReaction;
+  @JsonKey(name: 'meta_data')
+  SentimentMetaData get metaData;
   @override
-  @JsonKey(name: 'total_replay')
-  int get totalReply;
-  @override
-  @JsonKey(name: 'reply_comments')
-  List<SentimentComment>? get replyComments;
-  @override
-  @JsonKey(name: 'reactions')
-  List<SentimentReaction>? get reactions;
+  @JsonKey(name: 'reply_comment')
+  String? get replyCommentId;
   @override
   @JsonKey(ignore: true)
   _$$SentimentCommentImplCopyWith<_$SentimentCommentImpl> get copyWith =>

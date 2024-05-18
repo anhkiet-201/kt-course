@@ -13,3 +13,9 @@ class UserNativeProfile extends NativeProfile<User> {
 class ArtistNativeProfile extends NativeProfile<Artist> {
   const ArtistNativeProfile({required super.data});
 }
+
+class ErrorNativeProfile extends NativeProfile<User> {
+  const ErrorNativeProfile(): super(
+    data: const User(email: '', name: 'Error user', uuid: '')
+  );
+}

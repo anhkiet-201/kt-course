@@ -3,23 +3,25 @@ import 'package:flutter/services.dart';
 import 'package:kt_course/common/color/color.dart';
 
 class CustomTextField extends StatelessWidget {
-  const CustomTextField(
-      {super.key,
-      this.hintText,
-      this.maxLines,
-      this.style,
-      this.controller,
-      this.obscureText = false,
-      this.suffixIcon,
-      this.prefixIcon,
-      this.keyboardType,
-      this.inputFormatters,
-      this.onChanged,
-      this.autofocus = false,
-      this.focusNode,
-      this.textInputAction,
-      this.validator,
-      this.initValue});
+  const CustomTextField({
+    super.key,
+    this.hintText,
+    this.maxLines,
+    this.style,
+    this.controller,
+    this.obscureText = false,
+    this.suffixIcon,
+    this.prefixIcon,
+    this.keyboardType,
+    this.inputFormatters,
+    this.onChanged,
+    this.autofocus = false,
+    this.focusNode,
+    this.textInputAction,
+    this.validator,
+    this.initValue,
+    this.radius = 5,
+  });
 
   final String? hintText;
   final int? maxLines;
@@ -36,13 +38,15 @@ class CustomTextField extends StatelessWidget {
   final TextInputAction? textInputAction;
   final String? Function(String? value)? validator;
   final String? initValue;
+  final double? radius;
 
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-          color: Colors.grey.withOpacity(0.6),
-          borderRadius: BorderRadius.circular(5)),
+        color: Colors.grey.withOpacity(0.6),
+        borderRadius: BorderRadius.circular(radius ?? 5),
+      ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10),
         child: TextFormField(

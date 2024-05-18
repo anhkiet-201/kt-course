@@ -74,8 +74,10 @@ class FirebaseFireAuth {
     });
   }
 
-  Future<void> confirmNewPassword(
-      {required String oobCode, required String newPassword}) async {
+  Future<void> confirmNewPassword({
+    required String oobCode,
+    required String newPassword,
+  }) async {
     await call(() async {
       await _auth.confirmPasswordReset(code: oobCode, newPassword: newPassword);
     });

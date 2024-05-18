@@ -13,6 +13,7 @@ import 'package:kt_course/core/model/follow/follow.dart';
 import 'package:kt_course/core/model/native_follow/native_follow.dart';
 import 'package:kt_course/core/model/native_search/native_search.dart';
 import 'package:kt_course/core/model/native_sentiment/native_sentiment.dart';
+import 'package:kt_course/core/model/native_sentiment_comment/native_sentiment_comment.dart';
 import 'package:kt_course/core/model/native_song/native_song.dart';
 import 'package:kt_course/core/model/notification/notification.dart';
 import 'package:kt_course/core/model/pay_intent/pay_intent.dart';
@@ -20,6 +21,7 @@ import 'package:kt_course/core/model/play_list/play_list.dart';
 import 'package:kt_course/core/model/play_list_extra_data/play_list_extra_data.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
 import 'package:kt_course/core/model/sentiment/sentiment.dart';
+import 'package:kt_course/core/model/sentiment_comment/sentiment_comment.dart';
 import 'package:kt_course/core/model/sentiment_profile_data/sentiment_profile_data.dart';
 import 'package:kt_course/core/model/sentiment_reaction/sentiment_reaction.dart';
 import 'package:kt_course/core/model/song/song.dart';
@@ -357,5 +359,37 @@ class ApiRepositoryImpl
       fireStore.removeReaction(
         reaction: reaction,
         sentiment: sentiment,
+      );
+
+  @override
+  Future<void> addSentimentComment({
+    required Sentiment sentiment,
+    required SentimentComment comment,
+  }) =>
+      fireStore.addSentimentComment(
+        sentiment: sentiment,
+        comment: comment,
+      );
+
+  @override
+  Future<NativeSentimentComment> getSentimentComment({
+    required SentimentComment comment,
+  }) =>
+      fireStore.getSentimentComment(comment: comment);
+
+  @override
+  Stream<QuerySnapshot<SentimentComment>> openCommentsStream({
+    required Sentiment sentiment,
+  }) =>
+      fireStore.openCommentsStream(sentiment: sentiment);
+
+  @override
+  Future<void> removeSentimentComment({
+    required Sentiment sentiment,
+    required SentimentComment comment,
+  }) =>
+      fireStore.removeSentimentComment(
+        sentiment: sentiment,
+        comment: comment,
       );
 }

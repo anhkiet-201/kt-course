@@ -16,6 +16,7 @@ import 'package:kt_course/core/model/native_follow/native_follow.dart';
 import 'package:kt_course/core/model/native_profile/native_profile.dart';
 import 'package:kt_course/core/model/native_search/native_search.dart';
 import 'package:kt_course/core/model/native_sentiment/native_sentiment.dart';
+import 'package:kt_course/core/model/native_sentiment_comment/native_sentiment_comment.dart';
 import 'package:kt_course/core/model/native_song/native_song.dart';
 import 'package:kt_course/core/model/notification/notification.dart';
 import 'package:kt_course/core/model/pay_intent/pay_intent.dart';
@@ -23,6 +24,7 @@ import 'package:kt_course/core/model/device_fcm_token/device_fcm_token.dart';
 import 'package:kt_course/core/model/play_list/play_list.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
 import 'package:kt_course/core/model/sentiment/sentiment.dart';
+import 'package:kt_course/core/model/sentiment_comment/sentiment_comment.dart';
 import 'package:kt_course/core/model/sentiment_profile_data/sentiment_profile_data.dart';
 import 'package:kt_course/core/model/sentiment_reaction/sentiment_reaction.dart';
 import 'package:kt_course/core/model/song/song.dart';
@@ -702,25 +704,13 @@ class FirebaseFireStoreQuery
         ));
     final nativeSentiment = <NativeSentiment>[];
     for (var sentiment in sentiments.data) {
-      NativeProfile profile;
+      NativeProfile profile =
+          await getNativeProfile(profile: sentiment.profile);
       final reaction = await getSentimentReaction(
         profile: profileData,
         sentiment: sentiment,
       );
-      if (sentiment.profile.type == SentimentProfileType.user) {
-        final user = await getUserByUID(sentiment.profile.profileId);
-        if (user == null) {
-          continue;
-        }
-        profile = UserNativeProfile(data: user);
-      } else {
-        final artist =
-            await getArtistProfileById(id: sentiment.profile.profileId);
-        if (artist == null) {
-          continue;
-        }
-        profile = ArtistNativeProfile(data: artist);
-      }
+
       nativeSentiment.add(NativeSentiment(
         sentiment: sentiment,
         profile: profile,
@@ -729,6 +719,26 @@ class FirebaseFireStoreQuery
     }
     return FirePaginationNativeParse(
         cursor: sentiments.cursor, data: nativeSentiment);
+  }
+
+  Future<NativeProfile> getNativeProfile(
+      {required SentimentProfileData profile}) async {
+    switch (profile.type) {
+      case SentimentProfileType.user:
+        final user = await getUserByUID(profile.profileId);
+        if (user == null) {
+          return const ErrorNativeProfile();
+        }
+        return UserNativeProfile(data: user);
+      case SentimentProfileType.artist:
+        final artist = await getArtistProfileById(id: profile.profileId);
+        if (artist == null) {
+          return const ErrorNativeProfile();
+        }
+        return ArtistNativeProfile(data: artist);
+      default:
+        return const ErrorNativeProfile();
+    }
   }
 
   Future<NativeSong?> getNativeSongById(String id) async {
@@ -783,5 +793,62 @@ class FirebaseFireStoreQuery
       if (data.data.isEmpty) return null;
       return SentimentReaction.fromJson(data.data.first);
     });
+  }
+
+  Future<void> addSentimentComment({
+    required Sentiment sentiment,
+    required SentimentComment comment,
+  }) async {
+    await call(() async {
+      final ref = _sentimentCollection.doc(sentiment.id);
+      await ref.collection('comments').doc(comment.id).add(
+            comment.toJson(),
+          );
+    });
+  }
+
+  Future<void> removeSentimentComment({
+    required Sentiment sentiment,
+    required SentimentComment comment,
+  }) async {
+    await call(() async {
+      final ref = _sentimentCollection.doc(sentiment.id);
+      await ref.collection('comments').doc(comment.id).delete();
+    });
+  }
+
+  Stream<QuerySnapshot<SentimentComment>> openCommentsStream({
+    required Sentiment sentiment,
+    SentimentComment? replyComment,
+  }) {
+    return _sentimentCollection
+        .doc(sentiment.id)
+        .collection('comments')
+        .where(
+          'reply_comment',
+          isEqualTo: replyComment?.id,
+        )
+        .orderBy(
+          'meta_data.created_at',
+          descending: false,
+        )
+        .withConverter(
+          fromFirestore: (snapshot, _) {
+            return SentimentComment.fromJson(snapshot.data()!);
+          },
+          toFirestore: (comment, _) => comment.toJson(),
+        )
+        .snapshots();
+  }
+
+  Future<NativeSentimentComment> getSentimentComment({
+    required SentimentComment comment,
+  }) async {
+    NativeProfile profile = await getNativeProfile(profile: comment.profile);
+    return NativeSentimentComment(
+      comment: comment,
+      profile: profile,
+      isOwner: comment.profile.profileId == auth.currentUser?.uid,
+    );
   }
 }

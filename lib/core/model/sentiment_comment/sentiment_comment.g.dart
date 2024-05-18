@@ -13,14 +13,9 @@ _$SentimentCommentImpl _$$SentimentCommentImplFromJson(
       profile: SentimentProfileData.fromJson(
           json['profile'] as Map<String, dynamic>),
       content: json['content'] as String,
-      totalReaction: (json['total_reaction'] as num?)?.toInt() ?? 0,
-      totalReply: (json['total_replay'] as num?)?.toInt() ?? 0,
-      replyComments: (json['reply_comments'] as List<dynamic>?)
-          ?.map((e) => SentimentComment.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      reactions: (json['reactions'] as List<dynamic>?)
-          ?.map((e) => SentimentReaction.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      metaData:
+          SentimentMetaData.fromJson(json['meta_data'] as Map<String, dynamic>),
+      replyCommentId: json['reply_comment'] as String?,
     );
 
 Map<String, dynamic> _$$SentimentCommentImplToJson(
@@ -29,8 +24,6 @@ Map<String, dynamic> _$$SentimentCommentImplToJson(
       'id': instance.id,
       'profile': instance.profile.toJson(),
       'content': instance.content,
-      'total_reaction': instance.totalReaction,
-      'total_replay': instance.totalReply,
-      'reply_comments': instance.replyComments?.map((e) => e.toJson()).toList(),
-      'reactions': instance.reactions?.map((e) => e.toJson()).toList(),
+      'meta_data': instance.metaData.toJson(),
+      'reply_comment': instance.replyCommentId,
     };

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:insta_image_viewer/insta_image_viewer.dart';
 import 'package:jiffy/jiffy.dart';
+import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/common/extensions/iterable_extension.dart';
@@ -242,26 +243,30 @@ class _Sentiment extends StatelessWidget
         padding: const EdgeInsets.only(left: 88, right: 16, top: 8, bottom: 8),
         child: Row(
           children: [
-            Observer(
-              builder: (context) {
-                return _buildReactionButton(
-                  text: '${ctrl.reactionCount}',
-                  icon: ctrl.isReacted ? CupertinoIcons.heart_fill : CupertinoIcons.suit_heart,
-                  iconColor: ctrl.isReacted ? Colors.redAccent : null,
-                  onPressed: () {
-                    if (ctrl.isReacted) {
-                      ctrl.removeReaction();
-                    } else {
-                      ctrl.addReaction();
-                    }
-                  },
-                );
-              }
-            ),
+            Observer(builder: (context) {
+              return _buildReactionButton(
+                text: '${ctrl.reactionCount}',
+                icon: ctrl.isReacted
+                    ? CupertinoIcons.heart_fill
+                    : CupertinoIcons.suit_heart,
+                iconColor: ctrl.isReacted ? Colors.redAccent : null,
+                onPressed: () {
+                  if (ctrl.isReacted) {
+                    ctrl.removeReaction();
+                  } else {
+                    ctrl.addReaction();
+                  }
+                },
+              );
+            }),
             _buildReactionButton(
-                text: '${nativeSentiment.metaData.totalComment}',
-                icon: CupertinoIcons.chat_bubble,
-                onPressed: () {})
+              text: '${nativeSentiment.metaData.totalComment}',
+              icon: CupertinoIcons.chat_bubble,
+              onPressed: () {
+                nav.toSentimentComments(
+                    sentiment: nativeSentiment.rawSentiment);
+              },
+            )
           ],
         ),
       );

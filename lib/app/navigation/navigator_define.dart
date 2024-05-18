@@ -4,6 +4,8 @@ import 'package:flutter/widgets.dart' as material;
 import 'package:kt_course/core/di/injector.dart';
 import 'package:kt_course/core/model/native_song/native_song.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
+import 'package:kt_course/core/model/sentiment/sentiment.dart';
+import 'package:kt_course/core/model/sentiment_comment/sentiment_comment.dart';
 import 'package:kt_course/core/navigation/navigator.dart';
 import 'package:kt_course/core/model/song/song.dart';
 import 'package:kt_course/core/reactive/storage_value/controller/storage_value.dart';
@@ -49,6 +51,8 @@ import 'package:kt_course/ui/widgets/playlist_details/controller/playlist_detail
 import 'package:kt_course/ui/widgets/playlist_details/playlist_details.dart';
 import 'package:kt_course/ui/widgets/reset_password/controller/reset_password_controller.dart';
 import 'package:kt_course/ui/widgets/reset_password/reset_password.dart';
+import 'package:kt_course/ui/widgets/sentiment_comments_widget/controller/sentiment_comments_widget_controller.dart';
+import 'package:kt_course/ui/widgets/sentiment_comments_widget/sentiment_comments_widgets.dart';
 import 'package:kt_course/ui/widgets/settings/bottom_sheet/controller/setting_options_sheet_controller.dart';
 import 'package:kt_course/ui/widgets/settings/bottom_sheet/setting_options_sheet.dart';
 import 'package:kt_course/ui/widgets/settings/bottom_sheet/settings_options_sheet_item.dart';
@@ -342,5 +346,15 @@ class NavigationDefine with AuthControllerProvider {
       title: 'choose_a_song',
     );
     return controller.pickedSong;
+  }
+
+  Future<void> toSentimentComments({required Sentiment sentiment, SentimentComment? replyComment,}) async {
+    _navigator.showBottomSheet(
+      Provider(
+        create: (context) => SentimentCommentsWidgetController(sentiment: sentiment, replyComment: replyComment,),
+        child: const SentimentCommentsWidget(),
+      ),
+      title: 'comments'
+    );
   }
 }

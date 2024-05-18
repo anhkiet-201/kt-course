@@ -144,5 +144,8 @@
     "choose_a_song": "Choose a song",
     "search_a_song": "Search a song",
     "ok": "OK",
-    "sentiment_posted_successfully": "Sentiment posted successfully!"
+    "sentiment_posted_successfully": "Sentiment posted successfully!",
+    "comments": "Comments",
+    "no_comments": "No comments.",
+    "your_comment": "Your comment..."
 }
