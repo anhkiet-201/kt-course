@@ -31,6 +31,7 @@ import 'package:kt_course/core/model/user/user.dart';
 import 'package:kt_course/global/api/repository/api_repository.dart';
 import 'package:kt_course/global/auth/auth_repository_provider.dart';
 import 'package:kt_course/global/firebase_messaging/firebase_messaging.dart';
+import 'package:kt_course/ui/pages/profile/controller/profile_controller.dart';
 
 class ApiRepositoryImpl
     with
@@ -391,5 +392,32 @@ class ApiRepositoryImpl
       fireStore.removeSentimentComment(
         sentiment: sentiment,
         comment: comment,
+      );
+
+  @override
+  Future<FirePaginationNativeParse<NativeSentiment, Sentiment>>
+      getSentimentsByProfile({
+    CursorType<Sentiment>? cursor,
+    int limit = 20,
+    required SentimentProfileData profileData,
+    required Profile profile,
+  }) =>
+          fireStore.getSentimentsByProfile(
+            profileData: profileData,
+            profile: profile,
+            limit: limit,
+            cursor: cursor,
+          );
+
+  @override
+  Future<FirePagination<Song>> getAllUploadedSongsByArtistId({
+    CursorType<Song>? cursor,
+    int limit = 12,
+    required String artistId,
+  }) =>
+      fireStore.getAllUploadedSongsByArtistId(
+        artistId: artistId,
+        cursor: cursor,
+        limit: limit,
       );
 }

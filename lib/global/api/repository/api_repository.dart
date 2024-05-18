@@ -21,6 +21,7 @@ import 'package:kt_course/core/model/song/song.dart';
 import 'package:kt_course/core/model/subscription_plans/subscription_plans.dart';
 import 'package:kt_course/core/model/tags_meta_data/tags_meta_data.dart';
 import 'package:kt_course/core/model/user/user.dart';
+import 'package:kt_course/ui/pages/profile/controller/profile_controller.dart';
 
 abstract interface class ApiRepository extends BaseRepository {
   Future<void> registerAsArtist({required Artist artist});
@@ -183,5 +184,19 @@ abstract interface class ApiRepository extends BaseRepository {
 
   Future<NativeSentimentComment> getSentimentComment({
     required SentimentComment comment,
+  });
+
+  Future<FirePaginationNativeParse<NativeSentiment, Sentiment>>
+      getSentimentsByProfile({
+    CursorType<Sentiment>? cursor,
+    int limit = 20,
+    required SentimentProfileData profileData,
+    required Profile profile,
+  });
+
+  Future<FirePagination<Song>> getAllUploadedSongsByArtistId({
+    CursorType<Song>? cursor,
+    int limit = 12,
+    required String artistId,
   });
 }
