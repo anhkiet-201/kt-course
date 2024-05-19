@@ -411,6 +411,32 @@ class FirebaseFireStoreQuery
     return playableList;
   }
 
+  Future<Song?> getSongById({required String songId}) async {
+    return call(() => _songCollection.doc(songId).getOne);
+  }
+
+  Future<PlayableList?> getSongWithRecommended({required String songId}) async {
+    final song = await getSongById(songId: songId);
+    if (song == null) return null;
+    final recommended = await _getRecommendedSongs(song: song);
+    final nativesongs = <NativeSong>[];
+    for (var parsedSong in [song, ...recommended.data]) {
+      final nativeS = await _getNativeSong(song: parsedSong);
+      if (nativeS != null) {
+        nativesongs.add(nativeS);
+      }
+    }
+    return PlayableList(
+      song: nativesongs,
+      id: '${song.id}_shared_song',
+      cover: nativesongs
+          .firstWhere((element) => element.song.cover != null)
+          .song
+          .cover,
+      name: nativesongs.first.song.name,
+    );
+  }
+
   Future<List<PlayableList>> getAddedPlaylistMostSongs() async {
     final songMetaDatas =
         (await _songsMetaDataAddedMostSince(day: 7).getPagination(limit: 20));

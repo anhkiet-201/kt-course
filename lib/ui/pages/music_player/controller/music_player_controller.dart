@@ -3,9 +3,11 @@
 import 'dart:async';
 
 import 'package:kt_course/app/navigation/navigator_define.dart';
+import 'package:kt_course/common/constants.dart';
 import 'package:kt_course/core/logger/logger.dart';
 import 'package:kt_course/global/player/player_controller_provider.dart';
 import 'package:mobx/mobx.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
 part 'music_player_controller.g.dart';
 
@@ -14,7 +16,6 @@ class MusicPlayerController = _MusicPlayerControllerBase
 
 abstract class _MusicPlayerControllerBase extends BaseController
     with Store, PlayerControllerProvider {
-
   @readonly
   int _playPosition = 0;
 
@@ -55,6 +56,12 @@ abstract class _MusicPlayerControllerBase extends BaseController
   onEndSeek(double value) {
     playerController.seekTo(duration: Duration(milliseconds: value.toInt()));
     _isSeeking = false;
+  }
+
+  share() {
+    final songId = playerController.currentPlay?.song.id ?? '';
+    if (songId.isEmpty) return;
+    Share.shareUri(Uri.parse(Constants.songDeepLinks + songId));
   }
 
   @override

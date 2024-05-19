@@ -4,4 +4,6 @@ class Constants {
   static final passwordRegex = RegExp(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,15}$');
 
   static final linkRegx = RegExp(r'^((http|https)://)?([^\s]+\.[^\s]+)(\/[^\s]*)?$', caseSensitive: false);
+
+  static const songDeepLinks = 'https://datn-578a6.firebaseapp.com/deeplinks/action?mode=openSong&songId=';
 }

@@ -420,4 +420,8 @@ class ApiRepositoryImpl
         cursor: cursor,
         limit: limit,
       );
+
+  @override
+  Future<PlayableList?> getSongWithRecommended({required String songId}) =>
+      fireStore.getSongWithRecommended(songId: songId);
 }

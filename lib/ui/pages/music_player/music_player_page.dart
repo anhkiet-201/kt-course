@@ -82,6 +82,7 @@ class MusicPlayerPage extends StatelessWidget
   }
 
   Widget get _player => Builder(builder: (context) {
+    final ctrl = controller(context);
         return SizedBox(
           height: context.height,
           width: context.width,
@@ -111,6 +112,17 @@ class MusicPlayerPage extends StatelessWidget
                               .tr(context: context) ??
                           ''),
                       titleTextStyle: context.textTheme.titleMedium,
+                      actions: [
+                        GestureDetector(
+                          onTap: ctrl.share,
+                          child: const Icon(
+                            Icons.share_rounded,
+                          ),
+                        ),
+                        const SizedBox(
+                          width: 16,
+                        ),
+                      ],
                     )).animate().fade(
                           duration: 300.ms,
                           delay: 300.ms,

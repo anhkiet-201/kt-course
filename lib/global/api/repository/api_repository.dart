@@ -199,4 +199,6 @@ abstract interface class ApiRepository extends BaseRepository {
     int limit = 12,
     required String artistId,
   });
+
+  Future<PlayableList?> getSongWithRecommended({required String songId});
 }
