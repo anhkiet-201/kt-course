@@ -5,6 +5,9 @@ import 'dart:async';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/extensions/duration_extensions.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
+import 'package:kt_course/global/auth/auth_controller_provider.dart';
+import 'package:kt_course/global/mobile_ads/ads_type/ads_type.dart';
+import 'package:kt_course/global/mobile_ads/controller/mobile_ads_controller.dart';
 import 'package:kt_course/global/player/player_controller_provider.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
@@ -14,7 +17,7 @@ class PlaylistDetailsController = _PlaylistDetailsControllerBase
     with _$PlaylistDetailsController;
 
 abstract class _PlaylistDetailsControllerBase extends BaseController
-    with Store, PlayerControllerProvider {
+    with Store, PlayerControllerProvider, AuthControllerProvider {
   final PlayableList playableList;
 
   String get totalDuration {
@@ -25,6 +28,9 @@ abstract class _PlaylistDetailsControllerBase extends BaseController
   ReactionDisposer? _autoOpenPlayerPage;
 
   _PlaylistDetailsControllerBase({required this.playableList}) {
+    if (!authController.isPremium) {
+       MobileAdsController.instance.loadAd(type: RewardedType());
+    }
     _autoOpenPlayerPage = reaction((p0) => playerController.hasPlayer, (p0) {
       if (p0) {
         nav.pop();

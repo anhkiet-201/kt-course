@@ -60,7 +60,6 @@ class MobileAdsController extends BaseController {
         },
       ),
     );
-    await Future.doWhile(() => rewardedAd == null);
     return rewardedAd as T;
   }
 

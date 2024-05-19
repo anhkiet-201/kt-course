@@ -1,18 +1,20 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
+import 'package:kt_course/global/auth/auth_controller_provider.dart';
+import 'package:kt_course/global/mobile_ads/ads_type/ads_type.dart';
+import 'package:kt_course/ui/widgets/ads/s_ads.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
 import 'package:kt_course/ui/widgets/card/play_list_card.dart';
 import 'package:kt_course/ui/widgets/discover_recommended_section/controller/discover_section_controller.dart';
 import 'package:kt_course/ui/widgets/placeholder/s_placeholder.dart';
 
-class DiscoverRecommendedSection extends StatelessWidget {
-  DiscoverRecommendedSection({
-    super.key,
-    required this.discoverSectionType
-  });
+class DiscoverRecommendedSection extends StatelessWidget
+    with AuthControllerProvider {
+  DiscoverRecommendedSection({super.key, required this.discoverSectionType});
 
   final DiscoverSectionType discoverSectionType;
 
@@ -36,8 +38,7 @@ class DiscoverRecommendedSection extends StatelessWidget {
                         width: 100,
                         borderRadius: BorderRadius.circular(5),
                       )
-                    : _title(
-                        discoverSectionType.title.tr(context: context));
+                    : _title(discoverSectionType.title.tr(context: context));
               }),
             ),
             const SizedBox(
@@ -67,7 +68,10 @@ class DiscoverRecommendedSection extends StatelessWidget {
                                 ),
                               ),
                       )
-                  ],
+                  ]..insert(
+                      length ~/ 2 + 1,
+                      _ads,
+                    ),
                 ),
               );
             }),
@@ -77,13 +81,28 @@ class DiscoverRecommendedSection extends StatelessWidget {
     });
   }
 
+  Widget get _ads => Builder(
+        builder: (BuildContext context) {
+          return !authController.isPremium
+              ? SAds(
+                  BannerType.adaptive(
+                    size: const AdSize(
+                      width: 170,
+                      height: 170,
+                    ),
+                  ),
+                )
+              : const SizedBox.shrink();
+        },
+      );
+
   Widget get _cardLoading => SPlaceholder(
         width: 170,
         height: 170,
         borderRadius: BorderRadius.circular(5),
       );
 
-    /// Mark the special text by %/text%
+  /// Mark the special text by %/text%
   Widget _title(String text) => Builder(builder: (context) {
         final buildText = text.split('%');
         return Text.rich(
