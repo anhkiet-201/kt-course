@@ -75,7 +75,7 @@ class FirebaseFireStoreQuery
     await call(() => _fireStore.runTransaction((transaction) async {
           transaction.update(_userCollection.doc(user.uuid),
               user.copyWith(artistId: art.id).toJson());
-          transaction.set(_artistCollection.doc(art.id), art.toJson());
+          transaction.set(_artistCollection.doc(art.id), art);
         }));
   }
 
