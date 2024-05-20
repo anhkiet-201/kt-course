@@ -81,7 +81,7 @@ class DiscoverRecommendedSection extends StatelessWidget
     });
   }
 
-  Widget get _ads => Builder(
+  Widget get _ads => Observer(
         builder: (BuildContext context) {
           return !authController.isPremium
               ? SAds(

@@ -163,7 +163,7 @@ class DiscoverPage extends StatelessWidget
         );
       });
 
-  Widget get _topAds => Builder(
+  Widget get _topAds => Observer(
         builder: (BuildContext context) {
           return !authController.isPremium
               ? SAds(
