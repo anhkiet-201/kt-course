@@ -22,9 +22,11 @@ class AuthRepositoryImpl
             email: loginMethodProvider.email,
             password: loginMethodProvider.password);
       } else if (loginMethodProvider is GoogleLoginProvider) {
-        await auth.signWithGoogle(); 
+        final user = await auth.signWithGoogle();
+        if (user != null) {
+          await fireStore.addUser(user);
+        }
       }
-      await func.createStripeAccIfNeed();
     } catch (e) {
       await auth.signOut();
       rethrow;
@@ -49,11 +51,14 @@ class AuthRepositoryImpl
       required int age,
       required Gender? gender}) async {
     final fUser = await auth.signUp(
-        email: email, password: password, name: name, age: age, gender: gender,);
-    if (fUser == null) return false;
-    await fireStore.addUser(
-      fUser
+      email: email,
+      password: password,
+      name: name,
+      age: age,
+      gender: gender,
     );
+    if (fUser == null) return false;
+    await fireStore.addUser(fUser);
     return true;
   }
 

@@ -14,17 +14,29 @@ class FirebaseFireAuth {
         _auth.signInWithEmailAndPassword(email: email, password: password));
   }
 
-  Future<void> signWithGoogle() async {
+  Future<model.User?> signWithGoogle() async {
     final account = await _googleSignIn.signIn();
     final authentication = await account?.authentication;
     if (authentication == null) {
       throw APIError(messages: ['Login failure!']);
     }
-    await call(() async {
-      await _auth.signInWithCredential(
+    return await call(() async {
+      final credential = await _auth.signInWithCredential(
         GoogleAuthProvider.credential(
           accessToken: authentication.accessToken,
         ),
+      );
+      final user = credential.user;
+      if (user == null || !(credential.additionalUserInfo?.isNewUser ?? false)) {
+        return null;
+      }
+      return model.User(
+        email: user.email ?? '',
+        name: user.displayName ?? '',
+        uuid: user.uid,
+        gender: Gender.preferNotToSay,
+        avatar: user.photoURL,
+        phone: user.phoneNumber,
       );
     });
   }
