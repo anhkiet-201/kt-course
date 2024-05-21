@@ -29,7 +29,7 @@ class FollowView extends StatelessWidget
     final avatar = switch (follow.profile) {
       UserNativeProfile userProfile => Avatar.user(user: userProfile.data),
       ArtistNativeProfile artistProfile =>
-        Avatar.artist(artist: artistProfile.data),
+        Avatar.artist(artist: artistProfile.data, size: 50,),
       _ => const SizedBox()
     };
     final name = switch (follow.profile) {
