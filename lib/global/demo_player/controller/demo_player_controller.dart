@@ -43,7 +43,7 @@ abstract class _DemoPlayerControllerBase extends BaseController
   int? duration;
 
   @readonly
-  Song? _song;
+  String? _playId;
 
   ReactionDisposer? _disposer;
 
@@ -68,11 +68,11 @@ abstract class _DemoPlayerControllerBase extends BaseController
   }
 
   @action
-  Future<void> play({required Song song, int? start, int? end}) async {
+  Future<void> play({required Song song, int? start, int? end, String? playId}) async {
     duration = song.duration;
     this.start = start;
     this.end = end;
-    _song = song;
+    _playId = playId ?? song.id;
     _isLoading = true;
     playerController.pause();
     if (_audioPlayer.source != null) {
@@ -97,7 +97,7 @@ abstract class _DemoPlayerControllerBase extends BaseController
 
   @action
   Future<void> stop() async {
-    _song = null;
+    _playId = null;
     _position = Duration.zero;
     if (!_isPlaying) {
       return;

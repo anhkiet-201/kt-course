@@ -59,7 +59,7 @@ class SongPickerItem extends StatelessWidget with DemoPlayerControllerProvider {
               const Spacer(),
               Observer(builder: (_) {
                 if (demoPlayerController.isLoading &&
-                    (demoPlayerController.song?.id ?? '') ==
+                    (demoPlayerController.playId ?? '') ==
                         nativeSong.song.id) {
                   return const Padding(
                     padding: EdgeInsets.all(8.0),
@@ -80,13 +80,13 @@ class SongPickerItem extends StatelessWidget with DemoPlayerControllerProvider {
                   if (demoPlayerController.isPlaying) {
                     demoPlayerController.stop();
                   } else {
-                    demoPlayerController.play(song: nativeSong.song);
+                    demoPlayerController.play(song: nativeSong.song, playId: nativeSong.song.id,);
                   }
                 },
                 child: Observer(builder: (_) {
                   return Icon(
                     demoPlayerController.isPlaying &&
-                            (demoPlayerController.song?.id ?? '') ==
+                            (demoPlayerController.playId ?? '') ==
                                 nativeSong.song.id
                         ? Icons.stop_circle_rounded
                         : Icons.play_circle_fill_rounded,

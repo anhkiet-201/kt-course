@@ -1,12 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
-import 'package:kt_course/global/mobile_ads/ads_type/ads_type.dart';
-import 'package:kt_course/ui/widgets/ads/s_ads.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
 import 'package:kt_course/ui/widgets/card/play_list_card.dart';
 import 'package:kt_course/ui/widgets/discover_recommended_section/controller/discover_section_controller.dart';

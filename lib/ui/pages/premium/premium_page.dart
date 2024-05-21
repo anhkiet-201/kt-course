@@ -12,6 +12,7 @@ import 'package:kt_course/gen/assets.gen.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/ui/pages/premium/controller/premium_controller.dart';
 import 'package:kt_course/ui/widgets/bouncing_tap_wrapper/bouncing_tap_wrapper.dart';
+import 'package:kt_course/ui/widgets/image/s_image.dart';
 import 'package:kt_course/ui/widgets/subscription_plans_list/subscription_plans_list.dart';
 
 class PremiumPage extends StatelessWidget
@@ -61,11 +62,9 @@ class PremiumPage extends StatelessWidget
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(10),
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(color: context.color.primary),
-                      child: const SizedBox.square(
-                        dimension: 300,
-                      ),
+                    child: SizedBox.square(
+                      dimension: 300,
+                      child: SImage(url: Assets.images.appLogo),
                     ),
                   ),
                   const SizedBox(
@@ -92,7 +91,8 @@ class PremiumPage extends StatelessWidget
                     height: 10,
                   ),
                   Text(
-                    'available_to'.tr(args: [subPlan.expiredDate.toDateTimeFormat]),
+                    'available_to'
+                        .tr(args: [subPlan.expiredDate.toDateTimeFormat]),
                     style: context.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: context.color.onBackground,
@@ -109,7 +109,7 @@ class PremiumPage extends StatelessWidget
         );
       });
 
-      Widget _description(SubscriptionPlans plan) => Builder(builder: (context) {
+  Widget _description(SubscriptionPlans plan) => Builder(builder: (context) {
         final list = plan.descriptions;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,

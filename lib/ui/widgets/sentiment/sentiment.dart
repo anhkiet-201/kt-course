@@ -217,8 +217,8 @@ class _Sentiment extends StatelessWidget
                             key: Key('song-media${data.song.id}'),
                             onVisibilityChanged: (VisibilityInfo info) {
                               if (info.visibleFraction <= 0 &&
-                                  demoPlayerController.song?.id ==
-                                      data.song.id) {
+                                  demoPlayerController.playId ==
+                                      nativeSentiment.id) {
                                 demoPlayerController.stop();
                               }
                             },
@@ -226,6 +226,7 @@ class _Sentiment extends StatelessWidget
                               nativeSong: data,
                               start: e.start,
                               end: e.end,
+                              sentimentId: ctrl.nativeSentiment.id,
                             ),
                           );
                         },
@@ -258,15 +259,13 @@ class _Sentiment extends StatelessWidget
                 },
               );
             }),
-            Observer(
-              builder: (context) {
-                return _buildReactionButton(
-                  text: '${ctrl.commentCount}',
-                  icon: CupertinoIcons.chat_bubble,
-                  onPressed: ctrl.openComment,
-                );
-              }
-            )
+            Observer(builder: (context) {
+              return _buildReactionButton(
+                text: '${ctrl.commentCount}',
+                icon: CupertinoIcons.chat_bubble,
+                onPressed: ctrl.openComment,
+              );
+            })
           ],
         ),
       );

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:kt_course/common/extensions/hero_animation_extensions.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
+import 'package:kt_course/gen/assets.gen.dart';
 import 'package:kt_course/ui/pages/splash/controller/splash_controller.dart';
+import 'package:kt_course/ui/widgets/image/s_image.dart';
 
 class SplashPage extends StatelessWidget
   with ControllerProvider<SplashController> {
@@ -19,8 +21,8 @@ class SplashPage extends StatelessWidget
           Center(
             child: Transform.scale(
               scale: 0.7,
-              child: Image.asset(
-                'assets/images/splash_logo.png'
+              child: SImage(
+                url: Assets.images.appLogo
               ).heroTag('splash_logo'),
             ),
           ),
