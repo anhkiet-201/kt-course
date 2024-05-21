@@ -7,6 +7,7 @@ import 'package:kt_course/core/model/native_sentiment_comment/native_sentiment_c
 import 'package:kt_course/core/model/sentiment/sentiment.dart';
 import 'package:kt_course/core/model/sentiment_comment/sentiment_comment.dart';
 import 'package:kt_course/global/api/api_repository_provider.dart';
+import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
 part 'comment_item_controller.g.dart';
@@ -15,7 +16,7 @@ class CommentItemController = _CommentItemControllerBase
     with _$CommentItemController;
 
 abstract class _CommentItemControllerBase extends BaseController
-    with Store, ApiRepositoryProvider {
+    with Store, ApiRepositoryProvider, AuthControllerProvider {
   final SentimentComment comment;
   final Sentiment sentiment;
   _CommentItemControllerBase({
@@ -34,11 +35,16 @@ abstract class _CommentItemControllerBase extends BaseController
   @readonly
   NativeSentimentComment? _nativeSentimentComment;
 
+  bool get isOwner {
+    return comment.profile.profileId == authController.user?.uuid;
+  }
+
   @action
   Future<void> _initalize() async {
     try {
       _isLoading = true;
-      _nativeSentimentComment = await apiRepository.getSentimentComment(comment: comment);
+      _nativeSentimentComment =
+          await apiRepository.getSentimentComment(comment: comment);
       _isLoading = false;
     } catch (error) {
       log.e(error);

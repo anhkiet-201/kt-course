@@ -13,11 +13,15 @@ part 'sentiment_controller.g.dart';
 
 class SentimentController = _SentimentControllerBase with _$SentimentController;
 
-abstract class _SentimentControllerBase extends BaseController with Store, ApiRepositoryProvider {
+abstract class _SentimentControllerBase extends BaseController
+    with Store, ApiRepositoryProvider {
   final NativeSentiment nativeSentiment;
   final SentimentProfileData profile;
 
-  _SentimentControllerBase({required this.nativeSentiment, required this.profile,}) {
+  _SentimentControllerBase({
+    required this.nativeSentiment,
+    required this.profile,
+  }) {
     reaction = nativeSentiment.reaction;
   }
 
@@ -30,23 +34,39 @@ abstract class _SentimentControllerBase extends BaseController with Store, ApiRe
   @readonly
   late int _reactionCount = nativeSentiment.metaData.totalReaction;
 
+  @readonly
+  late int _commentCount = nativeSentiment.metaData.totalComment;
+
   @action
   Future<void> addReaction() async {
     try {
-      reaction = await apiRepository.addReaction(profile: profile, sentiment: nativeSentiment.rawSentiment,);
-      _reactionCount ++;
-    } catch(error) {
+      reaction = await apiRepository.addReaction(
+        profile: profile,
+        sentiment: nativeSentiment.rawSentiment,
+      );
+      _reactionCount++;
+    } catch (error) {
       nav.showSnackBar(error: error);
       log.e(error);
     }
   }
 
   @action
+  Future<void> openComment() async {
+    _commentCount = await nav.toSentimentComments(
+      sentiment: nativeSentiment.rawSentiment,
+    );
+  }
+
+  @action
   Future<void> removeReaction() async {
-    if(reaction == null) return;
+    if (reaction == null) return;
     try {
-      await apiRepository.removeReaction(reaction: reaction!, sentiment: nativeSentiment.rawSentiment,);
-      _reactionCount --;
+      await apiRepository.removeReaction(
+        reaction: reaction!,
+        sentiment: nativeSentiment.rawSentiment,
+      );
+      _reactionCount--;
       reaction = null;
     } catch (error) {
       nav.showSnackBar(error: error);

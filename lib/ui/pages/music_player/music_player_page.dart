@@ -82,7 +82,6 @@ class MusicPlayerPage extends StatelessWidget
   }
 
   Widget get _player => Builder(builder: (context) {
-    final ctrl = controller(context);
         return SizedBox(
           height: context.height,
           width: context.width,
@@ -114,9 +113,11 @@ class MusicPlayerPage extends StatelessWidget
                       titleTextStyle: context.textTheme.titleMedium,
                       actions: [
                         GestureDetector(
-                          onTap: ctrl.share,
+                          onTap: () {
+                            nav.showConfirm(_menu(context));
+                          },
                           child: const Icon(
-                            Icons.share_rounded,
+                            Icons.more_vert_rounded,
                           ),
                         ),
                         const SizedBox(
@@ -169,6 +170,84 @@ class MusicPlayerPage extends StatelessWidget
                 ),
               )
             ],
+          ),
+        );
+      });
+
+  Widget _menu(BuildContext context) => Builder(builder: (_) {
+        final ctrl = controller(context);
+        return Column(
+          children: [
+            const SizedBox(
+              height: 16,
+            ),
+            _buidMenuItem(
+              action: ctrl.share,
+              icon: Icons.share_rounded,
+              label: 'share_this_song',
+            ),
+            const SizedBox(
+              height: 16,
+            ),
+            _buidMenuItem(
+              action: () {
+                final songId = playerController.currentPlay?.song.id;
+                if (songId == null) return;
+                nav.toReport(songId);
+              },
+              icon: Icons.report_outlined,
+              label: 'report_this_song',
+            ),
+            const SizedBox(
+              height: 16,
+            ),
+          ],
+        );
+      });
+
+  Widget _buidMenuItem({
+    required Function() action,
+    required IconData icon,
+    required String label,
+    Color? color,
+  }) =>
+      Builder(builder: (context) {
+        return Container(
+          decoration: BoxDecoration(
+              color: Color.lerp(
+                  context.color.background, SColors.cardContainer, 0.5),
+              borderRadius: BorderRadius.circular(10)),
+          margin: const EdgeInsets.symmetric(horizontal: 10),
+          child: TextButton(
+            onPressed: () {
+              nav.pop();
+              action();
+            },
+            style: TextButton.styleFrom(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              child: Row(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(right: 12),
+                    child: Icon(
+                      icon,
+                      color: color ?? context.color.onBackground,
+                    ),
+                  ),
+                  Text(
+                    label.tr(),
+                    style: context.textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                  const Spacer(),
+                ],
+              ),
+            ),
           ),
         );
       });

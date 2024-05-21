@@ -25,6 +25,8 @@ abstract class _SentimentCommentsWidgetControllerBase extends BaseController
   @readonly
   ObservableList<NativeSentimentComment> _comments = ObservableList();
 
+  int get totalComents => _comments.length;
+
   SentimentComment? replyComment;
 
   final Sentiment sentiment;

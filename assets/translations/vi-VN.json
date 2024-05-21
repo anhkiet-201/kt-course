@@ -147,5 +147,10 @@
     "sentiment_posted_successfully": "Cảm xúc đã đăng thành công!",
     "comments": "Bình luận",
     "no_comments": "Không có bình luận.",
-    "your_comment": "Bình luận của bạn..."
+    "your_comment": "Bình luận của bạn...",
+    "reported_a_song": "Bạn đã báo cáo một bài hát",
+    "add_report": "Báo cáo",
+    "report_this_song": "Báo cáo bài hát này",
+    "share_this_song": "Chia sẻ bài hát này",
+    "Whats_wrong_with_this_song": "Có vấn đề gì với bài hát này?"
 }

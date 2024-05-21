@@ -68,10 +68,7 @@ class DiscoverRecommendedSection extends StatelessWidget
                                 ),
                               ),
                       )
-                  ]..insert(
-                      length ~/ 2 + 1,
-                      _ads,
-                    ),
+                  ],
                 ),
               );
             }),
@@ -81,20 +78,20 @@ class DiscoverRecommendedSection extends StatelessWidget
     });
   }
 
-  Widget get _ads => Observer(
-        builder: (BuildContext context) {
-          return !authController.isPremium
-              ? SAds(
-                  BannerType.adaptive(
-                    size: const AdSize(
-                      width: 170,
-                      height: 170,
-                    ),
-                  ),
-                )
-              : const SizedBox.shrink();
-        },
-      );
+  // Widget get _ads => Observer(
+  //       builder: (BuildContext context) {
+  //         return !authController.isPremium
+  //             ? SAds(
+  //                 BannerType.adaptive(
+  //                   size: const AdSize(
+  //                     width: 170,
+  //                     height: 170,
+  //                   ),
+  //                 ),
+  //               )
+  //             : const SizedBox.shrink();
+  //       },
+  //     );
 
   Widget get _cardLoading => SPlaceholder(
         width: 170,

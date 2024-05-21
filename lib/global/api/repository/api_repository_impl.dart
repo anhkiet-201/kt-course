@@ -20,6 +20,7 @@ import 'package:kt_course/core/model/pay_intent/pay_intent.dart';
 import 'package:kt_course/core/model/play_list/play_list.dart';
 import 'package:kt_course/core/model/play_list_extra_data/play_list_extra_data.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
+import 'package:kt_course/core/model/report_flag/report_flag.dart';
 import 'package:kt_course/core/model/sentiment/sentiment.dart';
 import 'package:kt_course/core/model/sentiment_comment/sentiment_comment.dart';
 import 'package:kt_course/core/model/sentiment_profile_data/sentiment_profile_data.dart';
@@ -424,4 +425,10 @@ class ApiRepositoryImpl
   @override
   Future<PlayableList?> getSongWithRecommended({required String songId}) =>
       fireStore.getSongWithRecommended(songId: songId);
+
+  @override
+  Future<void> addReport({
+    required ReportFlag report,
+  }) =>
+      fireStore.addReport(report: report);
 }

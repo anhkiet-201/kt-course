@@ -49,6 +49,8 @@ import 'package:kt_course/ui/widgets/notifications/controller/notifications_cont
 import 'package:kt_course/ui/widgets/notifications/notifications.dart';
 import 'package:kt_course/ui/widgets/playlist_details/controller/playlist_details_controller.dart';
 import 'package:kt_course/ui/widgets/playlist_details/playlist_details.dart';
+import 'package:kt_course/ui/widgets/report_song/controller/report_song_controller.dart';
+import 'package:kt_course/ui/widgets/report_song/report_song.dart';
 import 'package:kt_course/ui/widgets/reset_password/controller/reset_password_controller.dart';
 import 'package:kt_course/ui/widgets/reset_password/reset_password.dart';
 import 'package:kt_course/ui/widgets/sentiment_comments_widget/controller/sentiment_comments_widget_controller.dart';
@@ -348,13 +350,26 @@ class NavigationDefine with AuthControllerProvider {
     return controller.pickedSong;
   }
 
-  Future<void> toSentimentComments({required Sentiment sentiment, SentimentComment? replyComment,}) async {
-    _navigator.showBottomSheet(
+  Future<int> toSentimentComments({required Sentiment sentiment, SentimentComment? replyComment,}) async {
+    final ctrl = SentimentCommentsWidgetController(sentiment: sentiment, replyComment: replyComment,);
+    await _navigator.showBottomSheet(
       Provider(
-        create: (context) => SentimentCommentsWidgetController(sentiment: sentiment, replyComment: replyComment,),
+        create: (context) => ctrl,
         child: const SentimentCommentsWidget(),
       ),
       title: 'comments'
+    );
+    return ctrl.totalComents;
+  }
+
+  toReport(String songId) {
+    _navigator.showBottomSheet(
+      Provider(
+        create: (_) => ReportSongController(songId: songId),
+        child: const ReportSong(),
+        dispose: (_, controller) => controller.onDispose(),
+      ),
+      title:  'add_report'
     );
   }
 }

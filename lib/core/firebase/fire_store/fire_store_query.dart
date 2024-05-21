@@ -23,6 +23,7 @@ import 'package:kt_course/core/model/pay_intent/pay_intent.dart';
 import 'package:kt_course/core/model/device_fcm_token/device_fcm_token.dart';
 import 'package:kt_course/core/model/play_list/play_list.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
+import 'package:kt_course/core/model/report_flag/report_flag.dart';
 import 'package:kt_course/core/model/sentiment/sentiment.dart';
 import 'package:kt_course/core/model/sentiment_comment/sentiment_comment.dart';
 import 'package:kt_course/core/model/sentiment_profile_data/sentiment_profile_data.dart';
@@ -934,5 +935,11 @@ class FirebaseFireStoreQuery
       profile: profile,
       isOwner: comment.profile.profileId == auth.currentUser?.uid,
     );
+  }
+
+  Future<void> addReport({
+    required ReportFlag report,
+  }) async {
+    await call(() => _reportCollection.doc(report.id).set(report));
   }
 }
