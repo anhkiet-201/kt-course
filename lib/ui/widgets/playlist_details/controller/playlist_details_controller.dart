@@ -27,9 +27,12 @@ abstract class _PlaylistDetailsControllerBase extends BaseController
 
   ReactionDisposer? _autoOpenPlayerPage;
 
+  bool _adsShowedBefore = false;
+
   _PlaylistDetailsControllerBase({required this.playableList}) {
-    if (!authController.isPremium) {
+    if (!authController.isPremium && _adsShowedBefore) {
        MobileAdsController.instance.loadAd(type: RewardedType());
+       _adsShowedBefore = true;
     }
     _autoOpenPlayerPage = reaction((p0) => playerController.hasPlayer, (p0) {
       if (p0) {
