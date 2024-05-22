@@ -55,12 +55,42 @@ mixin _$SentimentController on _SentimentControllerBase, Store {
     });
   }
 
+  late final _$_commentCountAtom =
+      Atom(name: '_SentimentControllerBase._commentCount', context: context);
+
+  int get commentCount {
+    _$_commentCountAtom.reportRead();
+    return super._commentCount;
+  }
+
+  @override
+  int get _commentCount => commentCount;
+
+  bool __commentCountIsInitialized = false;
+
+  @override
+  set _commentCount(int value) {
+    _$_commentCountAtom.reportWrite(
+        value, __commentCountIsInitialized ? super._commentCount : null, () {
+      super._commentCount = value;
+      __commentCountIsInitialized = true;
+    });
+  }
+
   late final _$addReactionAsyncAction =
       AsyncAction('_SentimentControllerBase.addReaction', context: context);
 
   @override
   Future<void> addReaction() {
     return _$addReactionAsyncAction.run(() => super.addReaction());
+  }
+
+  late final _$openCommentAsyncAction =
+      AsyncAction('_SentimentControllerBase.openComment', context: context);
+
+  @override
+  Future<void> openComment() {
+    return _$openCommentAsyncAction.run(() => super.openComment());
   }
 
   late final _$removeReactionAsyncAction =

@@ -16,11 +16,12 @@ class SentimentSongMediaWidget extends StatelessWidget
     required this.nativeSong,
     required this.start,
     required this.end,
+    this.sentimentId,
   });
   final NativeSong nativeSong;
   final int start;
   final int end;
-
+  final String? sentimentId;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -80,7 +81,7 @@ class SentimentSongMediaWidget extends StatelessWidget
                   height: 25,
                   waveRate: 3,
                   endProgress:
-                      demoPlayerController.song?.id == nativeSong.song.id
+                      demoPlayerController.playId == sentimentId
                           ? demoPlayerController.progress
                           : 0,
                 );
@@ -98,12 +99,13 @@ class SentimentSongMediaWidget extends StatelessWidget
                   song: nativeSong.song,
                   start: start,
                   end: end,
+                  playId: sentimentId,
                 );
               }
             },
             child: Observer(builder: (context) {
               return demoPlayerController.isLoading &&
-                      demoPlayerController.song?.id == nativeSong.song.id
+                      demoPlayerController.playId == sentimentId
                   ? const Padding(
                       padding: EdgeInsets.all(6.0),
                       child: SizedBox.square(
@@ -113,8 +115,8 @@ class SentimentSongMediaWidget extends StatelessWidget
                     )
                   : Icon(
                       demoPlayerController.isPlaying &&
-                              demoPlayerController.song?.id ==
-                                  nativeSong.song.id
+                              demoPlayerController.playId ==
+                                  sentimentId
                           ? Icons.pause_circle_filled_rounded
                           : Icons.play_circle_fill_rounded,
                       color: context.color.primary,

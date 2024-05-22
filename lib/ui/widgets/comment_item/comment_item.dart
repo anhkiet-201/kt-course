@@ -9,11 +9,13 @@ import 'package:kt_course/core/model/native_profile/native_profile.dart';
 import 'package:kt_course/core/model/native_sentiment_comment/native_sentiment_comment.dart';
 import 'package:kt_course/core/model/sentiment/sentiment.dart';
 import 'package:kt_course/global/api/api_repository_provider.dart';
+import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/ui/widgets/avatar/avatar.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
 import 'package:kt_course/ui/widgets/makeup_text/makeup_text.dart';
 
-class CommentItem extends StatelessWidget with ApiRepositoryProvider {
+class CommentItem extends StatelessWidget
+    with ApiRepositoryProvider, AuthControllerProvider {
   const CommentItem({
     super.key,
     required this.comment,
@@ -89,19 +91,21 @@ class CommentItem extends StatelessWidget with ApiRepositoryProvider {
                 ),
               ),
               const Spacer(),
-              SButton(
-                style: SButtonStyle.wrapItem,
-                expand: false,
-                onPressed: () {
-                  nav.showConfirm(
-                    _confirmSheet,
-                  );
-                },
-                child: Icon(
-                  Icons.more_vert,
-                  color: context.color.onBackground,
-                ),
-              )
+              if (comment.comment.profile.profileId ==
+                  authController.user?.uuid)
+                SButton(
+                  style: SButtonStyle.wrapItem,
+                  expand: false,
+                  onPressed: () {
+                    nav.showConfirm(
+                      _confirmSheet,
+                    );
+                  },
+                  child: Icon(
+                    Icons.more_vert,
+                    color: context.color.onBackground,
+                  ),
+                )
             ],
           ),
         );

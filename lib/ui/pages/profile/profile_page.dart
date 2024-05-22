@@ -18,6 +18,7 @@ import 'package:kt_course/ui/widgets/avatar/avatar.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
 import 'package:kt_course/ui/widgets/follow_button/controller/follow_button.dart';
 import 'package:kt_course/ui/widgets/follow_view/controller/follow_view_controller.dart';
+import 'package:kt_course/ui/widgets/profile_recent_sentiment/profile_recent_sentiment.dart';
 
 class ProfilePage extends StatelessWidget
     with ControllerProvider<ProfileController>, AuthControllerProvider {
@@ -70,28 +71,30 @@ class ProfilePage extends StatelessWidget
         }),
       );
 
-  Widget get _profile => Builder(builder: (context) {
+  Widget get _profile => Observer(builder: (context) {
         final ctrl = controller(context);
-        return SizedBox(
-          width: double.infinity,
-          height: context.height * 0.8,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              switch (ctrl.type) {
-                ProfileType.user => Avatar.user(
-                    user: ctrl.user!,
-                    radius: 0,
-                  ).heroTag('avatar'),
-                ProfileType.artist => Avatar.artist(
-                    artist: ctrl.artist!,
-                    radius: 0,
-                  ).heroTag('avatar_artist')
-              },
-              _profileInfo
-            ],
-          ),
-        );
+        return (ctrl.user != null || ctrl.artist != null)
+            ? SizedBox(
+                width: double.infinity,
+                height: context.height * 0.8,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    switch (ctrl.type) {
+                      ProfileType.user => Avatar.user(
+                          user: ctrl.user!,
+                          radius: 0,
+                        ).heroTag('avatar'),
+                      ProfileType.artist => Avatar.artist(
+                          artist: ctrl.artist!,
+                          radius: 0,
+                        ).heroTag('avatar_artist')
+                    },
+                    _profileInfo
+                  ],
+                ),
+              )
+            : const SizedBox.shrink();
       });
 
   Widget get _profileInfo => Builder(builder: (context) {
@@ -215,9 +218,15 @@ class ProfilePage extends StatelessWidget
         );
       });
 
-  Widget get _fotter => const Column(
-        children: [],
-      );
+  Widget get _fotter => Builder(
+    builder: (context) {
+      final ctrl = controller(context);
+      return switch(ctrl.type) {
+        ProfileType.user => ProfileRecentSentiment(profile: ctrl.profile),
+        _ => SizedBox()
+      };
+    }
+  );
 
   Widget get _menuButton => Builder(builder: (context) {
         final ctrl = controller(context);

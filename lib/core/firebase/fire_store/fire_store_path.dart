@@ -56,4 +56,11 @@ extension on FirebaseFireStoreQuery {
             fromFirestore: (snapshot, _) => Sentiment.fromJson(snapshot.data()!),
             toFirestore: (sentiment, _) => sentiment.toJson(),
           );
+
+  CollectionReference<ReportFlag> get _reportCollection =>
+      _fireStore.collection('ReportFlags').withConverter<ReportFlag>(
+            fromFirestore: (snapshot, _) =>
+                ReportFlag.fromJson(snapshot.data()!),
+            toFirestore: (report, _) => report.toJson(),
+          );
 }

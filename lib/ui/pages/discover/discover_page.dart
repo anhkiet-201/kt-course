@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:kt_course/common/extensions/hero_animation_extensions.dart';
 import 'package:kt_course/core/navigation/navigator.dart' as navigator;
 import 'package:flutter/material.dart';
@@ -8,8 +9,11 @@ import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
 import 'package:kt_course/global/api/api_controller_provider.dart';
+import 'package:kt_course/global/auth/auth_controller_provider.dart';
+import 'package:kt_course/global/mobile_ads/ads_type/ads_type.dart';
 import 'package:kt_course/global/player/player_controller_provider.dart';
 import 'package:kt_course/ui/pages/discover/controller/discover_controller.dart';
+import 'package:kt_course/ui/widgets/ads/s_ads.dart';
 import 'package:kt_course/ui/widgets/avatar/avatar.dart';
 import 'package:kt_course/ui/widgets/bouncing_tap_wrapper/bouncing_tap_wrapper.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
@@ -23,7 +27,8 @@ class DiscoverPage extends StatelessWidget
     with
         ControllerProvider<DiscoverController>,
         PlayerControllerProvider,
-        ApiControllerProvider {
+        ApiControllerProvider,
+        AuthControllerProvider {
   const DiscoverPage({super.key});
 
   static final maxPageHeight =
@@ -44,7 +49,7 @@ class DiscoverPage extends StatelessWidget
                     // physics: ScrollSnappingPhysics(),
                     child: Column(
                       children: [
-                        _listenedRecentlyList,
+                        _topAds,
                         DiscoverRecommendedSection(
                           discoverSectionType:
                               DiscoverSectionType.hotWithin7Days,
@@ -77,7 +82,9 @@ class DiscoverPage extends StatelessWidget
                     style: SButtonStyle.wrapItem,
                     expand: false,
                     onPressed: controller(context).showAccountSheet,
-                    child: const Avatar(size: 46,).heroTag('avatar'),
+                    child: const Avatar(
+                      size: 46,
+                    ).heroTag('avatar'),
                   ),
                   const SizedBox(
                     width: 4,
@@ -155,6 +162,21 @@ class DiscoverPage extends StatelessWidget
           ),
         );
       });
+
+  Widget get _topAds => Observer(
+        builder: (BuildContext context) {
+          return !authController.isPremium
+              ? SAds(
+                  BannerType.adaptive(
+                    size: AdSize(
+                      width: context.width.toInt(),
+                      height: 250,
+                    ),
+                  ),
+                )
+              : const SizedBox.shrink();
+        },
+      );
 
   Widget get _listenedRecentlyList => Builder(builder: (context) {
         final list = [

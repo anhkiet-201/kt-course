@@ -75,10 +75,10 @@ abstract class _CreateSentimentControllerBase extends BaseController
 
   @computed
   bool get cancelable {
-    return !(_uploadImages.isNotEmpty ||
+    return !(_uploadImages.isNotEmpty &&
+            _uploadImages.length == _images.length ||
         _audioEditResult != null ||
-        hasContent
-        );
+        hasContent);
   }
 
   @action
@@ -187,14 +187,14 @@ abstract class _CreateSentimentControllerBase extends BaseController
           content: contentController.text.trim(),
           sentimentMedia: <SentimentMedia>[
             SentimentImagesMedia(images: _images),
-            if(_audioEditResult != null)
-            SentimentSongMedia(songs: [
-              SongMediaItem(
-                songId: _audioEditResult!.nativeSong.song.id,
-                start: _audioEditResult!.start,
-                end: _audioEditResult!.end,
-              ),
-            ])
+            if (_audioEditResult != null)
+              SentimentSongMedia(songs: [
+                SongMediaItem(
+                  songId: _audioEditResult!.nativeSong.song.id,
+                  start: _audioEditResult!.start,
+                  end: _audioEditResult!.end,
+                ),
+              ])
           ],
         ),
       );

@@ -22,6 +22,7 @@ class CreatePlaylist extends StatelessWidget
           CustomTextField(
             controller: ctrl.editingController,
             hintText: 'enter_your_playlists_name'.tr(),
+            maxLines: 1,
           ),
           Observer(builder: (context) {
             return SButton(

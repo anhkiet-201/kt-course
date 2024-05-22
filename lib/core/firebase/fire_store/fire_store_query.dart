@@ -23,6 +23,7 @@ import 'package:kt_course/core/model/pay_intent/pay_intent.dart';
 import 'package:kt_course/core/model/device_fcm_token/device_fcm_token.dart';
 import 'package:kt_course/core/model/play_list/play_list.dart';
 import 'package:kt_course/core/model/playable/playable_list.dart';
+import 'package:kt_course/core/model/report_flag/report_flag.dart';
 import 'package:kt_course/core/model/sentiment/sentiment.dart';
 import 'package:kt_course/core/model/sentiment_comment/sentiment_comment.dart';
 import 'package:kt_course/core/model/sentiment_profile_data/sentiment_profile_data.dart';
@@ -32,6 +33,7 @@ import 'package:kt_course/core/model/song_meta_data/song_meta_data.dart';
 import 'package:kt_course/core/model/subscription_plans/subscription_plans.dart';
 import 'package:kt_course/core/model/tags_meta_data/tags_meta_data.dart';
 import 'package:kt_course/core/model/user/user.dart';
+import 'package:kt_course/ui/pages/profile/controller/profile_controller.dart';
 import 'package:uuid/v8.dart';
 
 part 'fire_store_path.dart';
@@ -74,7 +76,7 @@ class FirebaseFireStoreQuery
     await call(() => _fireStore.runTransaction((transaction) async {
           transaction.update(_userCollection.doc(user.uuid),
               user.copyWith(artistId: art.id).toJson());
-          transaction.set(_artistCollection.doc(art.id), art.toJson());
+          transaction.set(_artistCollection.doc(art.id), art);
         }));
   }
 
@@ -97,10 +99,22 @@ class FirebaseFireStoreQuery
     });
   }
 
-  Future<FirePagination<Song>> getAllUploadedSongsByUser(
-      {CursorType<Song>? cursor, int limit = 12, required User user}) async {
+  Future<FirePagination<Song>> getAllUploadedSongsByUser({
+    CursorType<Song>? cursor,
+    int limit = 12,
+    required User user,
+  }) async {
+    return getAllUploadedSongsByArtistId(
+        limit: limit, cursor: cursor, artistId: user.artistId ?? '');
+  }
+
+  Future<FirePagination<Song>> getAllUploadedSongsByArtistId({
+    CursorType<Song>? cursor,
+    int limit = 12,
+    required String artistId,
+  }) async {
     return await _songCollection
-        .where('artistId', isEqualTo: user.artistId)
+        .where('artistId', isEqualTo: artistId)
         .orderBy('uploadTime', descending: true)
         .getPagination(
           cursor: cursor,
@@ -396,6 +410,32 @@ class FirebaseFireStoreQuery
       );
     }
     return playableList;
+  }
+
+  Future<Song?> getSongById({required String songId}) async {
+    return call(() => _songCollection.doc(songId).getOne);
+  }
+
+  Future<PlayableList?> getSongWithRecommended({required String songId}) async {
+    final song = await getSongById(songId: songId);
+    if (song == null) return null;
+    final recommended = await _getRecommendedSongs(song: song);
+    final nativesongs = <NativeSong>[];
+    for (var parsedSong in [song, ...recommended.data]) {
+      final nativeS = await _getNativeSong(song: parsedSong);
+      if (nativeS != null) {
+        nativesongs.add(nativeS);
+      }
+    }
+    return PlayableList(
+      song: nativesongs,
+      id: '${song.id}_shared_song',
+      cover: nativesongs
+          .firstWhere((element) => element.song.cover != null)
+          .song
+          .cover,
+      name: nativesongs.first.song.name,
+    );
   }
 
   Future<List<PlayableList>> getAddedPlaylistMostSongs() async {
@@ -721,6 +761,51 @@ class FirebaseFireStoreQuery
         cursor: sentiments.cursor, data: nativeSentiment);
   }
 
+  Future<FirePaginationNativeParse<NativeSentiment, Sentiment>>
+      getSentimentsByProfile({
+    CursorType<Sentiment>? cursor,
+    int limit = 20,
+    required SentimentProfileData profileData,
+    required Profile profile,
+  }) async {
+    final profileId = switch (profile) {
+      CurrentUserProfile _ => auth.currentUser?.uid ?? '',
+      ArtistProfile artistProfile => artistProfile.artist.id,
+      UserProfile userProfile => userProfile.user.uuid,
+      UserProfileByUID userProfileByUID => userProfileByUID.uid,
+      _ => ''
+    };
+    final sentiments = await call(() => _sentimentCollection
+        .where(
+          'profile.profileId',
+          isEqualTo: profileId,
+        )
+        .orderBy(
+          'meta_data.created_at',
+          descending: true,
+        )
+        .getPagination(
+          cursor: cursor,
+          limit: limit,
+        ));
+    final nativeSentiment = <NativeSentiment>[];
+    for (var sentiment in sentiments.data) {
+      NativeProfile profile =
+          await getNativeProfile(profile: sentiment.profile);
+      final reaction = await getSentimentReaction(
+        profile: profileData,
+        sentiment: sentiment,
+      );
+      nativeSentiment.add(NativeSentiment(
+        sentiment: sentiment,
+        profile: profile,
+        reaction: reaction,
+      ));
+    }
+    return FirePaginationNativeParse(
+        cursor: sentiments.cursor, data: nativeSentiment);
+  }
+
   Future<NativeProfile> getNativeProfile(
       {required SentimentProfileData profile}) async {
     switch (profile.type) {
@@ -850,5 +935,11 @@ class FirebaseFireStoreQuery
       profile: profile,
       isOwner: comment.profile.profileId == auth.currentUser?.uid,
     );
+  }
+
+  Future<void> addReport({
+    required ReportFlag report,
+  }) async {
+    await call(() => _reportCollection.doc(report.id).set(report));
   }
 }

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:insta_image_viewer/insta_image_viewer.dart';
 import 'package:jiffy/jiffy.dart';
-import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/common/extensions/iterable_extension.dart';
@@ -218,8 +217,8 @@ class _Sentiment extends StatelessWidget
                             key: Key('song-media${data.song.id}'),
                             onVisibilityChanged: (VisibilityInfo info) {
                               if (info.visibleFraction <= 0 &&
-                                  demoPlayerController.song?.id ==
-                                      data.song.id) {
+                                  demoPlayerController.playId ==
+                                      nativeSentiment.id) {
                                 demoPlayerController.stop();
                               }
                             },
@@ -227,6 +226,7 @@ class _Sentiment extends StatelessWidget
                               nativeSong: data,
                               start: e.start,
                               end: e.end,
+                              sentimentId: ctrl.nativeSentiment.id,
                             ),
                           );
                         },
@@ -259,14 +259,13 @@ class _Sentiment extends StatelessWidget
                 },
               );
             }),
-            _buildReactionButton(
-              text: '${nativeSentiment.metaData.totalComment}',
-              icon: CupertinoIcons.chat_bubble,
-              onPressed: () {
-                nav.toSentimentComments(
-                    sentiment: nativeSentiment.rawSentiment);
-              },
-            )
+            Observer(builder: (context) {
+              return _buildReactionButton(
+                text: '${ctrl.commentCount}',
+                icon: CupertinoIcons.chat_bubble,
+                onPressed: ctrl.openComment,
+              );
+            })
           ],
         ),
       );

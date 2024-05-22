@@ -76,21 +76,21 @@ mixin _$DemoPlayerController on _DemoPlayerControllerBase, Store {
     });
   }
 
-  late final _$_songAtom =
-      Atom(name: '_DemoPlayerControllerBase._song', context: context);
+  late final _$_playIdAtom =
+      Atom(name: '_DemoPlayerControllerBase._playId', context: context);
 
-  Song? get song {
-    _$_songAtom.reportRead();
-    return super._song;
+  String? get playId {
+    _$_playIdAtom.reportRead();
+    return super._playId;
   }
 
   @override
-  Song? get _song => song;
+  String? get _playId => playId;
 
   @override
-  set _song(Song? value) {
-    _$_songAtom.reportWrite(value, super._song, () {
-      super._song = value;
+  set _playId(String? value) {
+    _$_playIdAtom.reportWrite(value, super._playId, () {
+      super._playId = value;
     });
   }
 
@@ -106,9 +106,10 @@ mixin _$DemoPlayerController on _DemoPlayerControllerBase, Store {
       AsyncAction('_DemoPlayerControllerBase.play', context: context);
 
   @override
-  Future<void> play({required Song song, int? start, int? end}) {
-    return _$playAsyncAction
-        .run(() => super.play(song: song, start: start, end: end));
+  Future<void> play(
+      {required Song song, int? start, int? end, String? playId}) {
+    return _$playAsyncAction.run(
+        () => super.play(song: song, start: start, end: end, playId: playId));
   }
 
   late final _$stopAsyncAction =
