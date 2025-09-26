@@ -1,5 +1,8 @@
+// ignore_for_file: library_private_types_in_public_api
+
 import 'dart:async';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/widgets.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/constants.dart';
@@ -44,7 +47,7 @@ abstract class _SignInControllerBase extends BaseController
       final email = emailController.text.trim();
       _emailValidation =
           !Constants.emailRegex.hasMatch(email) && email.isNotEmpty
-              ? 'Email không hợp lệ!'
+              ? 'invalid_email'
               : '';
       _checkShowButton();
     });
@@ -52,7 +55,7 @@ abstract class _SignInControllerBase extends BaseController
     passwordController.addListener(() {
       final password = passwordController.text.trim();
       _passwordValidation = password.length < 8 && password.isNotEmpty
-          ? 'Mật khẩu tối thiểu 8 ký tự'
+          ? 'min_password_lenght'.tr(args: ['8'])
           : '';
       _checkShowButton();
     });

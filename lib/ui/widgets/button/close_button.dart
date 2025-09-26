@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/color/color.dart';
 
-class CloseButton extends StatelessWidget {
-  const CloseButton({super.key, this.result});
+class SCloseButton extends StatelessWidget {
+  const SCloseButton({super.key, this.result});
   final Object? result;
   @override
   Widget build(BuildContext context) {

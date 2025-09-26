@@ -1,13 +1,23 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/color/color.dart';
+import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
-import 'package:kt_course/ui/pages/search/controller/search_controller.dart' as s;
-import 'package:kt_course/ui/widgets/course/course_list_item.dart';
+import 'package:kt_course/gen/assets.gen.dart';
+import 'package:kt_course/global/player/player_controller_provider.dart';
+import 'package:kt_course/ui/pages/profile/controller/profile_controller.dart';
+import 'package:kt_course/ui/pages/search/controller/search_controller.dart'
+    as s;
+import 'package:kt_course/ui/widgets/avatar/avatar.dart';
+import 'package:kt_course/ui/widgets/button/s_button.dart';
+import 'package:kt_course/ui/widgets/search_song_list_item/song_list_item.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:lottie/lottie.dart';
 
 class SearchPage extends StatelessWidget
-    with ControllerProvider<s.SearchController> {
+    with ControllerProvider<s.SearchController>, PlayerControllerProvider {
   const SearchPage({super.key});
 
   @override
@@ -38,32 +48,170 @@ class SearchPage extends StatelessWidget
         final ctrl = controller(context);
         return SingleChildScrollView(
           controller: controller(context).scrollController,
-          padding: const EdgeInsets.only(top: 100, bottom: 75),
-          child: ctrl.shouldShowResult
-              ? _searchResult
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _label('Top key word'),
-                    _recommendedSearch,
-                    _label('Browse Categories'),
-                    _categories
-                  ],
-                ),
+          padding: EdgeInsets.only(
+            top: 100,
+            bottom: playerController.hasPlayer ? 90 : 0,
+          ),
+          child: ctrl.shouldShowResult ? _searchResult : _recommendedContent,
         );
       });
 
+  Widget get _recommendedContent => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [_recommendedSearch, _recommendedTags],
+      );
+
   Widget get _searchResult => Observer(builder: (context) {
-        return Column(
-          children: [for (int i = 0; i < 10; i++) const CourseListItem()],
+        final ctrl = controller(context);
+        return ctrl.data.isEmpty
+            ? _empty
+            : Column(
+                children: [
+                  for (int i = 0; i < ctrl.data.length; i++)
+                    _buildSearchItem(ctrl.data.elementAt(i))
+                ],
+              );
+      });
+
+  Widget get _empty => Builder(builder: (context) {
+        return SizedBox(
+          height: context.height * 0.7,
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Lottie.asset(Assets.lotties.emptySearch),
+                Text(
+                  'No result for \'${controller(context).searchController.text.trim()}\'.',
+                  style: context.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: context.color.onBackground.withOpacity(0.5),
+                  ),
+                ),
+              ],
+            ),
+          ),
         );
       });
+
+  Widget _buildSearchItem(s.SearchListItem item) {
+    return switch (item) {
+      s.SearchSongListItem songItem => _buildSongItem(songItem),
+      s.SearchArtistListItem artistItem => _buildArtistItem(artistItem),
+      s.SearchUserListItem userItem => _buildProfileItem(userItem),
+      _ => const SizedBox.shrink()
+    };
+  }
+
+  Widget _buildSongItem(s.SearchSongListItem songListItem) {
+    return SongListItem(
+      nativeSong: songListItem.item,
+    );
+  }
+
+  Widget _buildArtistItem(s.SearchArtistListItem artistItem) {
+    return SButton(
+      style: SButtonStyle.wrapItem,
+      onPressed: () {
+        nav.toProfile(profile: ArtistProfile(artist: artistItem.item));
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: DecoratedBox(
+          decoration: const BoxDecoration(
+            color: Colors.transparent,
+          ),
+          child: SizedBox(
+            height: 50,
+            child: Row(
+              children: [
+                Avatar.artist(artist: artistItem.item),
+                Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        artistItem.name,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        'artist'.tr(),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.white.withOpacity(0.5),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Spacer(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProfileItem(s.SearchUserListItem userItem) {
+    return SButton(
+      style: SButtonStyle.wrapItem,
+      onPressed: () {
+        nav.toProfile(profile: UserProfile(user: userItem.item));
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: DecoratedBox(
+          decoration: const BoxDecoration(color: Colors.transparent),
+          child: SizedBox(
+            height: 50,
+            child: Row(
+              children: [
+                Avatar.user(user: userItem.item),
+                Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        userItem.name,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        'profile'.tr(),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.white.withOpacity(0.5),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Spacer(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
   Widget _label(String text) {
     return Padding(
-      padding: const EdgeInsets.only(top: 20, bottom: 5, left: 20, right: 20),
+      padding: const EdgeInsets.all(16),
       child: Text(
-        text,
+        text.tr(),
         style: const TextStyle(
           fontWeight: FontWeight.bold,
           fontSize: 16,
@@ -92,7 +240,7 @@ class SearchPage extends StatelessWidget
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
                 border: InputBorder.none,
-                hintText: 'Search',
+                hintText: 'search'.tr(),
                 hintStyle: TextStyle(
                     color: context.color.onBackground.withOpacity(0.8)),
                 prefixIcon: Observer(builder: (context) {
@@ -101,8 +249,11 @@ class SearchPage extends StatelessWidget
                     duration: const Duration(milliseconds: 300),
                     child: ctrl.isLoading
                         ? SizedBox(
-                      child: LoadingAnimationWidget.horizontalRotatingDots(color: context.color.onBackground, size: 24),
-                    )
+                            child:
+                                LoadingAnimationWidget.horizontalRotatingDots(
+                                    color: context.color.onBackground,
+                                    size: 24),
+                          )
                         : GestureDetector(
                             onTap: ctrl.backToRecommended,
                             child: const Icon(Icons.arrow_back_rounded),
@@ -113,18 +264,12 @@ class SearchPage extends StatelessWidget
                   final ctrl = controller(context);
                   return GestureDetector(
                     onTap: () {
-                      if (ctrl.isFocusing) {
-                        ctrl.clearSearchInput();
-                      } else {
-                        ctrl.showFilter();
-                      }
+                      ctrl.clearSearchInput();
                     },
                     child: AnimatedSwitcher(
                       duration: const Duration(milliseconds: 300),
                       child: ctrl.shouldShowOptions
-                          ? (ctrl.isFocusing
-                              ? const Icon(Icons.close_rounded)
-                              : const Icon(Icons.filter_list_rounded))
+                          ? const Icon(Icons.close_rounded)
                           : const SizedBox(),
                     ),
                   );
@@ -133,51 +278,118 @@ class SearchPage extends StatelessWidget
         );
       });
 
-  Widget get _recommendedSearch => Builder(builder: (context) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Wrap(
+  Widget get _recommendedSearch => Observer(builder: (context) {
+        final ctrl = controller(context);
+        return Visibility(
+          visible: ctrl.recentlySearchedkeywords.value.isNotEmpty,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              for (int i = 0; i < 10; i++)
-                Padding(
-                  padding: const EdgeInsets.all(5),
-                  child: IconButton.outlined(
-                    icon: const Text(
-                      'Recommend key word',
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    onPressed: () {},
-                  ),
+              _label('recently_searched_keywords'),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Wrap(
+                  runSpacing: 8,
+                  spacing: 9,
+                  children: [
+                    for (int i = 0;
+                        i < ctrl.recentlySearchedkeywords.value.length;
+                        i++)
+                      SButton(
+                        style: SButtonStyle.wrapItem,
+                        expand: false,
+                        onPressed: () {
+                          ctrl.onTapKeyword(
+                              ctrl.recentlySearchedkeywords.value[i]);
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 4),
+                          decoration: BoxDecoration(
+                            border: Border.all(color: context.color.outline),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(ctrl.recentlySearchedkeywords.value[i]),
+                              const SizedBox(
+                                width: 16,
+                              ),
+                              GestureDetector(
+                                onTap: () {
+                                  ctrl.onRemoveKeyword(
+                                      ctrl.recentlySearchedkeywords.value[i]);
+                                },
+                                child: Icon(
+                                  Icons.clear,
+                                  color: context.color.onBackground,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      )
+                  ],
                 ),
+              ),
             ],
           ),
         );
       });
 
-  Widget get _categories => Builder(builder: (context) {
-        return Column(
-          children: [
-            for (int i = 0; i < 20; i++)
-              InkWell(
-                onTap: () {},
-                child: Container(
-                  height: 50,
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text(
-                        'IT & Software',
-                      ),
-                      Icon(
-                        Icons.arrow_forward_ios_rounded,
-                        color: context.color.onBackground,
-                      )
-                    ],
-                  ),
+  Widget get _recommendedTags => Observer(builder: (context) {
+        final ctrl = controller(context);
+        return ctrl.isLoadingTags
+            ? Padding(
+                padding: const EdgeInsets.all(50),
+                child: Center(
+                  child: LoadingAnimationWidget.prograssiveDots(
+                      color: context.color.primary, size: 50),
                 ),
               )
-          ],
-        );
+            : Visibility(
+                visible: ctrl.tags.isNotEmpty,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _label('popular_tags'),
+                    Wrap(
+                      spacing: 10,
+                      children: [
+                        for (int i = 0; i < ctrl.tags.length; i++)
+                          _buildTagItem(ctrl.tags.elementAt(i).name, i)
+                      ],
+                    )
+                  ],
+                ),
+              );
       });
+
+  Widget _buildTagItem(String tag, int index) {
+    return Builder(builder: (context) {
+      return SButton(
+        style: SButtonStyle.text,
+        onPressed: () {
+          controller(context).onTapKeyword('#$tag');
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 36),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: Colors
+                .primaries[(index + tag.length) % Colors.primaries.length]
+                .withOpacity(0.7),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Text(
+            '#$tag',
+            style: context.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+      );
+    });
+  }
 }

@@ -1,13 +1,18 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
+import 'package:kt_course/gen/assets.gen.dart';
+import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:kt_course/ui/pages/onboarding/controller/onboarding_controller.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
-import 'package:neumorphic_ui/neumorphic_ui.dart';
+import 'package:kt_course/ui/widgets/image/s_image.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 class OnboardingPage extends StatelessWidget
-    with ControllerProvider<OnboardingController> {
+    with ControllerProvider<OnboardingController>, AuthControllerProvider {
   const OnboardingPage({super.key});
 
   @override
@@ -34,9 +39,31 @@ class OnboardingPage extends StatelessWidget
     );
   }
 
-  Widget get _content => Builder(builder: (context) {
-        return Column(
-          children: [_appLogo, _introText, _optionsButton,],
+  Widget get _content => Column(
+        children: [
+          _appLogo,
+          _introText,
+          Observer(builder: (context) {
+            return controller(context).isLoading || authController.isSyncing
+                ? _loading
+                : _optionsButton;
+          })
+        ],
+      );
+
+  Widget get _loading => Observer(builder: (context) {
+        return SizedBox(
+          height: 400,
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                LoadingAnimationWidget.prograssiveDots(
+                    color: context.color.onBackground, size: 50),
+                Text(authController.isSyncing ? 'Syncing data...' : '')
+              ],
+            ),
+          ),
         );
       });
 
@@ -45,16 +72,14 @@ class OnboardingPage extends StatelessWidget
         padding: const EdgeInsets.all(70),
         child: AspectRatio(
           aspectRatio: 1,
-          child: Container(
-            color: Colors.green,
-          ),
+          child: SImage(url: Assets.images.appLogo),
         ),
       );
 
   /// Intro text
   Widget get _introText => Builder(builder: (context) {
         return Text(
-          'Hàng triệu bài hát.\nMiễn phí trên Soundtify.',
+          'intro_text'.tr(args: ['app_name'.tr()]),
           textAlign: TextAlign.center,
           style: context.textTheme.headlineMedium?.copyWith(
               color: context.color.onBackground, fontWeight: FontWeight.bold),

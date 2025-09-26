@@ -1,3 +1,5 @@
+// ignore_for_file: library_private_types_in_public_api
+
 import 'dart:async';
 
 import 'package:kt_course/app/navigation/navigator_define.dart';
@@ -6,10 +8,11 @@ import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
 part 'onboarding_controller.g.dart';
 
-class OnboardingController = _OnboardingControllerBase with _$OnboardingController;
+class OnboardingController = _OnboardingControllerBase
+    with _$OnboardingController;
 
-abstract class _OnboardingControllerBase extends BaseController with Store, AuthControllerProvider {
-
+abstract class _OnboardingControllerBase extends BaseController
+    with Store, AuthControllerProvider {
   @readonly
   bool _isLoading = false;
 
@@ -17,22 +20,20 @@ abstract class _OnboardingControllerBase extends BaseController with Store, Auth
   signInWithGoogle() async {
     _isLoading = true;
     await authController.signInWithGoogle();
-    if(authController.isLogined) {
+    if (authController.isLogined) {
       nav.toHome();
     }
     _isLoading = false;
   }
 
-  void signIn() {
-    nav.toSignIn();
+  Future<void> signIn() async {
+    await nav.toSignIn();
   }
 
-  void signUp() {
-    nav.toSignUp();
+  Future<void> signUp() async {
+    await nav.toSignUp();
   }
 
   @override
-  FutureOr onDispose() {
-
-  }
+  FutureOr onDispose() {}
 }

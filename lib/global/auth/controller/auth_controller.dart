@@ -1,11 +1,18 @@
+// ignore_for_file: library_private_types_in_public_api
+
 import 'dart:async';
 
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/core/data/local/hive_storage/local_storage_provider.dart';
 import 'package:kt_course/core/logger/logger.dart';
-import 'package:kt_course/core/services/model/user/user.dart';
+import 'package:kt_course/core/model/artist/artist.dart';
+import 'package:kt_course/core/model/gender/gender.dart';
+import 'package:kt_course/core/model/user/user.dart';
+import 'package:kt_course/core/model/user_subscription/user_subscription.dart';
+import 'package:kt_course/global/api/api_repository_provider.dart';
 import 'package:kt_course/global/auth/auth_repository_provider.dart';
 import 'package:kt_course/global/auth/repository/auth_repository.dart';
+import 'package:kt_course/global/player/player_controller_provider.dart';
 import 'package:kt_course/global/tabbar/tab_bar_controller_provider.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
@@ -19,12 +26,66 @@ abstract class _AuthControllerBase extends BaseController
         Store,
         AuthRepositoryProvider,
         TabBarControllerProvider,
-        LocalStorageProvider {
+        ApiRepositoryProvider,
+        LocalStorageProvider,
+        PlayerControllerProvider {
+  final StreamController<User?> onUserChange = StreamController.broadcast();
+  StreamSubscription? _cancelable;
+  bool _previousNullEvent = false;
+
+  _AuthControllerBase() {
+    /// Navigate the screen based on authentication status
+    onUserChange.stream.listen((event) {
+      if (event != null) {
+        nav.toHome();
+        /// Re-sync user data if it has change on Firestore
+        _cancelable = authRepository.onUserDataChange.listen((user) {
+          if (user != null && user != _user) {
+            log.i('User data has change!');
+            syncUser(syncWithUpdateState: false);
+          }
+        });
+        log.d('Login with: ${event.toJson()}');
+      } else {
+        /// Cancel listen stream if user is logout
+        if(_previousNullEvent) return;
+        _cancelable?.cancel();
+        nav.toOnBoading();
+        log.d('Not login!');
+      }
+      _previousNullEvent = event == null;
+    });
+  }
+
+  @computed
+  bool get isLogined => _user != null;
+
+  @computed
+  bool get isArtist => _artist != null;
+
   @readonly
-  late bool _isLogined = authRepository.isLogined;
+  late User? _user = authRepository.user;
+
+  @readonly
+  Artist? _artist;
+
+  @readonly
+  bool _isSyncing = false;
+
+  @computed
+  bool get isPremium {
+    var now = DateTime.now().millisecondsSinceEpoch;
+    return (_user?.subscription?.expiredDate ?? 0) >= now &&
+        _user?.subscription?.paidStatus == PaidStatus.paid;
+  }
 
   LoginMethodProvider? _loginMethodProvider;
   LoginMethodProvider? get loginMethod => _loginMethodProvider;
+
+  @action
+  void _listenUserChange() {
+    
+  }
 
   @action
   Future<void> signInWithGoogle() async {
@@ -58,15 +119,10 @@ abstract class _AuthControllerBase extends BaseController
       }
       await authRepository.signIn(_loginMethodProvider!);
       log.d('Login successfull');
-      await syncUser();
     } catch (error) {
       log.e(error);
       nav.showSnackBar(error: error);
       _loginMethodProvider = null;
-    } finally {
-      if (authRepository.isLogined) {
-        nav.toHome();
-      }
     }
   }
 
@@ -76,31 +132,38 @@ abstract class _AuthControllerBase extends BaseController
       required String password,
       required String name,
       required String age,
-      required String gender}) async {
+      required Gender? gender}) async {
     try {
       await authRepository.signUp(
           email: email,
           password: password,
           name: name,
-          age: age,
+          age: int.tryParse(age) ?? 0,
           gender: gender);
-      await syncUser();
     } catch (e) {
       log.e(e);
       nav.showSnackBar(error: e);
-    } finally {
-      if (authRepository.isLogined) {
-        nav.toHome();
-      }
     }
   }
 
-  User? get user => authRepository.user;
+  @action
+  Future<void> syncUser({bool syncWithUpdateState = true}) async {
+    _isSyncing = true;
+    await authRepository.sync();
+    _user = authRepository.user;
+    if (_user != null) {
+      _syncArtistData();
+    }
+    _isSyncing = false;
+    if(syncWithUpdateState) {
+      onUserChange.sink.add(_user);
+    }
+  }
 
   @action
-  Future<void> syncUser() async {
-    await authRepository.sync();
-    _isLogined = authRepository.isLogined;
+  Future<void> _syncArtistData() async {
+    if(_user?.artistId == null) return;
+    _artist = await apiRepository.getArtistProfileById(id: _user?.artistId ?? '');
   }
 
   @action
@@ -108,9 +171,8 @@ abstract class _AuthControllerBase extends BaseController
     try {
       log.d('Start logout');
       await authRepository.signOut();
-      _isLogined = authRepository.isLogined;
       tabbarController.reset();
-      nav.toOnBoading();
+      playerController.reset();
     } catch (e) {
       log.e(e);
       nav.showSnackBar(error: e);
@@ -120,15 +182,15 @@ abstract class _AuthControllerBase extends BaseController
   Future<void> sendEmailReset({String? email}) async {
     try {
       log.d('Send email reset password');
-      await authRepository.resetPassword(email: email ?? user?.email ?? '');
+      await authRepository.resetPassword(email: email ?? _user?.email ?? '');
     } catch (e) {
       log.e(e);
       nav.showSnackBar(error: e);
-    } 
+    }
   }
 
   Future<String?> getEmailReset({String? code}) async {
-    if(code == null) return user?.email;
+    if (code == null) return _user?.email;
     try {
       return await authRepository.getEmailFromOobCode(code);
     } catch (e) {
@@ -138,19 +200,20 @@ abstract class _AuthControllerBase extends BaseController
     }
   }
 
-  Future<void> confirmNewPassword({
-    required String code,
-    required String newPassword
-  }) async {
+  Future<void> confirmNewPassword(
+      {required String code, required String newPassword}) async {
     try {
       log.d('Reset new password');
-      await authRepository.updatePassword(code: code, newPassword: newPassword,);
+      await authRepository.updatePassword(
+        code: code,
+        newPassword: newPassword,
+      );
     } catch (e) {
       log.e(e);
       nav.showSnackBar(error: e);
-    }  
+    }
   }
-  
+
   @override
   FutureOr onDispose() {}
 }

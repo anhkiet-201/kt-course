@@ -1,19 +1,49 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:kt_course/core/firebase/extensions/firebase_call.dart';
+import 'package:kt_course/core/firebase/fire_store/fire_pagination.dart';
 import 'package:kt_course/core/logger/logger.dart';
 
-extension FirestoreExtension on FirebaseFirestore {
-  Future<Map<String, dynamic>> getOne(String path) async {
+extension FirestoreExtension<T extends Object?> on DocumentReference<T> {
+  Future<T?> get getOne async {
     try {
-      final snapshot = await collection(path).get();
-      return snapshot.docs.first.data();
-    } catch(e) {
+      final snapshot = await get();
+      return snapshot.data();
+    } catch (e) {
       log.e(e);
-      return {};
+      return null;
     }
   }
 
-  Future<List<Map<String, dynamic>>> getList(String path) async {
-    final snapshot = await collection(path).get();
-    return snapshot.docs.map((e) => e.data()).toList();
+  Future<void> add(T data) async {
+    set(data, SetOptions(merge: true));
+  }
+}
+
+extension FirestoreExtensionList<T extends Object?> on Query<T> {
+  Future<List<T>> getList({
+    int limit = 20,
+  }) async {
+    try {
+      final snapshot = await get();
+      return snapshot.docs.map((e) => e.data()).toList();
+    } catch (e) {
+      log.e(e);
+      rethrow;
+    }
+  }
+
+  Future<FirePagination<T>> getPagination(
+      {int? limit = 20, CursorType<T>? cursor}) async {
+    try {
+      final snapshot = await paginationCall<T>(
+        ref: this,
+        cursor: cursor,
+        limit: limit,
+      );
+      return snapshot;
+    } catch (e) {
+      log.e(e);
+      rethrow;
+    }
   }
 }

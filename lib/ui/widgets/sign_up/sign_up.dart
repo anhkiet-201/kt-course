@@ -1,9 +1,11 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
+import 'package:kt_course/core/model/gender/gender.dart';
 import 'package:kt_course/ui/widgets/bouncing_tap_wrapper/bouncing_tap_wrapper.dart';
 import 'package:kt_course/ui/widgets/button/s_button.dart';
 import 'package:kt_course/ui/widgets/custom_textfield/custom_textfield.dart';
@@ -19,7 +21,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
       appBar: AppBar(
         centerTitle: true,
         title: Text(
-          'Tạo tài khoản',
+          'create_new_account'.tr(context: context),
           style: context.textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.bold,
           ),
@@ -58,7 +60,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
                 height: 50,
               ),
               Text(
-                'Email của bạn là gì?',
+                'your_email'.tr(),
                 style: context.textTheme.headlineMedium?.copyWith(
                   color: context.color.onBackground,
                   fontWeight: FontWeight.bold,
@@ -73,7 +75,9 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
                 controller: ctrl.emailController,
                 keyboardType: TextInputType.emailAddress,
               ),
-              const SizedBox(height: 5,),
+              const SizedBox(
+                height: 5,
+              ),
               _buildLabel(ctrl.error[0], color: context.color.error),
               const SizedBox(
                 height: 20,
@@ -86,47 +90,75 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
 
   Widget get _inputPassword => Observer(builder: (context) {
         final ctrl = controller(context);
-        return Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(
-                height: 50,
-              ),
-              Text(
-                'Tạo một mật khẩu',
-                style: context.textTheme.headlineMedium?.copyWith(
-                  color: context.color.onBackground,
-                  fontWeight: FontWeight.bold,
+        return SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(
+                  height: 50,
                 ),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              CustomTextField(
-                focusNode: ctrl.passwordFocusNode,
-                controller: ctrl.passwordController,
-                obscureText: !ctrl.shoudShowPassword,
-                maxLines: 1,
-                suffixIcon: IconButton(
-                  icon: Icon(
-                    ctrl.shoudShowPassword
-                        ? Icons.visibility_rounded
-                        : Icons.visibility_off_rounded,
+                Text(
+                  'create_new_password'.tr(),
+                  style: context.textTheme.headlineMedium?.copyWith(
+                    color: context.color.onBackground,
+                    fontWeight: FontWeight.bold,
                   ),
-                  onPressed: ctrl.showOrHidePassword,
                 ),
-              ),
-              const SizedBox(
-                height: 5,
-              ),
-              _buildLabel(ctrl.error[1], color: context.color.error),
-              const SizedBox(
-                height: 20,
-              ),
-              _buildNextButton(1),
-            ],
+                const SizedBox(
+                  height: 20,
+                ),
+                CustomTextField(
+                  focusNode: ctrl.passwordFocusNode,
+                  controller: ctrl.passwordController,
+                  obscureText: !ctrl.shoudShowPassword,
+                  maxLines: 1,
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      ctrl.shoudShowPassword
+                          ? Icons.visibility_rounded
+                          : Icons.visibility_off_rounded,
+                    ),
+                    onPressed: ctrl.showOrHidePassword,
+                  ),
+                ),
+                const SizedBox(
+                  height: 25,
+                ),
+                Text(
+                  'confirm_password'.tr(),
+                  style: context.textTheme.headlineSmall?.copyWith(
+                    color: context.color.onBackground,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                CustomTextField(
+                  controller: ctrl.repasswordController,
+                  obscureText: !ctrl.shoudShowPassword,
+                  maxLines: 1,
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      ctrl.shoudShowPassword
+                          ? Icons.visibility_rounded
+                          : Icons.visibility_off_rounded,
+                    ),
+                    onPressed: ctrl.showOrHidePassword,
+                  ),
+                ),
+                const SizedBox(
+                  height: 5,
+                ),
+                _buildLabel(ctrl.error[1], color: context.color.error),
+                const SizedBox(
+                  height: 20,
+                ),
+                _buildNextButton(1),
+              ],
+            ),
           ),
         );
       });
@@ -142,7 +174,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
                 height: 50,
               ),
               Text(
-                'Tuổi của bạn',
+                'your_age'.tr(),
                 style: context.textTheme.headlineMedium?.copyWith(
                   color: context.color.onBackground,
                   fontWeight: FontWeight.bold,
@@ -180,7 +212,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
                 height: 50,
               ),
               Text(
-                'Giới tính của bạn là gì?',
+                'your_gender'.tr(),
                 style: context.textTheme.headlineMedium?.copyWith(
                   color: context.color.onBackground,
                   fontWeight: FontWeight.bold,
@@ -191,7 +223,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
               ),
               Wrap(
                 children:
-                    SGender.values.map((e) => _buildGenderSelector(e)).toList(),
+                    Gender.values.map((e) => _buildGenderSelector(e)).toList(),
               ),
               const SizedBox(
                 height: 20,
@@ -202,7 +234,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
         );
       });
 
-  Widget _buildGenderSelector(SGender gender) {
+  Widget _buildGenderSelector(Gender gender) {
     return Observer(builder: (context) {
       final ctrl = controller(context);
       final isSelected = gender == ctrl.selectedGender;
@@ -212,7 +244,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
           child: IconButton.outlined(
             onPressed: () => ctrl.selectGender(gender),
             icon: Text(
-              gender.title,
+              gender.title.tr(),
               style: context.textTheme.titleSmall?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: context.color.onBackground
@@ -239,7 +271,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
         return SButton(
           onPressed: ctrl.completedStep[step] ? ctrl.nextPage : null,
           child: Text(
-            'Tiếp',
+            'continue'.tr(),
             style: context.textTheme.labelLarge?.copyWith(
               color: context.color.background,
               fontWeight: FontWeight.bold,
@@ -262,7 +294,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
                     height: 50,
                   ),
                   Text(
-                    'Tên của bạn là gì?',
+                    'your_name'.tr(),
                     style: context.textTheme.headlineMedium?.copyWith(
                       color: context.color.onBackground,
                       fontWeight: FontWeight.bold,
@@ -279,7 +311,8 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
                     height: 10,
                   ),
                   _buildLabel(
-                    'Thông tin này sẽ xuất hiện trong hồ sơ Soundtify của bạn.',
+                    'terms_and_policies_note',
+                    args: ['app_name'.tr(context: context)]
                   ),
                   const SizedBox(
                     height: 10,
@@ -321,7 +354,7 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
                           ),
                         )
                       : Text(
-                          'Tạo tài khoản',
+                          'create_new_account'.tr(),
                           style: context.textTheme.labelLarge?.copyWith(
                             color: context.color.background,
                             fontWeight: FontWeight.bold,
@@ -339,36 +372,40 @@ class SignUp extends StatelessWidget with ControllerProvider<SignUpController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildLabel(
-              'Bằng việc nhấn vào "Tạo tài khoản", bạn đồng ý với Điều khoản sử dụng của Soundtify.',
+              'create_account_terms',
             ),
             const SizedBox(
               height: 10,
             ),
             _buildLabel(
-              'Điều khoản sử dụng',
+              'terms_of_use',
               color: context.color.primary,
             ),
             const SizedBox(
               height: 20,
             ),
             _buildLabel(
-              'Để tìm hiểu thêm về các thức Soundtify thu thập, sử dụng, chia sẻ và bảo vệ dữ liệu cá nhân của bạn, vui lòng xem Chính sách quyền riêng tư của Soundtify.',
+              'privacy_policy_note',
+              args: [
+                'app_name'.tr(context: context),
+                'app_name'.tr(context: context),
+              ]
             ),
             const SizedBox(
               height: 10,
             ),
             _buildLabel(
-              'Chính sách quyền riêng tư',
+              'privacy_policy',
               color: context.color.primary,
             ),
           ],
         );
       });
 
-  Widget _buildLabel(String label, {Color? color}) =>
+  Widget _buildLabel(String label, {Color? color, List<String>? args,}) =>
       Builder(builder: (context) {
         return Text(
-          label,
+          label.tr(context: context, args: args,),
           style: context.textTheme.labelSmall?.copyWith(
             color: color,
           ),

@@ -1,5 +1,5 @@
 import 'package:kt_course/core/data/local/hive_storage/local_storage.dart';
-import 'package:kt_course/core/services/model/user/user.dart';
+import 'package:kt_course/core/model/user/user.dart';
 import 'package:kt_course/global/settings/setting_options/language_options.dart';
 import 'package:kt_course/global/settings/setting_options/theme_mode_options.dart';
 
@@ -13,4 +13,5 @@ class LocalStorageKeyPredefined {
 
   // App data cache
   static const user = Key<User>('user_data');
+  static const recentlySearchedkeywords = Key<List<String>>('recently_searched_keywords_data');
 }

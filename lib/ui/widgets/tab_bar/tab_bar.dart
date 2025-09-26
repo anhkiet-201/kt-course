@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
@@ -23,31 +24,34 @@ class TabBar extends StatelessWidget
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 3.0, vertical: 3),
-          child: Observer(
-            builder: (context) {
-              return GNav(
-                tabs: [
-                  ...tabbarController.listTab.map((e) {
-                    return GButton(
-                      gap: gap,
-                      iconActiveColor: context.color.primary,
-                      iconColor: context.color.primary.withOpacity(.3),
-                      textColor: context.color.primary,
-                      backgroundColor:
-                          context.color.onPrimaryContainer.withOpacity(.2),
-                      iconSize: 24,
-                      padding: padding,
-                      icon: e.icon,
-                      leading: e == TabBarPredefine.account ? const Avatar(radius: 12) : null,
-                      text: e.title,
-                    );
-                  })
-                ],
-                selectedIndex: tabbarController.currentTab.intValue,
-                onTabChange: tabbarController.changeTab,
-              );
-            }
-          ),
+          child: Observer(builder: (context) {
+            return GNav(
+              tabs: [
+                ...TabBarPredefine.values.map((e) {
+                  return GButton(
+                    gap: gap,
+                    iconActiveColor: context.color.primary,
+                    iconColor: context.color.primary.withOpacity(.3),
+                    textColor: context.color.primary,
+                    backgroundColor:
+                        context.color.onPrimaryContainer.withOpacity(.2),
+                    iconSize: 24,
+                    padding: padding,
+                    icon: e.icon,
+                    leading: e == TabBarPredefine.social
+                        ? const SizedBox.square(
+                            dimension: 24,
+                            child: Avatar(radius: 24),
+                          )
+                        : null,
+                    text: e.title.tr(context: context,),
+                  );
+                })
+              ],
+              selectedIndex: tabbarController.currentTab.index,
+              onTabChange: tabbarController.changeTab,
+            );
+          }),
         ),
       ),
     );

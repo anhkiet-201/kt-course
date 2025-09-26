@@ -4,34 +4,35 @@ import 'package:flutter/material.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/core/base/exception/api_error.dart';
+import 'package:kt_course/core/navigation/material_page_route_custom.dart';
 import 'package:kt_course/core/navigation/navigator.dart' as nav;
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:top_snackbar_flutter/top_snack_bar.dart';
 
+var globalContext = nav.Navigator.globalContext;
+
 class NavigatorImpl implements nav.Navigator {
   @override
   void pop({Object? result}) {
-    nav.Navigator.navigationKey.currentState?.pop();
+    nav.Navigator.navigationKey.currentState?.pop(result);
   }
 
   @override
-  Future<T?>? push<T>(Widget page,
-      {nav.PushType type = nav.PushType.nomal,
-      Duration duration = const Duration(milliseconds: 300),
-      nav.NavigatorAnimationType animationType =
-          nav.NavigatorAnimationType.fade}) {
-           final pageRoute = MaterialWithModalsPageRoute<T>(builder: (_) {
-              return page;
-            });
-    // final pageRoute = PageRouteBuilder<T>(
-
-    //     /// [opaque] set false, then the detail page can see the home page screen.
-    //     opaque: false,
-    //     transitionDuration: duration,
-    //     reverseTransitionDuration: duration,
-    //     fullscreenDialog: true,
-    //     pageBuilder: (context, _, __) => page,
-    //     transitionsBuilder: animationType.builder);
+  Future<T?>? push<T>(
+    Widget page, {
+    nav.PushType type = nav.PushType.nomal,
+    Duration? duration,
+    nav.NavigatorAnimationType animationType = nav.NavigatorAnimationType.fade,
+    String? routeName,
+  }) {
+    final pageRoute = PageRouteCustom<T>(
+      builder: (_) {
+        return page;
+      },
+      settings: RouteSettings(
+        name: routeName,
+      ),
+    );
     return switch (type) {
       nav.PushType.nomal =>
         nav.Navigator.navigationKey.currentState?.push(pageRoute),
@@ -79,11 +80,13 @@ class NavigatorImpl implements nav.Navigator {
                       ),
                       const SizedBox(width: 10),
                       Expanded(
-                        child: Text(
-                          parseMessage ?? '',
-                          style: const TextStyle(
-                              color: Colors.white, fontSize: 16),
-                        ),
+                        child: Builder(builder: (context) {
+                          return Text(
+                            parseMessage?.tr(context: context) ?? '',
+                            style: const TextStyle(
+                                color: Colors.white, fontSize: 16),
+                          );
+                        }),
                       ),
                     ],
                   ),
@@ -130,7 +133,7 @@ class NavigatorImpl implements nav.Navigator {
                   title: Builder(builder: (titleContext) {
                     return Text(
                       title?.tr(context: titleContext) ?? '',
-                      style: context.textTheme.titleLarge
+                      style: context.textTheme.titleMedium
                           ?.copyWith(fontWeight: FontWeight.bold),
                     );
                   }),
@@ -139,6 +142,91 @@ class NavigatorImpl implements nav.Navigator {
                   surfaceTintColor: Colors.transparent,
                 ),
                 body: page,
+              ),
+            ),
+          );
+        });
+  }
+
+  @override
+  Future<T?>? showConfirmSheet<T>(Widget page) {
+    final context = nav.Navigator.globalContext;
+    if (context == null) return null;
+    return showModalBottomSheet(
+      context: context,
+      useRootNavigator: true,
+      elevation: 0,
+      isDismissible: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) {
+        return BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+          child: Container(
+            width: double.maxFinite,
+            decoration: BoxDecoration(
+              color: context.color.background,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: SafeArea(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: context.color.onBackground,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const SizedBox(
+                        height: 5,
+                        width: 50,
+                      ),
+                    ),
+                  ),
+                  page,
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  Future<T?>? showCustomDialog<T>({required Widget content}) {
+    final context = nav.Navigator.globalContext;
+    if (context == null) return null;
+    return showDialog<T>(
+        context: context,
+        builder: (_) {
+          return AlertDialog(
+            backgroundColor: Colors.transparent,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+            shadowColor: Colors.transparent,
+            elevation: 0,
+            contentPadding: EdgeInsets.zero,
+            insetPadding: EdgeInsets.zero,
+            content: DecoratedBox(
+              decoration: BoxDecoration(
+                color: Colors.black38,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: Colors.transparent,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: content,
+                  ),
+                ),
               ),
             ),
           );

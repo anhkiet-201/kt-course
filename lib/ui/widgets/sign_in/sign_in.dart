@@ -1,6 +1,6 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
-import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
@@ -59,7 +59,7 @@ class SignIn extends StatelessWidget with ControllerProvider<SignInController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Email',
+              'email'.tr(),
               style: context.textTheme.headlineMedium?.copyWith(
                 color: context.color.onBackground,
                 fontWeight: FontWeight.bold,
@@ -78,7 +78,7 @@ class SignIn extends StatelessWidget with ControllerProvider<SignInController> {
               height: 5,
             ),
             Text(
-              ctrl.emailValidation,
+              ctrl.emailValidation.tr(),
               style: context.textTheme.labelSmall?.copyWith(
                 color: context.color.error,
               ),
@@ -93,7 +93,7 @@ class SignIn extends StatelessWidget with ControllerProvider<SignInController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Mật khẩu',
+              'password'.tr(),
               style: context.textTheme.headlineMedium?.copyWith(
                 color: context.color.onBackground,
                 fontWeight: FontWeight.bold,
@@ -119,7 +119,7 @@ class SignIn extends StatelessWidget with ControllerProvider<SignInController> {
               height: 5,
             ),
             Text(
-              ctrl.passwordValidation,
+              ctrl.passwordValidation.tr(),
               style: context.textTheme.labelSmall?.copyWith(
                 color: context.color.error,
               ),
@@ -135,7 +135,7 @@ class SignIn extends StatelessWidget with ControllerProvider<SignInController> {
               ? null
               : ctrl.signIn,
           child: Text(
-            'Đăng nhập',
+            'login'.tr(),
             style: context.textTheme.labelLarge?.copyWith(
               color: context.color.background,
               fontWeight: FontWeight.bold,
@@ -150,21 +150,11 @@ class SignIn extends StatelessWidget with ControllerProvider<SignInController> {
           style: SButtonStyle.text,
           onPressed: ctrl.forgetPassword,
           child: Text(
-            'Quên mật khẩu',
+            'forget_password'.tr(),
             style: context.textTheme.labelLarge?.copyWith(
               color: context.color.primary,
               fontWeight: FontWeight.bold,
             ),
-          ),
-        );
-      });
-
-  Widget _buildLabel(String label, {Color? color}) =>
-      Builder(builder: (context) {
-        return Text(
-          label,
-          style: context.textTheme.labelSmall?.copyWith(
-            color: color,
           ),
         );
       });

@@ -1,32 +1,70 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:kt_course/common/extensions/hero_animation_extensions.dart';
+import 'package:kt_course/core/navigation/navigator.dart' as navigator;
 import 'package:flutter/material.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/color/color.dart';
 import 'package:kt_course/common/extensions/context_extensions.dart';
 import 'package:kt_course/core/base/controller/controller_provider.dart';
+import 'package:kt_course/global/api/api_controller_provider.dart';
+import 'package:kt_course/global/auth/auth_controller_provider.dart';
+import 'package:kt_course/global/mobile_ads/ads_type/ads_type.dart';
+import 'package:kt_course/global/player/player_controller_provider.dart';
 import 'package:kt_course/ui/pages/discover/controller/discover_controller.dart';
+import 'package:kt_course/ui/widgets/ads/s_ads.dart';
+import 'package:kt_course/ui/widgets/avatar/avatar.dart';
 import 'package:kt_course/ui/widgets/bouncing_tap_wrapper/bouncing_tap_wrapper.dart';
-import 'package:kt_course/ui/widgets/carousel_card/artist_card.dart';
-import 'package:kt_course/ui/widgets/carousel_card/music_small_card.dart';
+import 'package:kt_course/ui/widgets/button/s_button.dart';
+import 'package:kt_course/ui/widgets/card/listened_recently.dart';
+import 'package:kt_course/ui/widgets/common/bottom_spacing.dart';
+import 'package:kt_course/ui/widgets/discover_recommended_section/controller/discover_section_controller.dart';
+import 'package:kt_course/ui/widgets/discover_recommended_section/discover_recommended_section.dart';
+import 'package:kt_course/ui/widgets/staggered_list/staggered_list.dart';
 
 class DiscoverPage extends StatelessWidget
-    with ControllerProvider<DiscoverController> {
+    with
+        ControllerProvider<DiscoverController>,
+        PlayerControllerProvider,
+        ApiControllerProvider,
+        AuthControllerProvider {
   const DiscoverPage({super.key});
+
+  static final maxPageHeight =
+      (navigator.Navigator.globalContext?.height ?? 100) * 0.8;
+  static final pageSnapPoint = maxPageHeight * 0.2;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: CustomScrollView(
-        // padding: EdgeInsets.only(top: context.mediaQueryViewPadding.top),
-        slivers: [
-          SliverAppBar(
-            pinned: true,
-            expandedHeight: context.mediaQueryViewPadding.top + 84,
-            flexibleSpace: SafeArea(child: _topBar),
-          ),
-          SliverToBoxAdapter(
-            child: SizedBox(height: 1000),
-          )
-        ]
+      body: SafeArea(
+        child: Column(
+            // padding: EdgeInsets.only(top: context.mediaQueryViewPadding.top),
+            children: [
+              _topBar,
+              Expanded(
+                child: Observer(builder: (context) {
+                  return SingleChildScrollView(
+                    // physics: ScrollSnappingPhysics(),
+                    child: Column(
+                      children: [
+                        _topAds,
+                        DiscoverRecommendedSection(
+                          discoverSectionType:
+                              DiscoverSectionType.hotWithin7Days,
+                        ),
+                        DiscoverRecommendedSection(
+                          discoverSectionType:
+                              DiscoverSectionType.addedPlaylistmost,
+                        ),
+                        const BottomSpacing(),
+                      ],
+                    ),
+                  );
+                }),
+              ),
+            ]),
       ),
     );
   }
@@ -40,22 +78,16 @@ class DiscoverPage extends StatelessWidget
               alignment: Alignment.center,
               child: Row(
                 children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        color: context.color.primary,
-                        borderRadius: BorderRadius.circular(25)),
-                    child: Text(
-                      'A',
-                      style: context.textTheme.headlineSmall?.copyWith(
-                          color: context.color.background,
-                          fontWeight: FontWeight.bold),
-                    ),
+                  SButton(
+                    style: SButtonStyle.wrapItem,
+                    expand: false,
+                    onPressed: controller(context).showAccountSheet,
+                    child: const Avatar(
+                      size: 46,
+                    ).heroTag('avatar'),
                   ),
                   const SizedBox(
-                    width: 10,
+                    width: 4,
                   ),
                   Expanded(
                     child: SizedBox(
@@ -70,8 +102,26 @@ class DiscoverPage extends StatelessWidget
                       ),
                     ),
                   ),
+                  _notifications,
                 ],
               ),
+            ),
+          ),
+        );
+      });
+
+  Widget get _notifications => Observer(builder: (context) {
+        return SButton(
+          style: SButtonStyle.text,
+          expand: false,
+          onPressed: nav.toNotifications,
+          child: Badge(
+            isLabelVisible: apiController.totalNewNotifications > 0,
+            label: Text('${apiController.totalNewNotifications}'),
+            child: Icon(
+              Icons.notifications,
+              color: context.color.onBackground,
+              size: 24,
             ),
           ),
         );
@@ -100,7 +150,7 @@ class DiscoverPage extends StatelessWidget
                         )
                       : null),
               child: Text(
-                option.title,
+                option.title.tr(),
                 style: context.textTheme.labelSmall?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: ctr.selectedOption == option
@@ -109,6 +159,95 @@ class DiscoverPage extends StatelessWidget
                 ),
               ),
             ),
+          ),
+        );
+      });
+
+  Widget get _topAds => Observer(
+        builder: (BuildContext context) {
+          return !authController.isPremium
+              ? SAds(
+                  BannerType.adaptive(
+                    size: AdSize(
+                      width: context.width.toInt(),
+                      height: 250,
+                    ),
+                  ),
+                )
+              : const SizedBox.shrink();
+        },
+      );
+
+  Widget get _listenedRecentlyList => Builder(builder: (context) {
+        final list = [
+          'SG - DJ Snake, Ozuna, Megan Thee Stallion, LISA of BLACKPINK',
+          'Love Letter ',
+          'Original Sin - Sofi Tukker, Felix Jaehn ',
+          'Peru - Fireboy DML',
+          // 'No Choice - Tame Impala',
+          // 'When you feel like this - Hermitude ft. The Jungle Giants',
+          // 'jealousy - FKA twigs ft. Rema',
+          // 'Sweetest Pie - Megan The Stallion, Dua Lipa',
+        ];
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          child: StaggeredList(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            length: list.length,
+            builder: (index) => ListenedRecentlyCard(title: list[index]),
+          ),
+        );
+      });
+
+  // Widget _recommendedSection() {
+  //   return Builder(builder: (context) {
+  //     return Padding(
+  //       padding: const EdgeInsets.symmetric(vertical: 16),
+  //       child: Column(
+  //         crossAxisAlignment: CrossAxisAlignment.start,
+  //         children: [
+  //           Padding(
+  //             padding: const EdgeInsets.symmetric(horizontal: 16),
+  //             child: Text(
+  //               'Tuyển tập hàng đầu của bạn',
+  //               style: context.textTheme.titleLarge
+  //                   ?.copyWith(fontWeight: FontWeight.bold),
+  //             ),
+  //           ),
+  //           const SizedBox(
+  //             height: 16,
+  //           ),
+  //           SingleChildScrollView(
+  //             padding: const EdgeInsets.symmetric(horizontal: 16),
+  //             scrollDirection: Axis.horizontal,
+  //             child: Row(
+  //               children: [
+  //                 for (int i = 0; i < 10; i++)
+  //                   Padding(
+  //                     padding: EdgeInsets.only(right: i < 9 ? 8 : 0),
+  //                     child: PlayListCard(),
+  //                   )
+  //               ],
+  //             ),
+  //           ),
+  //         ],
+  //       ),
+  //     );
+  //   });
+  // }
+
+  Widget get _recommendedCard => Observer(builder: (context) {
+        return SizedBox(
+          height: DiscoverPage.maxPageHeight,
+          child: PageView(
+            children: [
+              for (int i = 0; i < 10; i++)
+                Container(
+                  color: Colors.primaries[i],
+                  alignment: Alignment.topCenter,
+                  child: const Text('da'),
+                )
+            ],
           ),
         );
       });
@@ -125,32 +264,14 @@ class DiscoverPage extends StatelessWidget
                 padding: EdgeInsets.only(right: 20),
                 child: GestureDetector(
                   onTap: () => nav.toMusicPlayer(),
-                  child: MusicSmallCard(
-                    image:
-                        'https://www.awarenessdays.com/wp-content/uploads/2022/10/iStock-1319479588-1.jpg',
-                    title: 'Title',
-                    description:
-                        'Tận hưởng âm nhạc chất lượng cao 320kbps miễn phí với hàng triệu bài hát mới, playlist nhạc HOT, bảng xếp hạng',
+                  child: ListenedRecentlyCard(
+                    title: '',
                   ),
                 ),
               )
           ]),
         );
       });
-
-  Widget get _favoriteArtist => SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.only(left: 20),
-        child: Row(
-          children: [
-            for (int i = 0; i < 10; i++)
-              const Padding(
-                padding: EdgeInsets.only(right: 20),
-                child: ArtistCard(),
-              )
-          ],
-        ),
-      );
 
   Widget get _categories => Builder(builder: (context) {
         return SingleChildScrollView(
@@ -175,35 +296,5 @@ class DiscoverPage extends StatelessWidget
             style: TextStyle(fontWeight: FontWeight.bold),
           ),
         );
-      });
-
-  /// Mark the special text by %/text%
-  Widget _label(String text) => Builder(builder: (context) {
-        final buildText = text.split('%');
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-          child: Text.rich(
-            TextSpan(
-                children: buildText
-                    .map((e) => TextSpan(
-                        text: e.replaceFirst('/', ''),
-                        style: e.startsWith('/')
-                            ? TextStyle(color: context.color.primary)
-                            : null))
-                    .toList()),
-            style: context.textTheme.titleLarge
-                ?.copyWith(fontWeight: FontWeight.bold),
-          ),
-        );
-      });
-
-  Widget get _recommendedCard => Builder(builder: (context) {
-        return Container(
-            height: context.height -
-                (kBottomNavigationBarHeight +
-                    context.mediaQueryViewPadding.top +
-                    18),
-            width: context.width,
-            color: Colors.amber);
       });
 }

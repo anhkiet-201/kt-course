@@ -3,18 +3,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:kt_course/app/app.dart';
-import 'package:kt_course/core/di/Injector.dart';
+import 'package:kt_course/core/di/injector.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
-  await injector.initialize();
-  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-    await JustAudioBackground.init(
+  await JustAudioBackground.init(
     androidNotificationChannelName: 'kt_app',
     androidNotificationOngoing: true,
     androidStopForegroundOnPause: true,
   );
+  await injector.initialize();
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   runApp(
     EasyLocalization(
       supportedLocales: const [

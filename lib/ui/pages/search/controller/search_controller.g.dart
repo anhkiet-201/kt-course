@@ -81,6 +81,68 @@ mixin _$SearchController on _SearchControllerBase, Store {
     });
   }
 
+  late final _$_dataAtom =
+      Atom(name: '_SearchControllerBase._data', context: context);
+
+  ObserverList<SearchListItem<dynamic>> get data {
+    _$_dataAtom.reportRead();
+    return super._data;
+  }
+
+  @override
+  ObserverList<SearchListItem<dynamic>> get _data => data;
+
+  @override
+  set _data(ObserverList<SearchListItem<dynamic>> value) {
+    _$_dataAtom.reportWrite(value, super._data, () {
+      super._data = value;
+    });
+  }
+
+  late final _$_tagsAtom =
+      Atom(name: '_SearchControllerBase._tags', context: context);
+
+  ObservableList<TagsMetaData> get tags {
+    _$_tagsAtom.reportRead();
+    return super._tags;
+  }
+
+  @override
+  ObservableList<TagsMetaData> get _tags => tags;
+
+  @override
+  set _tags(ObservableList<TagsMetaData> value) {
+    _$_tagsAtom.reportWrite(value, super._tags, () {
+      super._tags = value;
+    });
+  }
+
+  late final _$_isLoadingTagsAtom =
+      Atom(name: '_SearchControllerBase._isLoadingTags', context: context);
+
+  bool get isLoadingTags {
+    _$_isLoadingTagsAtom.reportRead();
+    return super._isLoadingTags;
+  }
+
+  @override
+  bool get _isLoadingTags => isLoadingTags;
+
+  @override
+  set _isLoadingTags(bool value) {
+    _$_isLoadingTagsAtom.reportWrite(value, super._isLoadingTags, () {
+      super._isLoadingTags = value;
+    });
+  }
+
+  late final _$_initalizeAsyncAction =
+      AsyncAction('_SearchControllerBase._initalize', context: context);
+
+  @override
+  Future _initalize() {
+    return _$_initalizeAsyncAction.run(() => super._initalize());
+  }
+
   late final _$_SearchControllerBaseActionController =
       ActionController(name: '_SearchControllerBase', context: context);
 

@@ -22,7 +22,7 @@ class SettingsPage extends StatelessWidget with SettingsControllerProvider {
       appBar: CustomAppBar(titleText: 'settings'),
       body: CustomSettingList(
         sections: [
-          _appearance,
+          // _appearance,
           _languages
           ],
       ),
@@ -41,7 +41,7 @@ class SettingsPage extends StatelessWidget with SettingsControllerProvider {
                   onPress: () {
                     nav.toSettingOptionsSelectSheet<ThemeModeSettingOptions>(
                         title: 'theme',
-                        settingValue: settingsController.themeMode,
+                        storageValue: settingsController.themeMode,
                         items: ThemeModeSettingOptions.values.map((e) {
                           return SettingOptionsSelectSheetItem(
                               title: e.title, value: e);
@@ -63,7 +63,7 @@ class SettingsPage extends StatelessWidget with SettingsControllerProvider {
                   icon: const Icon(Icons.language_rounded),
                   onPress: () {
                     nav.toSettingOptionsSelectSheet<LanguageSettingOptions>(
-                        settingValue: settingsController.language,
+                        storageValue: settingsController.language,
                         title: 'language',
                         onChangeCallBack: (value) {
                           final locale = value.toLocale;

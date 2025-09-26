@@ -1,8 +1,12 @@
+// ignore_for_file: library_private_types_in_public_api
+
 import 'dart:async';
 
-import 'package:kt_course/app/navigation/navigator_define.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:kt_course/global/app_links/app_links_controller_provider.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
+import 'package:kt_course/global/firebase_messaging/firebase_messaging.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
 part 'splash_controller.g.dart';
@@ -14,14 +18,19 @@ abstract class _SplashControllerBase extends BaseController
   @observable
   bool isInitialized = false;
 
+  String? _previousUid;
+
   @action
   initialize() async {
-    if (authController.isLogined) {
-      await authController.syncUser();
-      nav.toHome();
-    } else {
-      nav.toOnBoading();
-    }
+    await FCMController.instance.init();
+    await MobileAds.instance.initialize();
+    FirebaseAuth.instance.userChanges().listen((event) {
+      authController.syncUser(
+          syncWithUpdateState: FirebaseAuth.instance.currentUser?.uid == null
+              ? true
+              : _previousUid != FirebaseAuth.instance.currentUser?.uid);
+      _previousUid = FirebaseAuth.instance.currentUser?.uid;
+    });
     appLinksController.execute();
   }
 

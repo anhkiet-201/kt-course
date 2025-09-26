@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:kt_course/app/navigation/navigator_define.dart';
 import 'package:kt_course/common/constants.dart';
+import 'package:kt_course/core/model/gender/gender.dart';
 import 'package:kt_course/global/auth/auth_controller_provider.dart';
 import 'package:mobx/mobx.dart';
 import 'package:kt_course/core/base/controller/base_controller.dart';
@@ -14,6 +15,7 @@ abstract class _SignUpControllerBase extends BaseController
     with Store, AuthControllerProvider {
   late final TextEditingController emailController;
   late final TextEditingController passwordController;
+  late final TextEditingController repasswordController;
   late final TextEditingController ageController;
   late final TextEditingController nameController;
   late final PageController pageController;
@@ -22,6 +24,7 @@ abstract class _SignUpControllerBase extends BaseController
     pageController = PageController();
     emailController = TextEditingController();
     passwordController = TextEditingController();
+    repasswordController = TextEditingController();
     ageController = TextEditingController();
     nameController = TextEditingController();
     _listen();
@@ -31,7 +34,7 @@ abstract class _SignUpControllerBase extends BaseController
   bool _shoudShowPassword = false;
 
   @readonly
-  SGender? _selectedGender;
+  Gender? _selectedGender;
 
   @readonly
   int _step = 0;
@@ -56,6 +59,9 @@ abstract class _SignUpControllerBase extends BaseController
       _validation();
     });
     passwordController.addListener(() {
+      _validation();
+    });
+    repasswordController.addListener(() {
       _validation();
     });
     ageController.addListener(() {
@@ -91,23 +97,31 @@ abstract class _SignUpControllerBase extends BaseController
       0 => Constants.emailRegex.hasMatch(emailController.text.trim()) ||
               emailController.text.isEmpty
           ? ''
-          : 'Email không hợp lệ.',
-      1 =>
-        passwordController.text.length >= 8 || passwordController.text.isEmpty
-            ? ''
-            : 'Mật khẩu tối thiểu 8 ký tự.',
+          : 'Invalid email!',
+      1 => Constants.passwordRegex.hasMatch(passwordController.text.trim()) ||
+              passwordController.text.isEmpty
+          ? (repasswordController.text.isEmpty
+              ? ''
+              : passwordController.text != repasswordController.text
+                  ? 're_type_password_not_match'
+                  : '')
+          : 'password_rule',
       2 => (int.tryParse(ageController.text) ?? 0) >= 15 &&
                   (int.tryParse(ageController.text) ?? 0) <= 100 ||
               ageController.text.isEmpty
           ? ''
-          : 'Bạn không đủ tuổi để sử dụng.',
+          : 'invalid_age',
       3 => '',
-      4 => '',
+      4 => nameController.text.trim().length >= 3 ||
+              nameController.text.trim().isEmpty
+          ? ''
+          : 'username_min_lenght',
       _ => ''
     };
     completedStep[_step] = switch (_step) {
           0 => emailController.text.isNotEmpty,
-          1 => passwordController.text.isNotEmpty,
+          1 => passwordController.text.isNotEmpty &&
+              passwordController.text == repasswordController.text,
           2 => ageController.text.isNotEmpty,
           3 => _selectedGender != null,
           4 => nameController.text.isNotEmpty,
@@ -142,7 +156,7 @@ abstract class _SignUpControllerBase extends BaseController
   void showOrHidePassword() => _shoudShowPassword = !_shoudShowPassword;
 
   @action
-  void selectGender(SGender gender) {
+  void selectGender(Gender gender) {
     _selectedGender = gender;
     _validation();
   }
@@ -156,7 +170,7 @@ abstract class _SignUpControllerBase extends BaseController
       password: passwordController.text,
       name: nameController.text,
       age: ageController.text,
-      gender: _selectedGender?.title ?? '',
+      gender: _selectedGender,
     );
     _isLoading = false;
   }
@@ -169,20 +183,4 @@ abstract class _SignUpControllerBase extends BaseController
     nameController.dispose();
     pageController.dispose();
   }
-}
-
-enum SGender {
-  male,
-  feMale,
-  nonBinary,
-  other,
-  preferNotToSay;
-
-  String get title => switch (this) {
-        male => 'Male',
-        feMale => 'Female',
-        nonBinary => 'Non-binary',
-        other => 'Other',
-        preferNotToSay => 'Prefer Not To Say'
-      };
 }
